@@ -1,8 +1,12 @@
 // Salon sahnesi: tam ekran salon görseli ve üzerine yüzde koordinatla yerleşen tıklanabilir alanlar.
 
-const HINT_SEEN_KEY = 'salonHintSeen';
+// Info levhası oturum başına bir kez gösterilir; bu anahtar "gösterildi" bilgisini tutar.
+const HINT_SEEN_KEY = 'salonInfoSeen';
 
 export function renderSalon(element, { content, hotspots }) {
+  // Salona her dönüşte (ör. raftan geri tuşuyla) yakınlaşmış hâlden çıkıp normale dön.
+  element.classList.remove('is-zooming');
+
   // Salon yalnızca bir kez kurulur. Masa menüsü açılıp kapanırken salon da görünür kaldığı için
   // bu fonksiyon tekrar çağrılır; her seferinde baştan çizmek gereksiz olurdu.
   if (element.dataset.ready) return;
@@ -28,14 +32,15 @@ export function renderSalon(element, { content, hotspots }) {
     </picture>
   `;
   frame.append(
-    createHotspotLayer(hotspots.salon.desktop, 'desktop', targets),
-    createHotspotLayer(hotspots.salon.mobile, 'mobile', targets),
+    createHotspotLayer(hotspots.salon.desktop, 'desktop', targets, element),
+    createHotspotLayer(hotspots.salon.mobile, 'mobile', targets, element),
   );
   element.append(frame);
   element.append(createIntro(content.site));
+  if (shouldShowHint()) element.append(createInfo(element));
 }
 
-// Sol alttaki karşılama bloğu: ad, unvan ve (ilk girişte) ipucu.
+// Sol alttaki karşılama bloğu: ad ve unvan.
 // Metinler content.json'dan gelir; değiştirmek için koda dokunmak gerekmez.
 function createIntro(site) {
   const intro = document.createElement('header');
@@ -50,19 +55,35 @@ function createIntro(site) {
   tagline.textContent = site.tagline;
 
   intro.append(name, tagline);
-
-  if (shouldShowHint()) {
-    const hint = document.createElement('p');
-    hint.className = 'salon-hint';
-    hint.textContent = 'Masaya oturun ya da raflara yaklaşın.';
-    intro.append(hint);
-  }
   return intro;
+}
+
+// Alttaki info levhası: iki gezinme yolunu ve farklarını anlatır. Salon sitenin giriş
+// kapısı olduğu için kendiliğinden kaybolmaz; kullanıcı bir alana (masa ya da raflar)
+// tıklayınca solup kaldırılır. Oturum başına bir kez gösterilir.
+function createInfo(scene) {
+  const info = document.createElement('div');
+  info.className = 'salon-info';
+  info.innerHTML = `
+    <p><strong>Masaya oturun:</strong> tüm bölümlere hızlı bakış</p>
+    <p><strong>Raflara yaklaşın:</strong> kütüphaneyi kat kat keşfedin</p>
+  `;
+
+  const dismiss = (event) => {
+    if (!event.target.closest('.hotspot')) return;
+    scene.removeEventListener('click', dismiss);
+    info.classList.add('is-hiding');
+    info.addEventListener('animationend', (endEvent) => {
+      if (endEvent.animationName === 'hint-out') info.remove();
+    });
+  };
+  scene.addEventListener('click', dismiss);
+  return info;
 }
 
 // Masaüstü ve mobil için ayrı bir katman oluşturur. Hangisinin görüneceğine CSS karar verir
 // (ekran yönüne göre), böylece ekran döndürülünce JS'e gerek kalmadan doğru alanlar görünür.
-function createHotspotLayer(items, device, targets) {
+function createHotspotLayer(items, device, targets, scene) {
   const layer = document.createElement('div');
   layer.className = `hotspots hotspots--${device}`;
 
@@ -71,22 +92,84 @@ function createHotspotLayer(items, device, targets) {
     const link = document.createElement('a');
     link.className = 'hotspot';
     link.href = targets[item.action];
-    link.setAttribute('aria-label', item.label);
+    link.setAttribute('aria-label', item.detail ? `${item.label} (${item.detail})` : item.label);
     // Konum ve boyut CSS değişkenleri olarak verilir; hesaplamayı CSS yapar.
     link.style.setProperty('--x', item.x);
     link.style.setProperty('--y', item.y);
     link.style.setProperty('--w', item.w);
     link.style.setProperty('--h', item.h);
 
+    // Kalıcı ışık noktası: alanın tıklanabilir olduğunu üstüne gelmeden belli eder.
+    // Yeri hotspots.json'da görsele göre verilir; burada alanın içine göre yüzdeye çevrilir.
+    if (item.cue) {
+      const cue = document.createElement('span');
+      cue.className = 'hotspot-cue';
+      cue.setAttribute('aria-hidden', 'true');
+      cue.style.left = `${((item.cue.x - item.x) / item.w) * 100}%`;
+      cue.style.top = `${((item.cue.y - item.y) / item.h) * 100}%`;
+      link.append(cue);
+    }
+
     const label = document.createElement('span');
     label.className = 'hotspot-label';
+    // Etiket iki satır: ne yapılacağı ve altında küçük bir açıklama (ör. "hızlı bakış").
     label.textContent = item.label;
+    if (item.detail) {
+      const detail = document.createElement('small');
+      detail.textContent = item.detail;
+      label.append(detail);
+    }
     label.setAttribute('aria-hidden', 'true'); // aria-label zaten okunuyor, iki kez okunmasın
     link.append(label);
+
+    // Raflar: hemen geçmek yerine önce tıklanan noktaya doğru yakınlaş.
+    if (item.action === 'shelves') {
+      link.addEventListener('click', (event) => zoomIntoShelves(event, link, scene));
+    }
 
     layer.append(link);
   }
   return layer;
+}
+
+// Raflara yakınlaşma: salon görseli tıklanan noktayı merkez alarak büyür, bulanıklaşır ve
+// kararır (animasyon CSS'te). Animasyon bitince raf sahnesinin adresine geçilir.
+function zoomIntoShelves(event, link, scene) {
+  // Hareket azaltma açıksa animasyon yok: link normal çalışır, doğrudan rafa geçilir.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  event.preventDefault();
+  if (scene.classList.contains('is-zooming')) return; // çift tıklamada iki kez başlamasın
+
+  // Yakınlaşmanın merkezi:
+  //   - fare / dokunma: tıklanan nokta (event.detail > 0 → gerçek bir tıklama)
+  //   - klavye (Enter): tıklanan nokta yok, alanın ortası
+  let x;
+  let y;
+  if (event.detail > 0) {
+    x = event.clientX;
+    y = event.clientY;
+  } else {
+    const box = link.getBoundingClientRect();
+    x = box.left + box.width / 2;
+    y = box.top + box.height / 2;
+  }
+
+  // transform-origin, çerçevenin sol üst köşesine göre verilir. Ölçek bu noktadan uygulandığı
+  // için tıklanan nokta ekranda yerinde kalır, çevresi "üstümüze gelir".
+  const frame = scene.querySelector('.scene-frame');
+  const frameBox = frame.getBoundingClientRect();
+  frame.style.transformOrigin = `${x - frameBox.left}px ${y - frameBox.top}px`;
+
+  // animationend, çerçevenin içindeki başka animasyonlardan da "kabarcık" gibi gelebilir;
+  // yalnızca yakınlaşma animasyonu bitince geçiş yap.
+  const onZoomEnd = (endEvent) => {
+    if (endEvent.animationName !== 'salon-zoom') return;
+    frame.removeEventListener('animationend', onZoomEnd);
+    window.location.hash = link.getAttribute('href');
+  };
+  frame.addEventListener('animationend', onZoomEnd);
+  scene.classList.add('is-zooming');
 }
 
 // İpucu oturum başına bir kez gösterilir. sessionStorage gizli pencerede hata verebilir,

@@ -1,13 +1,70 @@
 {
   "salon": {
     "desktop": [
-      { "id": "desk", "action": "menu", "label": "Masaya otur", "x": 74, "y": 46, "w": 26, "h": 54 },
-      { "id": "shelves-left", "action": "shelves", "label": "Raflara yaklaş", "x": 0, "y": 0, "w": 45, "h": 78 },
-      { "id": "shelves-right", "action": "shelves", "label": "Raflara yaklaş", "x": 76, "y": 0, "w": 24, "h": 45 }
+      { "id": "desk", "action": "menu", "label": "Masaya otur", "detail": "hızlı bakış", "x": 74, "y": 46, "w": 26, "h": 54, "cue": { "x": 84, "y": 76.5 } },
+      { "id": "shelves-left", "action": "shelves", "label": "Raflara yaklaş", "detail": "kütüphane turu", "x": 0, "y": 0, "w": 45, "h": 78, "cue": { "x": 22, "y": 50 } },
+      { "id": "shelves-right", "action": "shelves", "label": "Raflara yaklaş", "detail": "kütüphane turu", "x": 76, "y": 0, "w": 24, "h": 45, "cue": { "x": 90, "y": 24 } }
     ],
     "mobile": [
-      { "id": "desk", "action": "menu", "label": "Masaya otur", "x": 56, "y": 56, "w": 44, "h": 44 },
-      { "id": "shelves-left", "action": "shelves", "label": "Raflara yaklaş", "x": 0, "y": 25, "w": 36, "h": 40 }
+      { "id": "desk", "action": "menu", "label": "Masaya otur", "detail": "hızlı bakış", "x": 56, "y": 56, "w": 44, "h": 44, "cue": { "x": 78, "y": 74 } },
+      { "id": "shelves-left", "action": "shelves", "label": "Raflara yaklaş", "detail": "kütüphane turu", "x": 0, "y": 25, "w": 36, "h": 40, "cue": { "x": 18, "y": 45 } }
     ]
+  },
+  "shelf": {
+    "1": {
+      "image": "raf-yakin1.jpg",
+      "desktop": {
+        "ladder": {
+          "up": { "x": 74, "y": 3, "w": 21, "h": 47 },
+          "down": { "x": 76, "y": 50, "w": 21, "h": 47 }
+        },
+        "title": { "x": 26.5, "y": 34.5, "w": 14.5, "h": 11 },
+        "object": { "name": "masa saati", "x": 25.8, "y": 62.5, "w": 5.2, "h": 10 }
+      }
+    },
+    "2": {
+      "image": "raf-yakin2.jpg",
+      "desktop": {
+        "ladder": {
+          "up": { "x": 70.5, "y": 3, "w": 21, "h": 47 },
+          "down": { "x": 72.5, "y": 50, "w": 21, "h": 47 }
+        },
+        "title": { "x": 26.5, "y": 34.5, "w": 14.5, "h": 11 },
+        "object": { "name": "kum saati", "x": 30, "y": 59, "w": 5.5, "h": 13.5 }
+      }
+    },
+    "3": {
+      "image": "raf-yakin3.jpg",
+      "desktop": {
+        "ladder": {
+          "up": { "x": 71.5, "y": 3, "w": 20, "h": 47 },
+          "down": { "x": 73, "y": 50, "w": 20, "h": 47 }
+        },
+        "title": { "x": 26.5, "y": 34.5, "w": 14.5, "h": 11 },
+        "object": { "name": "büyüteç", "x": 22.8, "y": 56.5, "w": 5.4, "h": 15.5 }
+      }
+    },
+    "4": {
+      "image": "raf-yakin4.jpg",
+      "desktop": {
+        "ladder": {
+          "up": { "x": 74, "y": 3, "w": 21, "h": 47 },
+          "down": { "x": 76, "y": 50, "w": 21, "h": 47 }
+        },
+        "title": { "x": 26.5, "y": 34.5, "w": 14.5, "h": 11 },
+        "object": { "name": "oymalı çömlek", "x": 25.8, "y": 63, "w": 6.6, "h": 9.5 }
+      }
+    },
+    "5": {
+      "image": "raf-yakin5.jpg",
+      "desktop": {
+        "ladder": {
+          "up": { "x": 74, "y": 3, "w": 21, "h": 47 },
+          "down": { "x": 76, "y": 50, "w": 21, "h": 47 }
+        },
+        "title": { "x": 26.5, "y": 34.5, "w": 14.5, "h": 11 },
+        "object": { "name": "telefon", "x": 26.5, "y": 55.5, "w": 12.5, "h": 18 }
+      }
+    }
   }
 }

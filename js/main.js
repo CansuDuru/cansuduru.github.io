@@ -21,7 +21,23 @@ async function loadJson(path) {
   return response.json();
 }
 
+// Sekme başlığı her sahnede o sahneyi anlatır: tarayıcı geçmişinde, sekmede ve ekran okuyucuda
+// kullanıcı nerede olduğunu görür. Ör. "MovieRecAI (MoodReel) · Projeler · Cansu Duru".
+function pageTitle(route, content) {
+  const name = content.site.name;
+  const section = content.sections.find((item) => item.id === route.sectionId);
+  if (route.cv) return `Özgeçmiş · ${name}`;
+  if (route.scene === 'menu') return `Katalog · ${name}`;
+  if (route.scene === 'shelf') return `${section.title} · ${section.floor}. kat · ${name}`;
+  if (route.scene === 'parchment') {
+    const page = section.pages[route.pageIndex];
+    return page ? `${page.heading} · ${section.title} · ${name}` : `${section.title} · ${name}`;
+  }
+  return `${name} — Kütüphane`;
+}
+
 function showRoute(route, content, hotspots) {
+  document.title = pageTitle(route, content);
   // Masa menüsü salonun ÜSTÜNDE açılan bir katman; bu yüzden menüdeyken salon da görünür kalır.
   const visibleScenes = route.scene === 'menu' ? ['salon', 'menu'] : [route.scene];
   // CV görünümündeyken köşedeki "CV" bağlantısı gizlenir (zaten oradayız).

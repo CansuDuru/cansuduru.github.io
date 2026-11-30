@@ -3,9 +3,18 @@
 // Info levhası oturum başına bir kez gösterilir; bu anahtar "gösterildi" bilgisini tutar.
 const HINT_SEEN_KEY = 'salonInfoSeen';
 
-export function renderSalon(element, { content, hotspots }) {
+export function renderSalon(element, { content, hotspots, wasActive }) {
   // Salona her dönüşte (ör. raftan geri tuşuyla) yakınlaşmış hâlden çıkıp normale dön.
   element.classList.remove('is-zooming');
+
+  // Menü kapandı (salon zaten açıktı ve odak menüdeydi): odak menüyü açan "Masaya otur"a döner,
+  // klavye kullanıcısı kaldığı yerden devam eder. Menü sahnesi henüz gizlenmediği için odak
+  // hâlâ onun içinde görünür.
+  if (wasActive && document.activeElement?.closest('[data-scene="menu"]')) {
+    const desk = [...element.querySelectorAll('.hotspot[data-action="menu"]')]
+      .find((link) => link.getClientRects().length);
+    desk?.focus({ preventScroll: true });
+  }
 
   // Salon yalnızca bir kez kurulur. Masa menüsü açılıp kapanırken salon da görünür kaldığı için
   // bu fonksiyon tekrar çağrılır; her seferinde baştan çizmek gereksiz olurdu.
@@ -87,12 +96,21 @@ function createHotspotLayer(items, device, targets, scene) {
   const layer = document.createElement('div');
   layer.className = `hotspots hotspots--${device}`;
 
+  const seenActions = new Set();
   for (const item of items) {
     // Gerçek bir <a>: klavyeyle Tab ile ulaşılır, Enter ile açılır, ekran okuyucu okur.
     const link = document.createElement('a');
     link.className = 'hotspot';
+    link.dataset.action = item.action;
     link.href = targets[item.action];
     link.setAttribute('aria-label', item.detail ? `${item.label} (${item.detail})` : item.label);
+    // Aynı yere giden ikinci alan (ör. sağ galerideki raflar) fareyle tıklanabilir kalır ama
+    // klavye ve ekran okuyucu onu atlar: aynı bağlantı iki kez okunmasın.
+    if (seenActions.has(item.action)) {
+      link.tabIndex = -1;
+      link.setAttribute('aria-hidden', 'true');
+    }
+    seenActions.add(item.action);
     // Konum ve boyut CSS değişkenleri olarak verilir; hesaplamayı CSS yapar.
     link.style.setProperty('--x', item.x);
     link.style.setProperty('--y', item.y);

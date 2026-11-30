@@ -232,7 +232,8 @@
 }
 
 .scroll-entry + .scroll-entry::before {
-  content: "◆";
+  content: "◆"; /* yedek: alt metin yazımını tanımayan eski tarayıcılar için */
+  content: "◆" / ""; /* süs: ekran okuyucu okumasın */
   position: absolute;
   top: 0;
   left: 0;

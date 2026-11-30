@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tarayıcı simgesi: koyu ahşap zemin üzerinde altın yaldızlı açık kitap (sitenin altın başlıklarıyla aynı tonlar). -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbeab0"/>
+      <stop offset="0.5" stop-color="#e2b85a"/>
+      <stop offset="1" stop-color="#b07f2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#2a1c12"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#b8862f" stroke-width="2"/>
+  <!-- Sol ve sağ sayfa: ortadaki sırta doğru hafifçe kavisli. -->
+  <path d="M31 20c-5-4-11-5-18-4v28c7-1 13 0 18 4z" fill="url(#gold)"/>
+  <path d="M33 20c5-4 11-5 18-4v28c-7-1-13 0-18 4z" fill="url(#gold)"/>
+  <!-- Sayfa satırları: koyu mürekkep, ince. -->
+  <g stroke="#5c3d05" stroke-width="1.6" stroke-linecap="round" opacity="0.75">
+    <path d="M17 24c4-.5 7 0 10 1.5M17 29c4-.5 7 0 10 1.5M17 34c4-.5 7 0 10 1.5"/>
+    <path d="M47 24c-4-.5-7 0-10 1.5M47 29c-4-.5-7 0-10 1.5M47 34c-4-.5-7 0-10 1.5"/>
+  </g>
+</svg>

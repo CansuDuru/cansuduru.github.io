@@ -84,7 +84,7 @@ function buildParchment(element) {
           <!-- Üst satır: bölüm adı ve kapat düğmesi aynı flex satırında, kendiliğinden hizalı.
                Kaydırılan metnin dışında olduğu için uzun metinde de hep görünür kalır. -->
           <div class="scroll-header">
-            <p class="scroll-section"></p>
+            <h1 class="scroll-section"></h1>
             <a class="scroll-close" aria-label="Parşömeni kapat">
               <!-- × işareti çizgiyle çizilir: yazı karakteri gibi aşağı kaymaz, tam ortalanır. -->
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13M13 3 3 13"/></svg>

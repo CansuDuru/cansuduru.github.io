@@ -38,3 +38,13 @@ body {
 [hidden] {
   display: none !important;
 }
+
+/* Ekranda görünmez ama ekran okuyucu okur (ör. raf sahnesinin başlığı, kat duyurusu). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

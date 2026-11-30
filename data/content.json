@@ -80,7 +80,7 @@
             "Backend'i FastAPI ve PostgreSQL ile, sinema temalı arayüzü React ve Vite ile geliştirdim. Uygulama AWS EC2 üzerinde çalışıyor; veritabanı AWS RDS'te, izleme AWS CloudWatch ile yapılıyor."
           ],
           "meta": ["Python", "FastAPI", "PostgreSQL", "React", "Vite", "DistilRoBERTa", "GPT-4o-mini", "NLP", "AWS EC2", "AWS RDS", "CloudWatch"],
-          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/MovieRecAI" }]
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/sentiment-based-movie-recommender" }]
         },
         {
           "heading": "Twitter Büyük Veri Analiz Hattı",
@@ -112,7 +112,7 @@
             "Siparişler gerçek zamanlı takip ediliyor, masalar tek ekrandan yönetiliyor. Mobil uygulamayı Flutter ile, REST API'yi Node.js ile yazdım; veriler MongoDB'de tutuluyor."
           ],
           "meta": ["Flutter", "Dart", "Node.js", "MongoDB", "REST API"],
-          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/Restaurant-Management-System" }]
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/restaurant-management-system" }]
         },
         {
           "heading": "Çok Platformlu E-Ticaret Veritabanı",
@@ -122,7 +122,7 @@
             "Önce EER modelini, ardından ilişkisel şemayı çıkardım. Tabloları, kısıtları, tetikleyicileri ve örnek verileri oluşturan SQL betiklerini yazdım."
           ],
           "meta": ["SQL", "Veritabanı Tasarımı", "EER Modelleme"],
-          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/Database-Schema-Project" }]
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/database-schema-project" }]
         },
         {
           "heading": "Kültürel Miras Farkındalık Sitesi",

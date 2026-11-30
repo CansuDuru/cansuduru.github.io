@@ -42,9 +42,19 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     back.className = 'shelf-back';
     back.href = '#/salon';
     back.textContent = '← Salona dön';
-    element.replaceChildren(back);
+    // Ekran okuyucu için görünmez sahne başlığı ve kat değişince yeni katı söyleyen duyuru alanı.
+    const heading = document.createElement('h1');
+    heading.className = 'visually-hidden shelf-heading';
+    heading.tabIndex = -1; // Tab sırasına girmez; sahneye gelince JS odağı buraya taşır
+    const status = document.createElement('p');
+    status.className = 'visually-hidden shelf-status';
+    status.setAttribute('role', 'status');
+    element.replaceChildren(heading, status, back);
     if (shouldShowOnce('shelfHintSeen')) element.append(createHint());
   }
+  const section = floors[index];
+  const floorName = `${section.title}, ${section.floor}. kat`;
+  element.querySelector('.shelf-heading').textContent = `Kütüphane turu: ${floorName}`;
   // Fener tanıtımı yalnızca Hakkımda katına (en alt kat) oturumdaki ilk gelişte.
   const peekLantern = index === 0 && !element.dataset.lanternPeeked
     && shouldShowOnce(LANTERN_PEEK_KEY);
@@ -97,6 +107,14 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
   element.insertBefore(stage, back);
 
   const layer = visibleLayer(stage);
+  if (!wasActive) {
+    // Başka bir sahneden gelindi: odak sahne başlığına (ekran okuyucu "Kütüphane turu: …" okur).
+    // focusVisible: false → fareyle gelende odak çerçevesi çizilmesin.
+    element.querySelector('.shelf-heading').focus({ preventScroll: true, focusVisible: false });
+  } else if (previousIndex !== index) {
+    // Aynı sahnede kat değişti (tekerlek, ok tuşları, merdiven, fener): yeni katı duyur.
+    element.querySelector('.shelf-status').textContent = floorName;
+  }
   if (focusedLantern) {
     layer.querySelector('.lantern-button')?.focus({ preventScroll: true });
   } else if (focusedDirection) {

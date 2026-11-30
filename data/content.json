@@ -166,7 +166,8 @@
           "subheading": "",
           "groups": [
             { "label": "Diller", "items": ["Türkçe · Ana dil", "İngilizce · İleri · YDS 92,5", "Almanca · Başlangıç-orta"] },
-            { "label": "Sertifikalar", "items": ["Google Project Management · Coursera", "Application Development with Flutter"] }
+            { "label": "Sertifikalar", "items": ["Google Project Management · Coursera", "Application Development with Flutter"] },
+            { "label": "Hobiler", "items": ["Kitap okumak", "Doğa yürüyüşü", "Pilates", "Dans"]}
           ],
           "links": []
         },

@@ -281,11 +281,13 @@
 }
 
 /* Dokunmatik ekranda "üstüne gelme" yok; alanların nerede olduğunu baştan hafifçe göster. */
+/* Raf katında ise bunu yapmayız: orada nefes alan ışıklar, merdiven okları ve ipucu
+   levhası yolu zaten gösteriyor; sürekli görünen etiketler ekranı kalabalıklaştırır. */
 @media (hover: none) {
-  .hotspot::before {
+  .scene[data-scene="salon"] .hotspot::before {
     opacity: 0.5;
   }
-  .hotspot-label {
+  .scene[data-scene="salon"] .hotspot-label {
     opacity: 0.9;
   }
 }
@@ -483,15 +485,28 @@
   container-type: inline-size;
 }
 
-/* Mobil görsel/koordinat gelene kadar (10. adım): dikey ekranda da masaüstü oranı ve
-   masaüstü alanları kullanılır. Seçiciler daha özgül olduğu için yukarıdaki kuralları ezer. */
-@media (orientation: portrait) {
-  .scene-frame.scene-frame--desktop {
-    --ratio: calc(2752 / 1536);
-  }
-  .scene-frame--desktop .hotspots--desktop {
-    display: block;
-  }
+/* Dikey ekran (mobil görseller): görsel daha dar olduğu için yazılar ve oklar çerçeve
+   genişliğine göre daha büyük tutulur. */
+.hotspots--mobile .shelf-title-text {
+  font-size: 4.8cqw;
+}
+
+.hotspots--mobile .shelf-ladder-cue {
+  width: 5cqw;
+  height: 5cqw;
+}
+
+/* Mobilde merdiven ekranın sağ kenarında: ortalanan tek satırlık etiket ("↑ Yetenekler ve
+   Eğitim") ekrandan taşar. Etiketi alanın sağ kenarına hizalar, uzunsa iki dengeli satıra
+   böleriz; böylece hep ekranın içinde, merdivenin solunda kalır. */
+.hotspots--mobile .shelf-ladder .hotspot-label {
+  left: auto;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 9rem;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 /* Altın harfli başlık: fener hizasındaki 2. raftaki boş alanda. Alanın tamamı tıklanabilir. */
@@ -623,8 +638,16 @@
   border-radius: 30%;
 }
 
-/* Merdivendeki kalıcı yön oku: alanın ortasında küçük, altın bir ok. Parlayan nesne ve başlık
-   halesiyle aynı 4 sn'lik ritimde nefes alır (aynı anda oluşturuldukları için senkron). */
+/* Salondaki alanların üzerine gelince beliren ışık, merdivenin uzun ve dar alanında dikey bir
+   leke gibi duruyor ve etiketle uyuşmuyor. Merdivende bu ışık yok: yalnızca etiket görünür. */
+.shelf-ladder::before {
+  display: none;
+}
+
+/* Merdivendeki kalıcı yön oku: alanın ortasında küçük, altın bir ok. Ok sabit durur; arkasındaki
+   yumuşak ışık, parlayan nesnelerdekiyle aynı yöntem ve aynı 4 sn'lik ritimle nefes alır.
+   (Önceden okun kendisi drop-shadow filtresiyle yanıp sönüyordu: ışık okun çizgisine yapışık
+   ince bir kontur gibi duruyordu ve Safari animasyonlu filtrede köşeli gölgeler çizebiliyor.) */
 .shelf-ladder-cue {
   position: absolute;
   left: 50%;
@@ -632,8 +655,6 @@
   width: 2.4cqw;
   height: 2.4cqw;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 0.3cqw rgba(0, 0, 0, 0.9)) drop-shadow(0 0 0.6cqw rgba(255, 200, 110, 0.6));
-  animation: ladder-cue 4s ease-in-out infinite;
   transition: visibility 0s;
 }
 
@@ -641,6 +662,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
   fill: none;
   stroke: #f0cf7a;
   stroke-width: 2.2;
@@ -648,15 +670,43 @@
   stroke-linejoin: round;
 }
 
-@keyframes ladder-cue {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+/* Okun arkasındaki koyu, kalın çizgi: açık renkli ahşapta da ok seçilsin (filtre yerine). */
+.shelf-ladder-cue .cue-shade {
+  stroke: rgba(20, 10, 4, 0.4);
+  stroke-width: 3.6;
 }
 
-/* Üstüne gelince ya da Tab ile seçilince ok yerini metin etiketine bırakır. */
+/* Okun arkasında küçük, sabit, hafif bir ışık: okun biraz daha belirgin olmasına yeter.
+   Yanıp sönmez; nefes alan ışıklar nesnelere ve başlıklara kalır. */
+.shelf-ladder::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  margin: -2.25cqw 0 0 -2.25cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 215, 140, 0.45), rgba(255, 185, 90, 0.15) 55%, transparent 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hotspots--mobile .shelf-ladder::after {
+  width: 9.5cqw;
+  height: 9.5cqw;
+  margin: -4.75cqw 0 0 -4.75cqw;
+}
+
+/* Üstüne gelince ya da Tab ile seçilince ok ve halesi yerini metin etiketine bırakır. */
 .shelf-ladder:hover .shelf-ladder-cue,
 .shelf-ladder:focus-visible .shelf-ladder-cue {
   visibility: hidden;
+}
+
+.shelf-ladder:hover::after,
+.shelf-ladder:focus-visible::after {
+  opacity: 0;
 }
 
 /* Rafa ilk girişte bir kez: alt ortada, koyu bir levha üzerinde iki satır.
@@ -734,18 +784,94 @@
   transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
 }
 
-.lantern:hover .lantern-menu,
-.lantern.is-open .lantern-menu {
+/* is-open: tıklamayla sabitlendi. is-peek: ilk girişteki kısa tanıtım (JS sonra kaldırır). */
+.lantern.is-open .lantern-menu,
+.lantern.is-peek .lantern-menu {
   visibility: visible;
   opacity: 1;
   transform: none;
   transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
 }
 
-/* Liste açıkken fenerin etiketi gizlenir. */
-.lantern:hover .hotspot-label,
-.lantern.is-open .hotspot-label {
+/* Üzerine gelince açılma yalnızca fareli cihazlarda. Dokunmatik ekranda (ör. iPhone Safari)
+   dokunulan öğe "üzerine gelinmiş" sayılıp takılı kalıyor; orada liste yalnızca dokunmayla
+   açılıp kapanır. is-dismissed: fenere tıklayıp kapatınca fare ayrılana kadar açılmasın. */
+@media (hover: hover) {
+  .lantern:not(.is-dismissed):hover .lantern-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+  }
+}
+
+/* Kat kayarak girerken ya da çıkarken liste hiçbir koşulda görünmez (hover, sabitleme,
+   tanıtım dahil). Geçişsiz: bir anlık açılıp kapanma da olmasın. */
+.shelf-stage.is-entering .lantern .lantern-menu,
+.shelf-stage.is-leaving .lantern .lantern-menu {
+  visibility: hidden;
   opacity: 0;
+  transition: none;
+}
+
+/* Masaüstünde kartın sol kenarında, fenerin ortası hizasında sola bakan küçük pirinç üçgen:
+   liste fenerden çıkıyor gibi. Görsel 16:9 olduğu için yüksekliğin %1'i = 0.5625cqw;
+   fenerin ortası --h'nin yarısı. Üçgene yer açmak için köprü boşluğu biraz daha geniş. */
+.hotspots--desktop .lantern-menu {
+  padding-left: 1rem;
+}
+
+.lantern-menu ol {
+  position: relative;
+}
+
+.hotspots--desktop .lantern-menu ol::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 0.35rem - 1px);
+  top: calc(var(--h) * 0.28125cqw - 11px);
+  border: 11px solid transparent;
+  border-left: 0;
+  border-right-color: #b8862f;
+}
+
+/* Mobilde fenerin sağında yer dar, altında ise boş raf var: liste fenerin altında açılır. */
+.hotspots--mobile .lantern-menu {
+  left: 0;
+  top: 94%; /* fener alanı lambanın biraz altına uzanıyor; kart lambaya yakın açılsın */
+  padding-left: 0;
+  padding-top: 1rem;
+  transform: translateY(-0.4rem);
+}
+
+/* Mobilde daha küçük bir kart: içerik kadar geniş, satırlar daha sık. */
+.hotspots--mobile .lantern-menu ol {
+  position: relative;
+  min-width: 0;
+  padding: 0.2rem;
+  box-shadow:
+    0 0 0 0.25rem #b8862f,
+    0 0 0 calc(0.25rem + 1px) rgba(255, 240, 200, 0.5),
+    0 10px 28px rgba(0, 0, 0, 0.7);
+}
+
+.hotspots--mobile .lantern-menu a {
+  min-height: 36px;
+  gap: 0.45rem;
+  padding: 0 0.55rem;
+  font-size: 0.85rem;
+}
+
+/* Kartın üstünde fenerin ortasını gösteren küçük pirinç üçgen: liste fenerden çıkıyor gibi.
+   Fenerin genişliği görselin --w yüzdesi; görsel çerçevesi container olduğu için 1cqw = %1. */
+.hotspots--mobile .lantern-menu ol::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 0.25rem - 1px);
+  left: calc(var(--w) * 0.5cqw - 11px);
+  border: 11px solid transparent;
+  border-top: 0;
+  border-bottom-color: #b8862f;
 }
 
 .lantern-menu ol {
@@ -844,7 +970,6 @@
     animation: none;
     opacity: 0.6;
   }
-  .shelf-ladder-cue,
   .hotspot-cue,
   .hotspot-cue::after {
     animation: none;

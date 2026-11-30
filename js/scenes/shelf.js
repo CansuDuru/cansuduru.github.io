@@ -8,12 +8,15 @@
 // Kat değişiminde görsel dikey kayar: eski kat bir yöne çıkarken yenisi öbür yönden girer.
 // Her kat kendi "sahne katmanında" (.shelf-stage) durur; geçiş sırasında ikisi birlikte görünür.
 //
-// Görsel ve koordinatlar data/hotspots.json → "shelf" → kat numarası altında tutulur.
-// Şimdilik yalnızca masaüstü koordinatları var (mobil, yol haritasının 10. adımında).
+// Görsel ve koordinatlar data/hotspots.json → "shelf" → kat numarası altında tutulur;
+// yatay ekran için "desktop", dikey ekran için "mobile" (görseller de assets/img/desktop|mobile).
 
 const SLIDE_MS = 700; // bir kat geçişinin süresi
 const EXTRA_MS_PER_FLOOR = 150; // birden fazla kat atlanırsa (8. adım, fener) her ek kat için
 const AFTER_SLIDE_PAUSE_MS = 250; // geçiş bitince kısa bir bekleme: art arda kat atlamasın
+const LANTERN_PEEK_KEY = 'lanternPeekSeen'; // fener listesi tanıtımı oturum başına bir kez
+const LANTERN_PEEK_DELAY_MS = 900; // kat yerine oturduktan bu kadar sonra açılsın
+const LANTERN_PEEK_SHOW_MS = 2600; // açık kalma süresi
 
 // Modül durumu: kat sırası, şu anki kat ve yeni geçişin ne zaman serbest olduğu.
 let floors = []; // bölümler, kat numarasına göre sıralı (0 = en alt kat)
@@ -40,8 +43,12 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     back.href = '#/salon';
     back.textContent = '← Salona dön';
     element.replaceChildren(back);
-    if (shouldShowHint()) element.append(createHint());
+    if (shouldShowOnce('shelfHintSeen')) element.append(createHint());
   }
+  // Fener tanıtımı yalnızca Hakkımda katına (en alt kat) oturumdaki ilk gelişte.
+  const peekLantern = index === 0 && !element.dataset.lanternPeeked
+    && shouldShowOnce(LANTERN_PEEK_KEY);
+  if (peekLantern) element.dataset.lanternPeeked = 'true';
 
   // Klavyeyle merdiven ya da fener kullanılıyorsa, yeni katta odağı yine oraya vereceğiz.
   const focusedDirection = document.activeElement?.dataset?.direction;
@@ -72,51 +79,94 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     oldStage.remove();
   }
 
+  // Kat yerine oturana kadar fener listesi kesin kapalı kalsın (is-entering, CSS). Safari kayma
+  // sırasındaki bulanıklıkta gizli listeyi bir anlığına çizebiliyor.
+  stage.classList.add('is-entering');
+  const finishEntering = () => {
+    stage.classList.remove('is-entering');
+    if (peekLantern) peekLanternMenu(stage);
+  };
+  if (shouldSlide) {
+    stage.addEventListener('animationend', (event) => {
+      if (event.target === stage) finishEntering();
+    });
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(finishEntering));
+  }
+
   element.insertBefore(stage, back);
 
+  const layer = visibleLayer(stage);
   if (focusedLantern) {
-    stage.querySelector('.lantern-button')?.focus({ preventScroll: true });
+    layer.querySelector('.lantern-button')?.focus({ preventScroll: true });
   } else if (focusedDirection) {
-    const ladder = stage.querySelector(`.shelf-ladder[data-direction="${focusedDirection}"]`)
-      || stage.querySelector('.shelf-ladder');
+    const ladder = layer.querySelector(`.shelf-ladder[data-direction="${focusedDirection}"]`)
+      || layer.querySelector('.shelf-ladder');
     ladder?.focus({ preventScroll: true });
   }
 
   preloadNeighbours(index, hotspots);
 }
 
+// İlk girişte fener listesi kendiliğinden kısa bir süre açılıp kapanır: ziyaretçi fenerin bir
+// kat seçici olduğunu görür. Yalnızca görsel bir tanıtım (is-peek); odak ve aria değişmez.
+// Kullanıcı bu sırada katı değiştirirse eski sahne kaldırıldığı için kendiliğinden biter.
+function peekLanternMenu(stage) {
+  const lanterns = stage.querySelectorAll('.lantern');
+  setTimeout(() => {
+    lanterns.forEach((lantern) => lantern.classList.add('is-peek'));
+    setTimeout(() => {
+      lanterns.forEach((lantern) => lantern.classList.remove('is-peek'));
+    }, LANTERN_PEEK_SHOW_MS);
+  }, LANTERN_PEEK_DELAY_MS);
+}
+
 // Bir katın sahne katmanı: görsel + başlık + parlayan nesne + merdiven.
 function buildStage(index, hotspots) {
   const section = floors[index];
   const floor = hotspots.shelf[section.floor];
-  const box = floor.desktop;
-  const parchmentHash = `#/parsomen/${section.id}/0`;
 
   const stage = document.createElement('div');
   stage.className = 'shelf-stage';
 
-  // scene-frame--desktop: mobil görsel/koordinat gelene kadar dikey ekranda da masaüstü
-  // görselinin oranını ve koordinatlarını kullan (görsel bozulmasın, alanlar kaymasın).
+  // Salondaki gibi: dikey ekranda mobil görsel, yatayda masaüstü görseli (<picture>).
   // Görsel süs; asıl bilgi başlıkta. Bu yüzden alt metni boş, ekran okuyucu atlar.
   const frame = document.createElement('div');
-  frame.className = 'scene-frame scene-frame--desktop';
+  frame.className = 'scene-frame';
   frame.innerHTML = `
     <picture>
+      <source media="(orientation: portrait)" srcset="assets/img/mobile/${floor.image}">
       <img class="scene-image" src="assets/img/desktop/${floor.image}" alt="">
     </picture>
   `;
+  // İki katman: hangisinin görüneceğine CSS ekran yönüne göre karar verir.
+  frame.append(
+    buildLayer(index, floor.desktop, 'desktop'),
+    buildLayer(index, floor.mobile, 'mobile'),
+  );
+  stage.append(frame);
+  return stage;
+}
 
+// Bir cihaz türü (desktop / mobile) için başlık, nesne, merdiven ve fener.
+function buildLayer(index, box, device) {
+  const section = floors[index];
+  const parchmentHash = `#/parsomen/${section.id}/0`;
   const layer = document.createElement('div');
-  layer.className = 'hotspots hotspots--desktop';
+  layer.className = `hotspots hotspots--${device}`;
   layer.append(
     createTitle(section.title, box.title, parchmentHash),
     createObject(section.title, box.object, parchmentHash),
     ...createLadder(index, box.ladder),
-    createLantern(index, box.lantern),
+    createLantern(index, box.lantern, device),
   );
-  frame.append(layer);
-  stage.append(frame);
-  return stage;
+  return layer;
+}
+
+// Görünen katman (desktop ya da mobile); gizli katmandaki öğelere odak verilemez.
+function visibleLayer(stage) {
+  return [...stage.querySelectorAll('.hotspots')].find((layer) => layer.offsetParent !== null)
+    || stage;
 }
 
 // Altın harfli başlık: fener hizasındaki 2. raftaki boş alanda, tıklanabilir.
@@ -130,6 +180,9 @@ function createTitle(title, box, href) {
   const text = document.createElement('span');
   text.className = 'shelf-title-text';
   text.textContent = title;
+  // Uzun başlık dar bir boşluğa sığmıyorsa hotspots.json'da kat başına yazı boyutu verilebilir
+  // ("size", görsel genişliğinin yüzdesi olarak; cqw).
+  if (box.size) text.style.fontSize = `${box.size}cqw`;
   text.setAttribute('aria-hidden', 'true'); // aria-label zaten okunuyor
   link.append(text);
   return link;
@@ -173,12 +226,12 @@ function createLadder(index, ladder) {
 //   - Tıklayınca / dokununca / Enter ile "sabitlenir" (is-open); dışarı tıklayınca, Esc ile ya da
 //     bir kat seçince kapanır.
 //   - Liste rafların sırasıyla aynı: en üst kat en üstte. Bulunulan kat işaretlidir.
-function createLantern(index, box) {
+function createLantern(index, box, device) {
   const lantern = document.createElement('div');
   lantern.className = 'lantern';
   setBox(lantern, box);
 
-  const menuId = `lantern-menu-${floors[index].id}`;
+  const menuId = `lantern-menu-${floors[index].id}-${device}`;
   const button = document.createElement('button');
   button.type = 'button';
   // shelf-object: raftaki parlayan nesnelerle aynı "nefes alan" parıltı (fener zaten bir ışık).
@@ -186,8 +239,7 @@ function createLantern(index, box) {
   button.setAttribute('aria-label', 'Kat seç');
   button.setAttribute('aria-expanded', 'false');
   button.setAttribute('aria-controls', menuId);
-
-  button.append(createLabel('Katlar'));
+  // Görünür etiket yok: fenerin parıltısı ve açılan liste yeterli. Ekran okuyucu aria-label'ı okur.
 
   const menu = document.createElement('nav');
   menu.className = 'lantern-menu';
@@ -212,6 +264,12 @@ function createLantern(index, box) {
   button.addEventListener('click', (event) => {
     const open = !lantern.classList.contains('is-open');
     setLanternOpen(lantern, open);
+    // Fenere tekrar tıklayıp kapatınca fare hâlâ üstünde: hover listeyi hemen yeniden açmasın.
+    // is-dismissed fare fenerden ayrılınca kalkar; sonraki hover yine açar.
+    lantern.classList.toggle('is-dismissed', !open);
+    if (!open) {
+      lantern.addEventListener('mouseleave', () => lantern.classList.remove('is-dismissed'), { once: true });
+    }
     // Klavyeyle açıldıysa (Enter/Space → event.detail 0) odak listedeki bulunulan kata gider.
     if (open && event.detail === 0) {
       menu.querySelector('[aria-current]')?.focus();
@@ -250,7 +308,8 @@ function createLadderCue(direction) {
   cue.className = 'shelf-ladder-cue';
   cue.setAttribute('aria-hidden', 'true');
   const path = direction === 'up' ? 'M3 11 8 5 13 11' : 'M3 5 8 11 13 5';
-  cue.innerHTML = `<svg viewBox="0 0 16 16"><path d="${path}"/></svg>`;
+  // İki çizgi: arkada koyu ve kalın (kenar), önde altın.
+  cue.innerHTML = `<svg viewBox="0 0 16 16"><path class="cue-shade" d="${path}"/><path d="${path}"/></svg>`;
   return cue;
 }
 
@@ -275,7 +334,8 @@ function setBox(node, box) {
 function preloadNeighbours(index, hotspots) {
   for (const neighbour of [floors[index + 1], floors[index - 1]]) {
     if (neighbour) {
-      new Image().src = `assets/img/desktop/${hotspots.shelf[neighbour.floor].image}`;
+      const folder = window.matchMedia('(orientation: portrait)').matches ? 'mobile' : 'desktop';
+      new Image().src = `assets/img/${folder}/${hotspots.shelf[neighbour.floor].image}`;
     }
   }
 }
@@ -364,11 +424,12 @@ function createHint() {
   return hint;
 }
 
-// İpucu oturum başına bir kez. sessionStorage kullanılamazsa yine de gösterilir.
-function shouldShowHint() {
+// İpucu levhası ve fener tanıtımı oturum başına bir kez. sessionStorage kullanılamazsa
+// yine de gösterilir.
+function shouldShowOnce(key) {
   try {
-    if (sessionStorage.getItem('shelfHintSeen')) return false;
-    sessionStorage.setItem('shelfHintSeen', 'true');
+    if (sessionStorage.getItem(key)) return false;
+    sessionStorage.setItem(key, 'true');
   } catch {
     // depolama kullanılamıyor; sorun değil
   }

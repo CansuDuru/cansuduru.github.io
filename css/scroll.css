@@ -65,8 +65,9 @@
   flex-direction: column;
   height: var(--paper-h);
   /* Üst boşluk: üst rulonun gölgeli alt kenarı yazının üstüne binmesin. */
-  padding: calc(14 * var(--s) + 0.8rem) calc(35 * var(--s) + 1.2rem) 0.3rem calc(40 * var(--s) + 1.2rem);
-  color: #3b2412; /* koyu kahve mürekkep */
+  /* Sol boşluk biraz daha geniş: kâğıdın sol kenarındaki eskime lekelerinden uzak dursun. */
+  padding: calc(14 * var(--s) + 0.8rem) calc(35 * var(--s) + 1.2rem) 0.3rem calc(40 * var(--s) + 1.8rem);
+  color: #2b170a; /* koyu kahve mürekkep: lekeli kâğıtta da okunacak kadar koyu */
 }
 
 .scroll-close {
@@ -90,17 +91,36 @@
   min-height: 0; /* flex içinde kaydırmanın çalışması için gerekli */
   overflow-y: auto;
   padding-right: 0.4rem;
+  /* Alt kenarda yazı yavaşça solar: metnin devamı olduğu anlaşılsın (Mac'te kaydırma
+     çubuğu, kaydırmaya başlamadan görünmez). Alt boşluk sayesinde son satır en sona
+     kaydırınca solmuş alanda kalmaz. */
+  padding-bottom: 2rem;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
   scrollbar-width: thin;
   scrollbar-color: rgba(59, 36, 18, 0.4) transparent;
 }
 
+/* Bölüm adı: eski el yazmalarındaki gibi koyu kırmızı-kahve mürekkep (rubrik).
+   Lekeli kâğıtta kaybolmasın diye koyu ve kalın; sağında, satırı kapat düğmesine
+   kadar uzanan ince bir çizgi var. */
 .scroll-section {
-  padding-right: 2.5rem; /* kapat düğmesinin altına girmesin */
-  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-right: 2.8rem; /* kapat düğmesinin altına girmesin */
+  font-size: 0.9rem;
   font-weight: bold;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5e3416;
+  color: #5a1208;
+}
+
+.scroll-section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(122, 28, 14, 0.45);
 }
 
 .scroll-heading {
@@ -116,13 +136,23 @@
   opacity: 0.8;
 }
 
+/* Metin boyutu ekranla birlikte büyür: mobilde 1rem, geniş ekranda en fazla 1.1rem. */
 .scroll-body {
   margin-top: 1rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
   line-height: 1.65;
 }
 
 .scroll-body p + p {
   margin-top: 0.8em;
+}
+
+/* Kapanış notu: ince bir çizgiyle ayrılmış, italik bir son söz. */
+.scroll-body .scroll-closing-note {
+  margin-top: 1.4em;
+  padding-top: 1em;
+  border-top: 1px solid rgba(122, 28, 14, 0.3);
+  font-style: italic;
 }
 
 /* Etiketler (teknolojiler): mürekkeple çizilmiş küçük yuvarlak çerçeveler. */

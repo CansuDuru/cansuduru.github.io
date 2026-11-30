@@ -12,10 +12,23 @@
       "pages": [
         {
           "heading": "Merhaba, ben Cansu",
-          "subheading": "Yer tutucu metin",
-          "body": "Bu paragraf yer tutucudur. Buraya kendini birkaç cümleyle tanıtan bir metin gelecek: ne üzerinde çalıştığın, neyi sevdiğin, neyi merak ettiğin.\n\nİkinci paragraf da yer tutucu. Uzun metinlerin parşömenin içinde nasıl kaydırıldığını görmek için biraz daha uzun tutuldu. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-          "meta": [],
-          "links": []
+          "subheading": "",
+          "body": [
+            "Bir yazılımın en sevdiğim kısmı, kimsenin görmediği yeri: veritabanından ekrana kadar verinin doğru, hızlı ve güvenle akmasını sağlayan katmanlar.",
+            "Ege Üniversitesi Bilgisayar Mühendisliği'nden 2026'da mezun oldum. Yapı Kredi Teknoloji'deki bir yıllık stajımda bankacılık üretim ortamında çalıştım. Java Spring Boot ve Oracle ile backend servisleri geliştirdim. İş ekiplerinin günlük operasyonunu kolaylaştıran bir ekranı da veritabanından React arayüzüne kadar uçtan uca teslim ettim. Outbox Pattern ile olay tabanlı entegrasyonlarda, sayfalama ve eşzamanlılık kontrolleriyle de gerçek veri hacminin getirdiği sorunlarda çalıştım.",
+            "Bu merakı kendi projelerimde büyük veriye ve yapay zekâya taşıdım. Kafka, Spark ve Flink ile gerçek zamanlı bir veri hattı kurdum, Go ile dağıtık bir oyun motoru yazdım. Bitirme projem MovieRecAI ise ruh halinizi anlayıp size film öneren ve AWS'de canlıda çalışan bir öneri sistemi.",
+            "Sağlam mimariyi, ölçülebilir sonuçları ve bir şeyin neden öyle çalıştığını anlamayı seviyorum. Kod yazmadığım zamanlarda doğa yürüyüşüne çıkıyor, pilates yapıyor, dans ediyor ya da yeni bir kitaba başlıyorum."
+          ],
+          "closingNote": "Peki neden bir kütüphane? Çünkü kitaplar hayatımın hep bir köşesinde oldu. Kendimi anlatmanın en samimi yolunun da sizi en sevdiğim yerlerden birinde ağırlamak olduğunu düşündüm. Raflar arasında dolaşırken beni biraz daha yakından tanıyacağınızı umuyorum.",
+          "meta": [
+            "İzmir · İstanbul · Uzaktan",
+            "Türkçe (ana dil) · İngilizce (ileri) · Almanca (başlangıç-orta)",
+            "Backend · Olay tabanlı sistemler · Büyük veri · AI/NLP"
+          ],
+          "links": [
+            { "label": "GitHub", "url": "https://github.com/CansuDuru" },
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" }
+          ]
         }
       ]
     },

@@ -134,12 +134,22 @@ function fillPage(element, section, index) {
   subheading.textContent = page.subheading || '';
   subheading.hidden = !page.subheading;
 
-  // Gövde metninde boş satırla ayrılan her parça ayrı bir paragraf olur.
-  const paragraphs = (page.body || '').split(/\n\s*\n/).filter(Boolean).map((text) => {
+  // Gövde iki biçimde yazılabilir:
+  //   - dizi: her eleman bir paragraf  → ["Paragraf 1", "Paragraf 2"]
+  //   - tek metin: boş satırla (\n\n) ayrılan parçalar ayrı paragraf olur
+  const bodyParts = Array.isArray(page.body) ? page.body : (page.body || '').split(/\n\s*\n/);
+  const paragraphs = bodyParts.filter(Boolean).map((text) => {
     const p = document.createElement('p');
     p.textContent = text;
     return p;
   });
+  // İsteğe bağlı kapanış notu: metnin sonunda, ayrı ve italik durur.
+  if (page.closingNote) {
+    const note = document.createElement('p');
+    note.className = 'scroll-closing-note';
+    note.textContent = page.closingNote;
+    paragraphs.push(note);
+  }
   find('.scroll-body').replaceChildren(...paragraphs);
 
   const meta = find('.scroll-meta');

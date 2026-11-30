@@ -104,6 +104,34 @@
   outline: none;
 }
 
+/* CV satırı: başlığın altında, solda klasik görünüm, sağda PDF indirme. */
+.menu-cv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+  border-bottom: 1px dashed rgba(58, 37, 21, 0.35);
+}
+
+.menu-pdf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  color: #7a1f10;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu-pdf:hover,
+.menu-pdf:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  outline: none;
+}
+
 /* Tur bağlantısı listeden biraz boşlukla ayrılır. */
 .menu-tour {
   margin-top: 0.8rem;
@@ -370,6 +398,11 @@
   transform: translateX(-50%);
   pointer-events: none;
   animation: hint-in 0.8s ease 0.8s both;
+}
+
+/* Menü açıkken salon "inert" olur; levha menünün karartmasının üstünde parlamasın. */
+.scene[inert] .salon-info {
+  visibility: hidden;
 }
 
 .salon-info strong {
@@ -662,6 +695,109 @@
   opacity: 0.85;
 }
 
+/* ---------- Fener kat seçicisi ---------- */
+
+/* Fener alanı: düğme fenerin tamamını kaplar; liste fenerin sağında açılır. */
+.lantern {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  z-index: 3; /* liste merdiven ve başlığın üstünde açılsın */
+}
+
+/* Düğme: raftaki parlayan nesnelerle aynı nefes alan parıltı ve hover parlaması. */
+.lantern-button {
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Liste: fenerin sağında, pirinç çerçeveli küçük bir katalog kartı. Sol iç boşluk, fare
+   fenerden listeye geçerken "boşluğa" düşüp hover'ı kaybetmesin diye (görünmez köprü). */
+.lantern-menu {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  padding-left: 0.6rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-0.4rem);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.lantern:hover .lantern-menu,
+.lantern.is-open .lantern-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+}
+
+/* Liste açıkken fenerin etiketi gizlenir. */
+.lantern:hover .hotspot-label,
+.lantern.is-open .hotspot-label {
+  opacity: 0;
+}
+
+.lantern-menu ol {
+  list-style: none;
+  min-width: 13rem;
+  padding: 0.35rem;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f4ead2, #e8d9b5);
+  box-shadow:
+    0 0 0 0.35rem #b8862f,
+    0 0 0 calc(0.35rem + 1px) rgba(255, 240, 200, 0.5),
+    0 14px 36px rgba(0, 0, 0, 0.7);
+}
+
+.lantern-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 42px;
+  padding: 0 0.8rem;
+  border-radius: 3px;
+  color: #3a2515;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Kat numarası: katalog kartlarındaki yer numarası gibi soluk. */
+.lantern-floor {
+  width: 1rem;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.lantern-menu a:hover,
+.lantern-menu a:focus-visible {
+  background: rgba(58, 37, 21, 0.1);
+  color: #8a1f12;
+  outline: none;
+}
+
+/* Bulunulan kat: koyu zemin, altın yazı. */
+.lantern-menu a[aria-current] {
+  background: #3a2515;
+  color: #f0cf7a;
+}
+
+.lantern-menu a[aria-current] .lantern-floor {
+  opacity: 0.8;
+}
+
 /* "← Salona dön": ekranın sol üstünde, pirinç kenarlı küçük bir levha. */
 .shelf-back {
   position: absolute;
@@ -716,6 +852,49 @@
   }
   .shelf-hint {
     animation-duration: 0.1s;
+  }
+}
+
+/* ---------- Köşedeki CV bağlantısı ---------- */
+
+/* Her sahnede sağ üst köşede sabit: pirinç kenarlı küçük bir levha ("← Salona dön" ile aynı dil).
+   CV görünümündeyken gizlenir (main.js gövdeye "route-cv" ekler). */
+.cv-corner {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(232, 199, 122, 0.6);
+  border-radius: 4px;
+  background: rgba(20, 14, 10, 0.75);
+  color: #e8c77a;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: border-color 0.6s ease, color 0.6s ease;
+}
+
+.cv-corner:hover,
+.cv-corner:focus-visible {
+  border-color: #e8c77a;
+  color: #fbeab0;
+  outline: none;
+}
+
+.route-cv .cv-corner {
+  display: none;
+}
+
+/* Dar ekranda salondaki info levhası üstte; köşedeki CV ile çakışmasın diye biraz aşağıda. */
+@media (max-width: 1100px) {
+  .salon-info {
+    top: 4.2rem;
   }
 }
 

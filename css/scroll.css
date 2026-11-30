@@ -272,7 +272,7 @@
 }
 
 /* Bağlantılar: bölüm adıyla aynı koyu kırmızı-kahve, kalın, kalın alt çizgili.
-   Sondaki işaret bağlantı türünü gösterir (aşağıda: ↗ yeni sekme, ✉ e-posta, ↓ indirme). */
+   Sondaki işaret bağlantı türünü gösterir (aşağıda: ↗ yeni sekme, ✉ e-posta, ↓ indirme, → site içi). */
 .scroll-links a {
   display: inline-flex;
   align-items: center;
@@ -295,6 +295,10 @@
 
 .scroll-links .link-mail::after {
   content: "✉"; /* e-posta uygulaması açılır */
+}
+
+.scroll-links .link-internal::after {
+  content: "→"; /* site içinde başka bir görünüme geçer */
 }
 
 .scroll-links .link-download::after {
@@ -430,4 +434,87 @@
     animation-duration: 0.1s !important;
     animation-delay: 0s !important;
   }
+}
+
+/* ---------- CV (klasik görünüm) ---------- */
+
+/* Her bölüm: kırmızı-kahve büyük harfli başlık ve sağına uzanan ince çizgi (bölüm adı gibi). */
+.cv-section {
+  margin-top: 1.5rem;
+}
+
+.cv-section:first-child {
+  margin-top: 0.4rem;
+}
+
+.cv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5a1208;
+}
+
+.cv-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(90, 18, 8, 0.4);
+}
+
+/* Bir kayıt (iş, proje, okul): kalın başlık, italik bilgi satırı, kısa metin, etiket satırı. */
+.cv-entry + .cv-entry {
+  margin-top: 0.9rem;
+}
+
+.cv-entry-title {
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+/* .scroll-body p + p kuralının büyük boşluğunu kayıt içinde küçült. */
+.scroll-body .cv-entry p + p,
+.scroll-body .cv-entry p {
+  margin-top: 0.15rem;
+}
+
+.cv-entry-meta {
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.cv-entry-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.cv-entry-tags {
+  font-size: 0.8rem;
+  color: #5c3d05;
+}
+
+/* Yetenek satırları: "Başlık: öğe · öğe". */
+.scroll-body .cv-group {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cv-group strong {
+  color: #5c3d05;
+}
+
+.scroll-body .cv-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.scroll-body .cv-text + .cv-text {
+  margin-top: 0.5em;
 }

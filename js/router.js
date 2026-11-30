@@ -43,6 +43,10 @@ export function parseHash(hash) {
   if (name === 'raf' && params.length === 1) {
     return { scene: 'shelf', sectionId: params[0] };
   }
+  // CV (klasik görünüm): tüm bölümlerin özeti, parşömen görünümünde tek sayfa.
+  if (name === 'cv' && params.length === 0) {
+    return { scene: 'parchment', cv: true };
+  }
   if (name === 'parsomen' && params.length === 2) {
     // Sayfa numarası 0, 1, 2... gibi negatif olmayan bir tam sayı olmalı.
     if (!/^\d+$/.test(params[1])) return null;

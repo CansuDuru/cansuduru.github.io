@@ -24,6 +24,8 @@ async function loadJson(path) {
 function showRoute(route, content, hotspots) {
   // Masa menüsü salonun ÜSTÜNDE açılan bir katman; bu yüzden menüdeyken salon da görünür kalır.
   const visibleScenes = route.scene === 'menu' ? ['salon', 'menu'] : [route.scene];
+  // CV görünümündeyken köşedeki "CV" bağlantısı gizlenir (zaten oradayız).
+  document.body.classList.toggle('route-cv', Boolean(route.cv));
 
   document.querySelectorAll('.scene').forEach((element) => {
     const name = element.dataset.scene;

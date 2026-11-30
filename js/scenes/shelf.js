@@ -2,6 +2,7 @@
 // yavaşça parlayan bir nesne ve görseldeki merdiven var.
 //   - Başlığa ya da nesneye tıklanınca → o bölümün parşömeni
 //   - Merdivenin üst yarısı → bir üst kat, alt yarısı → bir alt kat
+//   - Soldaki fener → tüm katların listesi; seçilen kata doğrudan geçilir
 //   - Fare tekerleği, ↑ ↓ tuşları ve (mobilde) yukarı/aşağı kaydırma da kat değiştirir
 //
 // Kat değişiminde görsel dikey kayar: eski kat bir yöne çıkarken yenisi öbür yönden girer.
@@ -42,8 +43,9 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     if (shouldShowHint()) element.append(createHint());
   }
 
-  // Klavyeyle merdiven kullanılıyorsa, yeni katta odağı yine merdivene vereceğiz.
+  // Klavyeyle merdiven ya da fener kullanılıyorsa, yeni katta odağı yine oraya vereceğiz.
   const focusedDirection = document.activeElement?.dataset?.direction;
+  const focusedLantern = !!document.activeElement?.closest?.('.lantern');
 
   const stage = buildStage(index, hotspots);
   const oldStage = element.querySelector('.shelf-stage:not(.is-leaving)');
@@ -72,7 +74,9 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
 
   element.insertBefore(stage, back);
 
-  if (focusedDirection) {
+  if (focusedLantern) {
+    stage.querySelector('.lantern-button')?.focus({ preventScroll: true });
+  } else if (focusedDirection) {
     const ladder = stage.querySelector(`.shelf-ladder[data-direction="${focusedDirection}"]`)
       || stage.querySelector('.shelf-ladder');
     ladder?.focus({ preventScroll: true });
@@ -108,6 +112,7 @@ function buildStage(index, hotspots) {
     createTitle(section.title, box.title, parchmentHash),
     createObject(section.title, box.object, parchmentHash),
     ...createLadder(index, box.ladder),
+    createLantern(index, box.lantern),
   );
   frame.append(layer);
   stage.append(frame);
@@ -161,6 +166,80 @@ function createLadder(index, ladder) {
     link.append(createLadderCue(part.direction), createLabel(`${part.arrow} ${part.target.title}`));
     return link;
   });
+}
+
+// Fener kat seçicisi: soldaki duvar fenerinin üstünde bir düğme ve yanında açılan kat listesi.
+//   - Fareyle üzerine gelince açılır (CSS :hover), uzaklaşınca kapanır.
+//   - Tıklayınca / dokununca / Enter ile "sabitlenir" (is-open); dışarı tıklayınca, Esc ile ya da
+//     bir kat seçince kapanır.
+//   - Liste rafların sırasıyla aynı: en üst kat en üstte. Bulunulan kat işaretlidir.
+function createLantern(index, box) {
+  const lantern = document.createElement('div');
+  lantern.className = 'lantern';
+  setBox(lantern, box);
+
+  const menuId = `lantern-menu-${floors[index].id}`;
+  const button = document.createElement('button');
+  button.type = 'button';
+  // shelf-object: raftaki parlayan nesnelerle aynı "nefes alan" parıltı (fener zaten bir ışık).
+  button.className = 'hotspot shelf-object lantern-button';
+  button.setAttribute('aria-label', 'Kat seç');
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', menuId);
+
+  button.append(createLabel('Katlar'));
+
+  const menu = document.createElement('nav');
+  menu.className = 'lantern-menu';
+  menu.id = menuId;
+  menu.setAttribute('aria-label', 'Katlar');
+  const list = document.createElement('ol');
+  for (let i = floors.length - 1; i >= 0; i--) {
+    const section = floors[i];
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = `#/raf/${section.id}`;
+    link.innerHTML = `<span class="lantern-floor" aria-hidden="true">${i + 1}</span>`;
+    link.append(section.title);
+    if (i === index) link.setAttribute('aria-current', 'page');
+    link.addEventListener('click', () => setLanternOpen(lantern, false));
+    item.append(link);
+    list.append(item);
+  }
+  menu.append(list);
+  lantern.append(button, menu);
+
+  button.addEventListener('click', (event) => {
+    const open = !lantern.classList.contains('is-open');
+    setLanternOpen(lantern, open);
+    // Klavyeyle açıldıysa (Enter/Space → event.detail 0) odak listedeki bulunulan kata gider.
+    if (open && event.detail === 0) {
+      menu.querySelector('[aria-current]')?.focus();
+    }
+  });
+
+  // Liste içinde ↑ ↓ ile gezinme, Esc ile kapatma. stopPropagation: aynı tuşlar listede
+  // değilken kat değiştiriyor; burada yalnızca liste içinde dolaşsın.
+  lantern.addEventListener('keydown', (event) => {
+    const links = [...menu.querySelectorAll('a')];
+    const current = links.indexOf(document.activeElement);
+    if (event.key === 'Escape' && lantern.classList.contains('is-open')) {
+      event.stopPropagation();
+      setLanternOpen(lantern, false);
+      button.focus();
+    } else if (current !== -1 && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+      event.preventDefault();
+      event.stopPropagation();
+      const next = event.key === 'ArrowDown' ? current + 1 : current - 1;
+      links[(next + links.length) % links.length].focus();
+    }
+  });
+  return lantern;
+}
+
+function setLanternOpen(lantern, open) {
+  lantern.classList.toggle('is-open', open);
+  lantern.querySelector('.lantern-button').setAttribute('aria-expanded', String(open));
 }
 
 // Merdivendeki kalıcı yön oku (⌃ / ⌄): merdivenin tıklanabilir olduğunu üstüne gelmeden
@@ -232,6 +311,12 @@ function setupInputs(element) {
       moveFloor(wheelSum > 0 ? -1 : 1);
     }
   }, { passive: true });
+
+  // Fener listesi sabitlenmişse (is-open), dışarıya tıklanınca kapanır.
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.lantern')) return;
+    element.querySelectorAll('.lantern.is-open').forEach((lantern) => setLanternOpen(lantern, false));
+  });
 
   // Ok tuşları: ↑ üst kat, ↓ alt kat.
   document.addEventListener('keydown', (event) => {

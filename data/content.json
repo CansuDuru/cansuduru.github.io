@@ -211,13 +211,17 @@
             { "label": "E-posta", "url": "mailto:cansuduru2004@gmail.com" },
             { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
             { "label": "GitHub", "url": "https://github.com/CansuDuru" },
-            { "label": "CV'yi indir (PDF)", "url": "assets/cv/Cansu_Duru_CV.pdf" }
+            { "label": "CV'yi görüntüle", "url": "#/cv" }
           ]
         }
       ]
     }
   ],
   "cv": {
-    "pdf": "assets/cv/Cansu_Duru_CV.pdf"
+    "pdf": "assets/cv/Cansu_Duru_CV.pdf",
+    "contactSection": "iletisim",
+    "summaries": {
+      "hakkimda": "Kurumsal backend geliştirmeden olay tabanlı mikroservis mimarisine, büyük veri mühendisliğinden full-stack bankacılık özelliklerine kadar üretim ortamına hazır backend sistemleri geliştiren bir Bilgisayar Mühendisliği mezunuyum. Java Spring Boot, Apache Kafka, Spark ve Flink ile RESTful API tasarımında uygulamalı deneyimim var; bankacılık üretim ortamında veritabanından backend'e, BFF katmanından React.js arayüzüne kadar uçtan uca modüller teslim ettim."
+    }
   }
 }

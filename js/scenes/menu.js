@@ -42,6 +42,11 @@ function buildMenu(element, content) {
           <h2 class="menu-title" id="menu-title">${content.site.name}</h2>
           <p class="menu-tagline">${content.site.tagline}</p>
         </header>
+        <!-- CV: klasik görünüm (parşömende tek sayfa) ve doğrudan PDF indirme. -->
+        <div class="menu-cv">
+          <a class="menu-link" href="#/cv">CV · klasik görünüm</a>
+          <a class="menu-pdf" href="${content.cv.pdf}" download>PDF ↓</a>
+        </div>
         <nav aria-label="Bölümler">
           <ul class="menu-list">${sectionItems}</ul>
         </nav>

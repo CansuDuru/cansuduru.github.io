@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cansu Duru — Kütüphane</title>
+  <!-- İlk ekran salon: görseli CSS/JS'i beklemeden indirmeye başla. Ekran yönüne göre yalnızca
+       biri indirilir (salon.js'teki <picture> ile aynı koşul). -->
+  <link rel="preload" as="image" href="assets/img/mobile/salon.webp" media="(orientation: portrait)">
+  <link rel="preload" as="image" href="assets/img/desktop/salon.webp" media="(orientation: landscape)">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/scenes.css">
   <link rel="stylesheet" href="css/scroll.css">

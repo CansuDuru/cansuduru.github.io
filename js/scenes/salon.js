@@ -26,8 +26,8 @@ export function renderSalon(element, { content, hotspots }) {
   frame.innerHTML = `
     <picture>
       <!-- Dikey ekranda mobil görsel, aksi hâlde masaüstü görseli seçilir. -->
-      <source media="(orientation: portrait)" srcset="assets/img/mobile/salon.jpg">
-      <img class="scene-image" src="assets/img/desktop/salon.jpg"
+      <source media="(orientation: portrait)" srcset="assets/img/mobile/salon.webp">
+      <img class="scene-image" src="assets/img/desktop/salon.webp"
            alt="Ahşap raflarla dolu büyük kütüphane salonu; sağda yeşil lambalı bir çalışma masası">
     </picture>
   `;

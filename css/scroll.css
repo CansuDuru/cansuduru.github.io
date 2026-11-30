@@ -1,6 +1,7 @@
 /* ---------- Parşömen ----------
 
-   Ölçüler parsomen.png'nin yarı boyutlu hâline göre (848 px genişlik) piksel cinsinden:
+   Ölçüler orijinal parsomen.png'nin (1696 px) yarı boyutuna göre (848 px genişlik) piksel cinsinden.
+   Sitedeki parsomen.webp daha küçük olabilir; background-size boyutu CSS'te belirlediği için fark etmez:
      - Ruloların yatay sınırı: x 112 – 738 (genişlik 626)
      - Üst rulo:  y 62   – 172  (yükseklik 110)
      - Kâğıt:     y 172  – 1086 (yükseklik 914)
@@ -28,7 +29,7 @@
 /* Üç parça da aynı görseli kullanır; sadece görselin hangi kısmının görüneceği değişir. */
 .scroll-roll,
 .scroll-paper {
-  background-image: url("../assets/img/desktop/parsomen.png");
+  background-image: url("../assets/img/parsomen.webp");
   background-repeat: no-repeat;
   background-size: calc(848 * var(--s)) auto;
 }

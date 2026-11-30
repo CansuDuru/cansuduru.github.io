@@ -1,2 +1,5 @@
 # macOS'un klasörlere eklediği gizli dosya
 .DS_Store
+
+# Orijinal büyük görseller yalnızca yerelde; siteye tools/convert-images.sh ile üretilen WebP gider.
+assets/img-source/

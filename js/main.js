@@ -45,6 +45,26 @@ function showRoute(route, content, hotspots) {
   });
 }
 
+// İlk sahne çizildikten sonra, tarayıcı boştayken sonraki olası sahnelerin görsellerini önceden
+// indirir: masa (parşömen arka planı), parşömen ve ilk raf katı. Tıklayınca beklenmesin.
+// Yalnızca ekran yönüne uyan klasör (mobil / masaüstü) indirilir.
+function warmUpImages(hotspots) {
+  const folder = window.matchMedia('(orientation: portrait)').matches ? 'mobile' : 'desktop';
+  const firstFloor = Object.keys(hotspots.shelf).sort((a, b) => a - b)[0];
+  const paths = [
+    `assets/img/${folder}/masa-yakin.webp`,
+    'assets/img/parsomen.webp',
+    `assets/img/${folder}/${hotspots.shelf[firstFloor].image}`,
+  ];
+  const load = () => paths.forEach((path) => { new Image().src = path; });
+  // Safari'de requestIdleCallback yok; orada kısa bir gecikmeyle başlat.
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(load, { timeout: 3000 });
+  } else {
+    setTimeout(load, 1500);
+  }
+}
+
 // İki dosyayı aynı anda (paralel) yükler; ikisi de gelince devam eder.
 Promise.all([loadJson('data/content.json'), loadJson('data/hotspots.json')])
   .then(([content, hotspots]) => {
@@ -53,6 +73,9 @@ Promise.all([loadJson('data/content.json'), loadJson('data/hotspots.json')])
       isValidSection: (id) => content.sections.some((section) => section.id === id),
       onRoute: (route) => showRoute(route, content, hotspots),
     });
+    // Salon görseli indikten sonra başlasın; ilk ekranla yarışmasın.
+    window.addEventListener('load', () => warmUpImages(hotspots), { once: true });
+    if (document.readyState === 'complete') warmUpImages(hotspots);
   })
   .catch((error) => {
     console.error(error);

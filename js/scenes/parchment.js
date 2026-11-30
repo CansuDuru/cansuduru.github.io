@@ -1,7 +1,7 @@
 // Parşömen sahnesi: masanın üstünde açılan parşömen ve içinde bir bölümün bir sayfası.
 // Aynı parşömen CV'nin klasik görünümünü de (#/cv) gösterir: tüm bölümlerin tek sayfalık özeti.
 //
-// Parşömen üç parçadan oluşur: üst rulo, kâğıt, alt rulo. Üçü de aynı parsomen.png'yi
+// Parşömen üç parçadan oluşur: üst rulo, kâğıt, alt rulo. Üçü de aynı parsomen.webp'yi
 // farklı yerlerinden gösterir (ayrıntılar css/scroll.css'te). Açılma, sayfa değiştirme
 // ve kapanma animasyonları; .scroll elemanına eklenen bir sınıfla tetiklenir:
 //   is-opening → kâğıt 0'dan tam boya açılır
@@ -72,8 +72,8 @@ function buildParchment(element) {
   element.innerHTML = `
     <div class="scene-frame">
       <picture>
-        <source media="(orientation: portrait)" srcset="assets/img/mobile/masa-yakin.jpg">
-        <img class="scene-image" src="assets/img/desktop/masa-yakin.jpg" alt="">
+        <source media="(orientation: portrait)" srcset="assets/img/mobile/masa-yakin.webp">
+        <img class="scene-image" src="assets/img/desktop/masa-yakin.webp" alt="">
       </picture>
     </div>
 

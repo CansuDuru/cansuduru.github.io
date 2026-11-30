@@ -1,0 +1,58 @@
+// Giriş noktası: içeriği yükler, router'ı başlatır ve doğru sahneyi gösterir.
+import { startRouter } from './router.js';
+import { renderSalon } from './scenes/salon.js';
+import { renderMenu } from './scenes/menu.js';
+import { renderShelf } from './scenes/shelf.js';
+import { renderParchment } from './scenes/parchment.js';
+
+// Sahne adı → o sahneyi çizen fonksiyon. Adlar index.html'deki data-scene ile aynı.
+const SCENE_RENDERERS = {
+  salon: renderSalon,
+  menu: renderMenu,
+  shelf: renderShelf,
+  parchment: renderParchment,
+};
+
+async function loadJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) {
+    throw new Error(`${path} yüklenemedi (${response.status})`);
+  }
+  return response.json();
+}
+
+function showRoute(route, content, hotspots) {
+  // Masa menüsü salonun ÜSTÜNDE açılan bir katman; bu yüzden menüdeyken salon da görünür kalır.
+  const visibleScenes = route.scene === 'menu' ? ['salon', 'menu'] : [route.scene];
+
+  document.querySelectorAll('.scene').forEach((element) => {
+    const name = element.dataset.scene;
+    const isVisible = visibleScenes.includes(name);
+    // Sahne bu değişiklikten önce de açık mıydı? (ör. parşömende sayfa değişimi)
+    const wasActive = element.classList.contains('is-active');
+    element.classList.toggle('is-active', isVisible);
+    // Menü açıkken salon görünür ama etkileşime kapalı olsun (inert): fareyle tıklanamaz,
+    // Tab ile ulaşılamaz. Böylece klavye kullanıcısı menünün arkasına "kaçmaz".
+    if (name === 'salon') {
+      element.inert = route.scene === 'menu';
+    }
+    if (isVisible) {
+      // Her sahne aynı "bağlam" nesnesini alır; ihtiyacı olanı kullanır.
+      SCENE_RENDERERS[name](element, { route, content, hotspots, wasActive });
+    }
+  });
+}
+
+// İki dosyayı aynı anda (paralel) yükler; ikisi de gelince devam eder.
+Promise.all([loadJson('data/content.json'), loadJson('data/hotspots.json')])
+  .then(([content, hotspots]) => {
+    document.querySelector('.loading').remove();
+    startRouter({
+      isValidSection: (id) => content.sections.some((section) => section.id === id),
+      onRoute: (route) => showRoute(route, content, hotspots),
+    });
+  })
+  .catch((error) => {
+    console.error(error);
+    document.querySelector('.loading').textContent = 'İçerik yüklenemedi.';
+  });

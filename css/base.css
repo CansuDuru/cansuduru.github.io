@@ -1,0 +1,40 @@
+/* Temel sıfırlama: tarayıcıların farklı varsayılan boşluklarını kaldırır */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sayfa tam ekran bir "sahne" gibi davranacak, kaydırma çubuğu olmayacak */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #1b1410; /* fotoğraflar yüklenene kadar görünen koyu ahşap tonu */
+  color: #f3e9d8;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#app {
+  position: relative; /* sahneler ileride bunun içine "absolute" yerleşecek */
+  width: 100%;
+  height: 100%;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.7;
+}
+
+/* "hidden" niteliği verilen öğe, CSS'te display verilmiş olsa bile gizli kalsın. */
+[hidden] {
+  display: none !important;
+}

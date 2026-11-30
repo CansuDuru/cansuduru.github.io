@@ -1,0 +1,113 @@
+{
+  "site": {
+    "title": "Cansu Duru — Kütüphane",
+    "name": "Cansu Duru",
+    "tagline": "Bilgisayar Mühendisi"
+  },
+  "sections": [
+    {
+      "id": "hakkimda",
+      "title": "Hakkımda",
+      "floor": 1,
+      "pages": [
+        {
+          "heading": "Merhaba, ben Cansu",
+          "subheading": "Yer tutucu metin",
+          "body": "Bu paragraf yer tutucudur. Buraya kendini birkaç cümleyle tanıtan bir metin gelecek: ne üzerinde çalıştığın, neyi sevdiğin, neyi merak ettiğin.\n\nİkinci paragraf da yer tutucu. Uzun metinlerin parşömenin içinde nasıl kaydırıldığını görmek için biraz daha uzun tutuldu. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+          "meta": [],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "deneyim",
+      "title": "Deneyim",
+      "floor": 2,
+      "pages": [
+        {
+          "heading": "Pozisyon adı",
+          "subheading": "Şirket · 2024 – Günümüz",
+          "body": "Yer tutucu: bu pozisyonda neler yaptığını anlatan kısa bir metin.",
+          "meta": ["Teknoloji 1", "Teknoloji 2"],
+          "links": []
+        },
+        {
+          "heading": "Pozisyon adı",
+          "subheading": "Şirket · 2023",
+          "body": "Yer tutucu: bu pozisyonda neler yaptığını anlatan kısa bir metin.",
+          "meta": ["Teknoloji 1"],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "projeler",
+      "title": "Projeler",
+      "floor": 3,
+      "pages": [
+        {
+          "heading": "MovieRecAI",
+          "subheading": "Ruh haline göre film önerisi",
+          "body": "Yer tutucu: projenin ne yaptığı, nasıl yapıldığı ve senin rolün.",
+          "meta": ["FastAPI", "PostgreSQL", "React", "AWS"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/" }]
+        },
+        {
+          "heading": "Proje 2",
+          "subheading": "Kısa açıklama",
+          "body": "Yer tutucu: projenin ne yaptığı, nasıl yapıldığı ve senin rolün.",
+          "meta": ["Teknoloji"],
+          "links": []
+        },
+        {
+          "heading": "Proje 3",
+          "subheading": "Kısa açıklama",
+          "body": "Yer tutucu: projenin ne yaptığı, nasıl yapıldığı ve senin rolün.",
+          "meta": ["Teknoloji"],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "yetenekler-egitim",
+      "title": "Yetenekler ve Eğitim",
+      "floor": 4,
+      "pages": [
+        {
+          "heading": "Yetenekler",
+          "subheading": "Yer tutucu",
+          "body": "Yer tutucu: kullandığın diller, araçlar ve alanlar.",
+          "meta": ["Python", "JavaScript", "SQL"],
+          "links": []
+        },
+        {
+          "heading": "Eğitim",
+          "subheading": "Üniversite · Bilgisayar Mühendisliği",
+          "body": "Yer tutucu: okul, bölüm, yıllar ve öne çıkan dersler.",
+          "meta": [],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "iletisim",
+      "title": "İletişim",
+      "floor": 5,
+      "pages": [
+        {
+          "heading": "Bana ulaşın",
+          "subheading": "Yer tutucu",
+          "body": "Yer tutucu: kısa bir davet cümlesi.",
+          "meta": [],
+          "links": [
+            { "label": "GitHub", "url": "https://github.com/" },
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+          ]
+        }
+      ]
+    }
+  ],
+  "cv": {
+    "pdf": "assets/cv/cansu-duru-cv.pdf"
+  }
+}

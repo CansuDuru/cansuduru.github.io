@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cansu Duru — Kütüphane</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/scroll.css">
+  <!-- type="module": import/export kullanabilmemizi sağlar ve script'i otomatik olarak
+       "defer" gibi çalıştırır (HTML tamamen okunduktan sonra). -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main id="app">
+    <p class="loading">Kütüphane açılıyor…</p>
+
+    <!-- Her sahne bir div. Hangisinin görüneceğine router karar verir (.is-active sınıfı).
+         data-scene değeri, main.js'teki sahne adlarıyla birebir aynı olmalı. -->
+    <div class="scene" data-scene="salon"></div>
+    <div class="scene" data-scene="menu"></div>
+    <div class="scene" data-scene="shelf"></div>
+    <div class="scene" data-scene="parchment"></div>
+  </main>
+
+  <!-- GEÇİCİ: sadece geliştirme sırasında sahneler arası gezmek için.
+       Gerçek tıklanabilir alanlar geldikçe kaldırılacak. -->
+  <nav class="dev-nav" aria-label="Geliştirici gezinmesi">
+    <a href="#/salon">salon</a>
+    <a href="#/menu">menu</a>
+    <a href="#/raf/hakkimda">raf/hakkimda</a>
+    <a href="#/raf/projeler">raf/projeler</a>
+    <a href="#/parsomen/projeler/0">parsomen/projeler/0</a>
+    <a href="#/parsomen/iletisim/2">parsomen/iletisim/2</a>
+    <a href="#/raf/olmayan-bolum">hatalı bölüm</a>
+    <a href="#/sacma">hatalı rota</a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,350 @@
+/* Her sahne #app'in tamamını kaplar; varsayılan olarak gizlidir. */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  font-size: 2rem;
+}
+
+/* Router'ın seçtiği sahne görünür olur. */
+.scene.is-active {
+  display: grid;
+}
+
+/* ---------- Masa menüsü (katalog kartı) ---------- */
+
+/* Salonun üstünde bir katman: yarı saydam arka plan, salon arkadan görünür. */
+.scene[data-scene="menu"] {
+  z-index: 1;
+  padding: 1rem 1rem 3.5rem; /* altta geçici dev-nav'a yer */
+  background: rgba(10, 6, 4, 0.6);
+  animation: fade-in 0.7s ease both;
+}
+
+/* Pirinç çerçeve: altın tonlarında bir geçiş ve iç/dış gölgelerle metal kenar hissi. */
+.menu-frame {
+  width: min(92vw, 30rem);
+  padding: 0.6rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f1d589 0%, #b8862f 30%, #e7c36d 55%, #8a5f1e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 240, 200, 0.5),
+    0 18px 50px rgba(0, 0, 0, 0.7);
+  animation: card-in 0.8s ease both;
+}
+
+/* Kart: krem kâğıt üstüne koyu kahve mürekkep. */
+.menu-card {
+  position: relative;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  padding: 1.6rem 1.8rem 1.4rem;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f4ead2, #e8d9b5);
+  color: #3a2515;
+  font-size: 1.05rem;
+}
+
+.menu-card:focus {
+  outline: none; /* odak karta programla geliyor; çerçeve çizmeye gerek yok */
+}
+
+/* Başlığın altındaki kırmızı çizgi: katalog kartlarının klasik ayırıcısı. */
+.menu-header {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid rgba(170, 40, 40, 0.65);
+  line-height: 1.3;
+}
+
+.menu-title {
+  font-size: 1.6rem;
+  font-weight: normal;
+}
+
+.menu-tagline {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.menu-list {
+  list-style: none;
+}
+
+/* Her satırın altında açık mavi çizgi (eski katalog kartlarındaki satır çizgileri). */
+.menu-list li {
+  border-bottom: 1px solid rgba(110, 150, 190, 0.4);
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: inherit;
+  text-decoration: none;
+  min-height: 44px; /* dokunmatik ekranda rahat basılsın */
+}
+
+.menu-number {
+  width: 1.4rem; /* sabit genişlik: bölüm adları alt alta hizalı başlasın */
+  font-size: 0.8rem;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Üzerine gelince ya da Tab ile seçilince: mürekkep koyulaşır, altı çizilir. */
+.menu-link:hover,
+.menu-link:focus-visible {
+  color: #8a1f12;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  outline: none;
+}
+
+/* Tur bağlantısı listeden biraz boşlukla ayrılır. */
+.menu-tour {
+  margin-top: 0.8rem;
+  font-style: italic;
+}
+
+.menu-close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+.menu-close:hover,
+.menu-close:focus-visible {
+  opacity: 1;
+  outline: 2px solid rgba(138, 31, 18, 0.6);
+  outline-offset: -6px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Kart hafifçe aşağıdan yukarı kayarak belirir. */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Sahne çerçevesi (görsel + tıklanabilir alanlar) ---------- */
+
+/* Görselin taşmasını kırpıyoruz; ekranı "cover" gibi dolduracak. */
+.scene {
+  overflow: hidden;
+}
+
+/* Çerçeve her zaman görselin oranındadır (aspect-ratio). Genişliği, ekranı tamamen
+   dolduracak kadar seçilir: ekran genişliği ya da "yükseklik × oran", hangisi büyükse.
+   Taşan kısım ortalanıp kırpılır. Yüzde koordinatlar bu çerçeveye göre hesaplandığı için
+   tıklanabilir alanlar ekran boyutu değişse de görseldeki yerinden kaymaz. */
+.scene-frame {
+  --ratio: calc(2752 / 1536); /* masaüstü görselin genişlik / yükseklik oranı */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 100dvh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  transform: translate(-50%, -50%);
+}
+
+.scene-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Yatay ekranda masaüstü alanları, dikey ekranda mobil alanları göster. */
+.hotspots--mobile {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .scene-frame {
+    --ratio: calc(1408 / 3040); /* mobil görselin oranı */
+  }
+  .hotspots--desktop {
+    display: none;
+  }
+  .hotspots--mobile {
+    display: block;
+  }
+}
+
+/* ---------- Tıklanabilir alanlar ---------- */
+
+/* Konum ve boyut, JS'in verdiği --x --y --w --h yüzde değerlerinden gelir. */
+.hotspot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: calc(var(--h) * 1%);
+  border-radius: 40%;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Parlama: sıcak, ortası parlak kenarları silik bir ışık. Varsayılan olarak görünmez. */
+.hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(255, 210, 130, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+/* Etiket: alanın ortasında küçük, koyu bir kart. */
+.hotspot-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.4em 0.9em;
+  border: 1px solid rgba(232, 199, 122, 0.6);
+  border-radius: 4px;
+  background: rgba(20, 14, 10, 0.75);
+  color: #f3e9d8;
+  font-size: 1rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+/* Fareyle üstüne gelince ya da klavyeyle (Tab) seçilince parlama ve etiket belirir. */
+.hotspot:hover::before,
+.hotspot:focus-visible::before,
+.hotspot:hover .hotspot-label,
+.hotspot:focus-visible .hotspot-label {
+  opacity: 1;
+}
+
+/* Klavye kullanıcısı nerede olduğunu görsün. */
+.hotspot:focus-visible {
+  outline: 2px dashed #e8c77a;
+  outline-offset: -4px;
+}
+
+/* Dokunmatik ekranda "üstüne gelme" yok; alanların nerede olduğunu baştan hafifçe göster. */
+@media (hover: none) {
+  .hotspot::before {
+    opacity: 0.5;
+  }
+  .hotspot-label {
+    opacity: 0.9;
+  }
+}
+
+/* ---------- Karşılama bloğu (sol alt: ad, unvan, ipucu) ---------- */
+
+/* Görsel çerçevesine değil ekrana göre konumlanır: görsel kırpılsa bile hep köşede kalır. */
+.salon-intro {
+  position: absolute;
+  left: clamp(1rem, 4vw, 3.5rem);
+  bottom: 4.5rem; /* geçici dev-nav çubuğunun üstünde kalsın */
+  max-width: calc(100% - 2rem);
+  pointer-events: none; /* altındaki tıklanabilir alanları engellemesin */
+  animation: hint-in 0.8s ease both;
+}
+
+/* Yazının arkasında yumuşak bir karartma: zemin açık olsa da okunabilsin. */
+.salon-intro::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -4rem -2rem -4rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at 30% 60%, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+
+/* Ad: altın yaldız. Renk geçişi harflerin içine "kırpılır" (background-clip: text). */
+.salon-name {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #f8e7a8 0%, #d9ac4f 55%, #a5762a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8)); /* hafif kabartma etkisi */
+}
+
+.salon-tagline {
+  margin-top: 0.3em;
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase; /* lang="tr" sayesinde "i" doğru şekilde "İ" olur */
+  color: #e9dcc3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* İlk giriş ipucu: belirir, 6 sn kalır, sonra kaybolur. */
+.salon-hint {
+  margin-top: 0.9rem;
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  font-style: italic;
+  color: #f3e9d8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  animation: hint-in 0.8s ease 0.4s both, hint-out 0.8s ease 6s forwards;
+}
+
+@keyframes hint-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hint-out {
+  to { opacity: 0; }
+}
+
+/* Hareket azaltma tercihi açıksa geçişleri neredeyse anlık yap. */
+@media (prefers-reduced-motion: reduce) {
+  .hotspot::before,
+  .hotspot-label {
+    transition-duration: 0.1s;
+  }
+  .salon-intro,
+  .salon-hint,
+  .scene[data-scene="menu"],
+  .menu-frame {
+    animation-duration: 0.1s;
+  }
+}
+
+/* GEÇİCİ geliştirici gezinmesi: ekranın altında sabit bir link çubuğu. */
+.dev-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto; /* dar ekranda tek satır kalsın, yana kaydırılsın */
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  font: 14px/1.4 monospace;
+}
+
+.dev-nav a {
+  color: #e8c77a;
+}

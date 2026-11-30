@@ -1,0 +1,288 @@
+/* ---------- Parşömen ----------
+
+   Ölçüler parsomen.png'nin yarı boyutlu hâline göre (848 px genişlik) piksel cinsinden:
+     - Ruloların yatay sınırı: x 112 – 738 (genişlik 626)
+     - Üst rulo:  y 62   – 172  (yükseklik 110)
+     - Kâğıt:     y 172  – 1086 (yükseklik 914)
+     - Alt rulo:  y 1086 – 1204 (yükseklik 118)
+
+   --s: "görseldeki 1 piksel ekranda kaç px?" Parşömenin genişliği değişince her şey
+   (rulo yükseklikleri, görselin kaydırılması) bu tek değere göre ölçeklenir. */
+
+.scroll {
+  /* Genişlik: ekranın %92'si, en fazla 40rem; ekran çok alçaksa (yatay telefon)
+     rulolara yer kalsın diye yüksekliğe göre de sınırlanır. */
+  --scroll-w: min(92vw, 40rem, calc((100dvh - 6rem) * 1.1));
+  --s: calc(var(--scroll-w) / 626);
+  /* Kâğıdın açık hâldeki yüksekliği: görseldeki doğal boyu, ama ekrana sığacak kadar. */
+  --paper-h: min(calc(914 * var(--s)), calc(100dvh - 228 * var(--s) - 6rem));
+
+  position: relative;
+  width: var(--scroll-w);
+  margin-bottom: 2.5rem; /* geçici dev-nav çubuğuna yer */
+  font-size: 1rem;
+  /* drop-shadow, kutuya değil görselin saydam olmayan kısmına gölge düşürür. */
+  filter: drop-shadow(0 1.2rem 1.2rem rgba(0, 0, 0, 0.55));
+}
+
+/* Üç parça da aynı görseli kullanır; sadece görselin hangi kısmının görüneceği değişir. */
+.scroll-roll,
+.scroll-paper {
+  background-image: url("../assets/img/desktop/parsomen.png");
+  background-repeat: no-repeat;
+  background-size: calc(848 * var(--s)) auto;
+}
+
+/* Rulolar kâğıdın üstünde dursun. */
+.scroll-roll {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-roll--top {
+  height: calc(110 * var(--s));
+  background-position: calc(-112 * var(--s)) calc(-62 * var(--s));
+}
+
+.scroll-roll--bottom {
+  height: calc(118 * var(--s));
+  background-position: calc(-112 * var(--s)) calc(-1086 * var(--s));
+}
+
+/* Kâğıt: yüksekliği animasyonla değişir. Görsel üstten sabit olduğu için kâğıt
+   yukarıdan aşağıya doğru açılıyormuş gibi görünür. */
+.scroll-paper {
+  height: var(--paper-h);
+  overflow: hidden;
+  background-position: calc(-112 * var(--s)) calc(-172 * var(--s));
+}
+
+/* İçerik kutusu kâğıdın tam açık boyunda sabit durur; kâğıt açılırken metin
+   yeniden dizilmez, sadece görünür hâle gelir. Yan boşluklar kâğıdın kenarlarına göre. */
+.scroll-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--paper-h);
+  /* Üst boşluk: üst rulonun gölgeli alt kenarı yazının üstüne binmesin. */
+  padding: calc(14 * var(--s) + 0.8rem) calc(35 * var(--s) + 1.2rem) 0.3rem calc(40 * var(--s) + 1.2rem);
+  color: #3b2412; /* koyu kahve mürekkep */
+}
+
+.scroll-close {
+  position: absolute;
+  top: calc(14 * var(--s));
+  right: calc(35 * var(--s) + 0.2rem);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  font-size: 1.6rem;
+  text-decoration: none;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Uzun metin parşömenin içinde kayar. */
+.scroll-content {
+  flex: 1;
+  min-height: 0; /* flex içinde kaydırmanın çalışması için gerekli */
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 36, 18, 0.4) transparent;
+}
+
+.scroll-section {
+  padding-right: 2.5rem; /* kapat düğmesinin altına girmesin */
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #5e3416;
+}
+
+.scroll-heading {
+  margin-top: 0.3rem;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.scroll-subheading {
+  margin-top: 0.2rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.scroll-body {
+  margin-top: 1rem;
+  line-height: 1.65;
+}
+
+.scroll-body p + p {
+  margin-top: 0.8em;
+}
+
+/* Etiketler (teknolojiler): mürekkeple çizilmiş küçük yuvarlak çerçeveler. */
+.scroll-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.scroll-meta li {
+  padding: 0.15em 0.7em;
+  border: 1px solid rgba(59, 36, 18, 0.4);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.scroll-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-top: 0.6rem;
+  list-style: none;
+}
+
+.scroll-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #7a1f10;
+  text-underline-offset: 0.2em;
+}
+
+/* Alt satır: geri oku, sayfa göstergesi, ileri oku. */
+.scroll-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scroll-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+  font-size: 1.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scroll-arrow--prev {
+  opacity: 0.5; /* geri oku daha soluk */
+}
+
+/* İlk ya da son sayfada ilgili ok görünmez ve Tab ile seçilemez, ama yerini korur. */
+.scroll-arrow.is-disabled {
+  visibility: hidden;
+}
+
+.scroll-indicator {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.scroll-close:hover,
+.scroll-close:focus-visible,
+.scroll-arrow:hover,
+.scroll-arrow:focus-visible {
+  opacity: 1;
+  background: rgba(59, 36, 18, 0.1);
+  border-radius: 50%;
+  outline: none;
+}
+
+.scroll-content:focus-visible {
+  outline: 1px dashed rgba(59, 36, 18, 0.5);
+  outline-offset: 4px;
+}
+
+/* ---------- Animasyonlar ---------- */
+
+/* Açılma: parşömen belirir, sonra kâğıt açılır, en son mürekkep (yazı) görünür. */
+.scroll.is-opening {
+  animation: scroll-appear 0.3s ease both;
+}
+.scroll.is-opening .scroll-paper {
+  animation: paper-open 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) 0.25s both;
+}
+.scroll.is-opening .scroll-inner {
+  animation: ink-in 0.6s ease 0.9s both;
+}
+
+/* Sayfa değişimi: yarıya kadar sarılıp yeniden açılır; yazı ortada değişir. */
+.scroll.is-turning .scroll-paper {
+  animation: paper-turn 0.8s ease-in-out both;
+}
+.scroll.is-turning .scroll-inner {
+  animation: ink-swap 0.8s ease both;
+}
+
+/* Kapanma: yazı kaybolur, kâğıt sarılır, parşömen kaybolur.
+   Son animasyon (scroll-fade-out) bitince JS adresi değiştirir. */
+.scroll.is-closing .scroll-inner {
+  animation: ink-out 0.2s ease both;
+}
+.scroll.is-closing .scroll-paper {
+  animation: paper-close 0.7s ease-in both;
+}
+.scroll.is-closing {
+  animation: scroll-fade-out 0.3s ease 0.65s both;
+}
+
+@keyframes scroll-appear {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes scroll-fade-out {
+  to { opacity: 0; transform: translateY(1rem); }
+}
+
+@keyframes paper-open {
+  from { height: 0; }
+  to { height: var(--paper-h); }
+}
+
+@keyframes paper-close {
+  from { height: var(--paper-h); }
+  to { height: 0; }
+}
+
+@keyframes paper-turn {
+  0%, 100% { height: var(--paper-h); }
+  50% { height: calc(var(--paper-h) * 0.5); }
+}
+
+@keyframes ink-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ink-out {
+  to { opacity: 0; }
+}
+
+@keyframes ink-swap {
+  0%, 100% { opacity: 1; }
+  35%, 65% { opacity: 0; }
+}
+
+/* Hareket azaltma tercihi açıksa animasyonlar neredeyse anlık olur. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll,
+  .scroll * {
+    animation-duration: 0.1s !important;
+    animation-delay: 0s !important;
+  }
+}

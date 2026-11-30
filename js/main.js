@@ -1,5 +1,6 @@
 // Giriş noktası: içeriği yükler, router'ı başlatır ve doğru sahneyi gösterir.
 import { startRouter } from './router.js';
+import { detectLanguage, getLanguage, loadLanguage, loadContent, setLanguage, t } from './i18n.js';
 import { renderSalon } from './scenes/salon.js';
 import { renderMenu } from './scenes/menu.js';
 import { renderShelf } from './scenes/shelf.js';
@@ -26,14 +27,14 @@ async function loadJson(path) {
 function pageTitle(route, content) {
   const name = content.site.name;
   const section = content.sections.find((item) => item.id === route.sectionId);
-  if (route.cv) return `Özgeçmiş · ${name}`;
-  if (route.scene === 'menu') return `Katalog · ${name}`;
-  if (route.scene === 'shelf') return `${section.title} · ${section.floor}. kat · ${name}`;
+  if (route.cv) return t('title.cv', { name });
+  if (route.scene === 'menu') return t('title.menu', { name });
+  if (route.scene === 'shelf') return t('title.shelf', { section: section.title, floor: section.floor, name });
   if (route.scene === 'parchment') {
     const page = section.pages[route.pageIndex];
-    return page ? `${page.heading} · ${section.title} · ${name}` : `${section.title} · ${name}`;
+    return t('title.page', { heading: page?.heading ?? section.title, section: section.title, name });
   }
-  return `${name} — Kütüphane`;
+  return t('title.salon', { name });
 }
 
 function showRoute(route, content, hotspots) {
@@ -81,8 +82,24 @@ function warmUpImages(hotspots) {
   }
 }
 
-// İki dosyayı aynı anda (paralel) yükler; ikisi de gelince devam eder.
-Promise.all([loadJson('data/content.json'), loadJson('data/hotspots.json')])
+// Sağ üstteki TR | EN düğmesi: seçili dil işaretlenir; diğerine basınca sayfa aynı sahnede,
+// yeni dille yeniden yüklenir (setLanguage).
+function setupLanguageSwitch() {
+  for (const button of document.querySelectorAll('.lang-switch button')) {
+    const isCurrent = button.dataset.lang === getLanguage();
+    button.setAttribute('aria-pressed', String(isCurrent));
+    button.addEventListener('click', () => setLanguage(button.dataset.lang));
+  }
+}
+
+// Önce dil ve arayüz metinleri; ardından içerik ve koordinatlar aynı anda (paralel) yüklenir.
+loadLanguage(detectLanguage())
+  .then(() => {
+    document.querySelector('.loading').textContent = t('app.loading');
+    document.querySelector('.cv-corner').setAttribute('aria-label', t('app.cvCorner'));
+    setupLanguageSwitch();
+    return Promise.all([loadContent(), loadJson('data/hotspots.json')]);
+  })
   .then(([content, hotspots]) => {
     document.querySelector('.loading').remove();
     startRouter({
@@ -95,5 +112,5 @@ Promise.all([loadJson('data/content.json'), loadJson('data/hotspots.json')])
   })
   .catch((error) => {
     console.error(error);
-    document.querySelector('.loading').textContent = 'İçerik yüklenemedi.';
+    document.querySelector('.loading').textContent = t('app.error');
   });

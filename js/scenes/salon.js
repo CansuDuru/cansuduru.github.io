@@ -1,4 +1,5 @@
 // Salon sahnesi: tam ekran salon görseli ve üzerine yüzde koordinatla yerleşen tıklanabilir alanlar.
+import { t } from '../i18n.js';
 
 // Info levhası oturum başına bir kez gösterilir; bu anahtar "gösterildi" bilgisini tutar.
 const HINT_SEEN_KEY = 'salonInfoSeen';
@@ -36,10 +37,10 @@ export function renderSalon(element, { content, hotspots, wasActive }) {
     <picture>
       <!-- Dikey ekranda mobil görsel, aksi hâlde masaüstü görseli seçilir. -->
       <source media="(orientation: portrait)" srcset="assets/img/mobile/salon.webp">
-      <img class="scene-image" src="assets/img/desktop/salon.webp"
-           alt="Ahşap raflarla dolu büyük kütüphane salonu; sağda yeşil lambalı bir çalışma masası">
+      <img class="scene-image" src="assets/img/desktop/salon.webp" alt="">
     </picture>
   `;
+  frame.querySelector('.scene-image').alt = t('salon.alt');
   frame.append(
     createHotspotLayer(hotspots.salon.desktop, 'desktop', targets, element),
     createHotspotLayer(hotspots.salon.mobile, 'mobile', targets, element),
@@ -50,7 +51,7 @@ export function renderSalon(element, { content, hotspots, wasActive }) {
 }
 
 // Sol alttaki karşılama bloğu: ad ve unvan.
-// Metinler content.json'dan gelir; değiştirmek için koda dokunmak gerekmez.
+// Metinler içerik dosyasından (data/content.<dil>.json) gelir; değiştirmek için koda dokunmak gerekmez.
 function createIntro(site) {
   const intro = document.createElement('header');
   intro.className = 'salon-intro';
@@ -73,10 +74,16 @@ function createIntro(site) {
 function createInfo(scene) {
   const info = document.createElement('div');
   info.className = 'salon-info';
-  info.innerHTML = `
-    <p><strong>Masaya oturun:</strong> tüm bölümlere hızlı bakış</p>
-    <p><strong>Raflara yaklaşın:</strong> kütüphaneyi kat kat keşfedin</p>
-  `;
+  for (const [title, text] of [
+    [t('salon.info.desk'), t('salon.info.deskText')],
+    [t('salon.info.shelves'), t('salon.info.shelvesText')],
+  ]) {
+    const line = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = title;
+    line.append(strong, ` ${text}`);
+    info.append(line);
+  }
 
   const dismiss = (event) => {
     if (!event.target.closest('.hotspot')) return;
@@ -103,7 +110,10 @@ function createHotspotLayer(items, device, targets, scene) {
     link.className = 'hotspot';
     link.dataset.action = item.action;
     link.href = targets[item.action];
-    link.setAttribute('aria-label', item.detail ? `${item.label} (${item.detail})` : item.label);
+    // Etiket ve açıklama eyleme göre dil dosyasından gelir (salon.menu, salon.shelves.detail…).
+    const labelText = t(`salon.${item.action}`);
+    const detailText = t(`salon.${item.action}.detail`);
+    link.setAttribute('aria-label', `${labelText} (${detailText})`);
     // Aynı yere giden ikinci alan (ör. sağ galerideki raflar) fareyle tıklanabilir kalır ama
     // klavye ve ekran okuyucu onu atlar: aynı bağlantı iki kez okunmasın.
     if (seenActions.has(item.action)) {
@@ -131,12 +141,10 @@ function createHotspotLayer(items, device, targets, scene) {
     const label = document.createElement('span');
     label.className = 'hotspot-label';
     // Etiket iki satır: ne yapılacağı ve altında küçük bir açıklama (ör. "hızlı bakış").
-    label.textContent = item.label;
-    if (item.detail) {
-      const detail = document.createElement('small');
-      detail.textContent = item.detail;
-      label.append(detail);
-    }
+    label.textContent = labelText;
+    const detail = document.createElement('small');
+    detail.textContent = detailText;
+    label.append(detail);
     label.setAttribute('aria-hidden', 'true'); // aria-label zaten okunuyor, iki kez okunmasın
     link.append(label);
 

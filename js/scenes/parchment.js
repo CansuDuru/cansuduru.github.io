@@ -8,6 +8,7 @@
 //   is-turning → kâğıt yarıya kadar sarılıp yeniden açılır (sayfa değişimi)
 //   is-closing → kâğıt sarılır, parşömen kaybolur, kullanıcı geldiği yere döner
 import { getReturnHash } from '../router.js';
+import { t } from '../i18n.js';
 
 // Sayfa değişiminde yeni içerik, kâğıt en çok sarıldığı anda yazılır (animasyonun ortası).
 const TURN_SWAP_MS = 400;
@@ -85,7 +86,7 @@ function buildParchment(element) {
                Kaydırılan metnin dışında olduğu için uzun metinde de hep görünür kalır. -->
           <div class="scroll-header">
             <h1 class="scroll-section"></h1>
-            <a class="scroll-close" aria-label="Parşömeni kapat">
+            <a class="scroll-close" aria-label="${t('parchment.close')}">
               <!-- × işareti çizgiyle çizilir: yazı karakteri gibi aşağı kaymaz, tam ortalanır. -->
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13M13 3 3 13"/></svg>
             </a>
@@ -97,17 +98,17 @@ function buildParchment(element) {
             <p class="scroll-subheading"></p>
             <!-- Bağlantılar başlığın hemen altında: en önemli eylem (GitHub, e-posta, CV)
                  metin ne kadar uzun olursa olsun, mobilde bile kaydırmadan görünsün. -->
-            <ul class="scroll-links" aria-label="Bağlantılar"></ul>
+            <ul class="scroll-links" aria-label="${t('parchment.links')}"></ul>
             <div class="scroll-body"></div>
             <div class="scroll-groups"></div>
             <div class="scroll-entries"></div>
-            <ul class="scroll-meta" aria-label="Etiketler"></ul>
+            <ul class="scroll-meta" aria-label="${t('parchment.tags')}"></ul>
           </article>
 
-          <nav class="scroll-nav" aria-label="Sayfalar">
-            <a class="scroll-arrow scroll-arrow--prev" aria-label="Önceki sayfa">←</a>
+          <nav class="scroll-nav" aria-label="${t('parchment.pages')}">
+            <a class="scroll-arrow scroll-arrow--prev" aria-label="${t('parchment.prev')}">←</a>
             <span class="scroll-indicator"></span>
-            <a class="scroll-arrow scroll-arrow--next" aria-label="Sonraki sayfa">→</a>
+            <a class="scroll-arrow scroll-arrow--next" aria-label="${t('parchment.next')}">→</a>
           </nav>
         </div>
       </div>
@@ -286,7 +287,7 @@ function fillCv(element, content) {
     .filter((link) => !link.url.toLowerCase().endsWith('.pdf') && !link.url.startsWith('#'));
 
   element.querySelector('.scroll').classList.add('is-cv');
-  find('.scroll-section').textContent = 'Özgeçmiş';
+  find('.scroll-section').textContent = t('cv.title');
   find('.scroll-heading').textContent = site.name;
   find('.scroll-subheading').textContent = site.tagline;
   find('.scroll-subheading').hidden = false;
@@ -294,8 +295,8 @@ function fillCv(element, content) {
   // PDF indir: doğrudan indirme. Gömülü PDF yerine yeni sekme: telefonda gömülü PDF'ler
   // çoğu zaman yalnızca ilk sayfayı gösterir ya da hiç açılmaz.
   renderLinks(find('.scroll-links'), [
-    { label: 'PDF görünümü', url: cv.pdf, open: true },
-    { label: 'PDF indir', url: cv.pdf },
+    { label: t('cv.pdfView'), url: cv.pdf, open: true },
+    { label: t('cv.pdfDownload'), url: cv.pdf },
     ...contactLinks,
   ]);
 

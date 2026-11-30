@@ -11,6 +11,8 @@
 // Görsel ve koordinatlar data/hotspots.json → "shelf" → kat numarası altında tutulur;
 // yatay ekran için "desktop", dikey ekran için "mobile" (görseller de assets/img/desktop|mobile).
 
+import { t } from '../i18n.js';
+
 const SLIDE_MS = 700; // bir kat geçişinin süresi
 const EXTRA_MS_PER_FLOOR = 150; // birden fazla kat atlanırsa (8. adım, fener) her ek kat için
 const AFTER_SLIDE_PAUSE_MS = 250; // geçiş bitince kısa bir bekleme: art arda kat atlamasın
@@ -41,7 +43,7 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     back = document.createElement('a');
     back.className = 'shelf-back';
     back.href = '#/salon';
-    back.textContent = '← Salona dön';
+    back.textContent = t('shelf.back');
     // Ekran okuyucu için görünmez sahne başlığı ve kat değişince yeni katı söyleyen duyuru alanı.
     const heading = document.createElement('h1');
     heading.className = 'visually-hidden shelf-heading';
@@ -53,8 +55,8 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     if (shouldShowOnce('shelfHintSeen')) element.append(createHint());
   }
   const section = floors[index];
-  const floorName = `${section.title}, ${section.floor}. kat`;
-  element.querySelector('.shelf-heading').textContent = `Kütüphane turu: ${floorName}`;
+  const floorName = t('shelf.floorName', { section: section.title, floor: section.floor });
+  element.querySelector('.shelf-heading').textContent = t('shelf.heading', { floor: floorName });
   // Fener tanıtımı yalnızca Hakkımda katına (en alt kat) oturumdaki ilk gelişte.
   const peekLantern = index === 0 && !element.dataset.lanternPeeked
     && shouldShowOnce(LANTERN_PEEK_KEY);
@@ -173,7 +175,7 @@ function buildLayer(index, box, device) {
   const layer = document.createElement('div');
   layer.className = `hotspots hotspots--${device}`;
   layer.append(
-    createTitle(section.title, box.title, parchmentHash),
+    createTitle(section, box.title, parchmentHash),
     createObject(section.title, box.object, parchmentHash),
     ...createLadder(index, box.ladder),
     createLantern(index, box.lantern, device),
@@ -188,16 +190,18 @@ function visibleLayer(stage) {
 }
 
 // Altın harfli başlık: fener hizasındaki 2. raftaki boş alanda, tıklanabilir.
-function createTitle(title, box, href) {
+function createTitle(section, box, href) {
   const link = document.createElement('a');
   link.className = 'shelf-title';
   link.href = href;
-  link.setAttribute('aria-label', `${title} bölümünü aç`);
+  link.setAttribute('aria-label', t('shelf.open', { section: section.title }));
   setBox(link, box);
 
   const text = document.createElement('span');
   text.className = 'shelf-title-text';
-  text.textContent = title;
+  // Raftaki başlık tek satırdır. Uzun bir ad iki satıra bölünecekse içerik dosyasında
+  // "shelfTitle" ile ve "\n" ile nereden bölüneceği yazılır: "Skills &\nEducation".
+  text.textContent = section.shelfTitle ?? section.title;
   // Uzun başlık dar bir boşluğa sığmıyorsa hotspots.json'da kat başına yazı boyutu verilebilir
   // ("size", görsel genişliğinin yüzdesi olarak; cqw).
   if (box.size) text.style.fontSize = `${box.size}cqw`;
@@ -212,9 +216,9 @@ function createObject(title, box, href) {
   const link = document.createElement('a');
   link.className = 'hotspot shelf-object';
   link.href = href;
-  link.setAttribute('aria-label', `${title} bölümünü aç (${box.name})`);
+  link.setAttribute('aria-label', t('shelf.openWithObject', { section: title, object: t(`object.${box.name}`) }));
   setBox(link, box);
-  link.append(createLabel(`${title} bölümünü aç`));
+  link.append(createLabel(t('shelf.open', { section: title })));
   return link;
 }
 
@@ -224,15 +228,15 @@ function createObject(title, box, href) {
 // En üst katta "yukarı", en alt katta "aşağı" alanı hiç oluşturulmaz (pasif).
 function createLadder(index, ladder) {
   const parts = [
-    { direction: 'up', target: floors[index + 1], box: ladder.up, verb: 'Üst kata çık', arrow: '↑' },
-    { direction: 'down', target: floors[index - 1], box: ladder.down, verb: 'Alt kata in', arrow: '↓' },
+    { direction: 'up', target: floors[index + 1], box: ladder.up, labelKey: 'shelf.up', arrow: '↑' },
+    { direction: 'down', target: floors[index - 1], box: ladder.down, labelKey: 'shelf.down', arrow: '↓' },
   ];
   return parts.filter((part) => part.target).map((part) => {
     const link = document.createElement('a');
     link.className = 'hotspot shelf-ladder';
     link.href = `#/raf/${part.target.id}`;
     link.dataset.direction = part.direction;
-    link.setAttribute('aria-label', `${part.verb}: ${part.target.title}`);
+    link.setAttribute('aria-label', t(part.labelKey, { section: part.target.title }));
     setBox(link, part.box);
     link.append(createLadderCue(part.direction), createLabel(`${part.arrow} ${part.target.title}`));
     return link;
@@ -254,7 +258,7 @@ function createLantern(index, box, device) {
   button.type = 'button';
   // shelf-object: raftaki parlayan nesnelerle aynı "nefes alan" parıltı (fener zaten bir ışık).
   button.className = 'hotspot shelf-object lantern-button';
-  button.setAttribute('aria-label', 'Kat seç');
+  button.setAttribute('aria-label', t('shelf.lantern'));
   button.setAttribute('aria-expanded', 'false');
   button.setAttribute('aria-controls', menuId);
   // Görünür etiket yok: fenerin parıltısı ve açılan liste yeterli. Ekran okuyucu aria-label'ı okur.
@@ -262,7 +266,7 @@ function createLantern(index, box, device) {
   const menu = document.createElement('nav');
   menu.className = 'lantern-menu';
   menu.id = menuId;
-  menu.setAttribute('aria-label', 'Katlar');
+  menu.setAttribute('aria-label', t('shelf.floors'));
   const list = document.createElement('ol');
   for (let i = floors.length - 1; i >= 0; i--) {
     const section = floors[i];
@@ -429,12 +433,11 @@ function createHint() {
   const hasMouse = window.matchMedia('(hover: hover)').matches;
   const hint = document.createElement('p');
   hint.className = 'shelf-hint';
-  hint.innerHTML = '<strong>Merdivenle katlar arasında gezinin</strong>';
+  const title = document.createElement('strong');
+  title.textContent = t('shelf.hint.title');
   const detail = document.createElement('span');
-  detail.textContent = hasMouse
-    ? 'Fare tekerleği ve ↑ ↓ tuşları da çalışır · Bölümü açmak için başlığa tıklayın'
-    : 'Yukarı-aşağı kaydırarak da gezebilirsiniz · Bölümü açmak için başlığa dokunun';
-  hint.append(detail);
+  detail.textContent = t(hasMouse ? 'shelf.hint.mouse' : 'shelf.hint.touch');
+  hint.append(title, detail);
   // Kaybolunca tamamen kaldır (yoksa sahne yeniden görününce animasyon baştan oynar).
   hint.addEventListener('animationend', (event) => {
     if (event.animationName === 'hint-out') hint.remove();

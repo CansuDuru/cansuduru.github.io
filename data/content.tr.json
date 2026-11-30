@@ -21,7 +21,7 @@
           ],
           "closingNote": "Peki neden bir kütüphane? Çünkü kitaplar hayatımın hep bir köşesinde oldu. Kendimi anlatmanın en samimi yolunun da sizi en sevdiğim yerlerden birinde ağırlamak olduğunu düşündüm. Raflar arasında dolaşırken beni biraz daha yakından tanıyacağınızı umuyorum.",
           "meta": [
-            "İzmir · İstanbul · Uzaktan",
+            "İzmir · İstanbul · Ankara · Uzaktan",
             "Türkçe (ana dil) · İngilizce (ileri) · Almanca (başlangıç-orta)",
             "Backend · Olay tabanlı sistemler · Büyük veri · AI/NLP"
           ],
@@ -141,6 +141,7 @@
     {
       "id": "yetenekler-egitim",
       "title": "Yetenekler ve Eğitim",
+      "shelfTitle": "Yetenekler\nve Eğitim",
       "floor": 4,
       "pages": [
         {
@@ -205,9 +206,9 @@
           "subheading": "Bir sonraki bölümü birlikte yazalım",
           "body": [
             "Kütüphanemi gezdiğiniz için teşekkür ederim. Backend, veri ya da yapay zekâ üzerine bir ekipte çalışma fırsatı, bir proje fikri ya da sadece bir soru… Hangisi olursa olsun, yazmanızdan mutluluk duyarım.",
-            "Yeni bir rolde hemen başlayabilirim. İzmir ve İstanbul'daki pozisyonlara, uzaktan çalışmaya ve gerektiğinde taşınmaya açığım."
+            "Yeni bir rolde hemen başlayabilirim. İzmir, İstanbul ve Ankara'daki pozisyonlara, uzaktan çalışmaya ve gerektiğinde taşınmaya açığım."
           ],
-          "meta": ["Hemen başlayabilirim", "İzmir", "İstanbul", "Uzaktan", "Taşınmaya açık"],
+          "meta": ["Hemen başlayabilirim", "İzmir", "İstanbul", "Ankara", "Uzaktan", "Taşınmaya açık"],
           "links": [
             { "label": "E-posta", "url": "mailto:cansuduru2004@gmail.com" },
             { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },

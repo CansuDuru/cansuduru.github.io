@@ -1,0 +1,229 @@
+{
+  "site": {
+    "title": "Cansu Duru — Library",
+    "name": "Cansu Duru",
+    "tagline": "Computer Engineer"
+  },
+  "sections": [
+    {
+      "id": "hakkimda",
+      "title": "About Me",
+      "floor": 1,
+      "pages": [
+        {
+          "heading": "Hi, I'm Cansu",
+          "subheading": "",
+          "body": [
+            "My favourite part of any piece of software is the one nobody sees: the layers that keep data flowing correctly, quickly and safely from the database all the way to the screen.",
+            "I graduated in Computer Engineering from Ege University in 2026. During my year-long internship at Yapı Kredi Teknoloji, I worked in a banking production environment, building backend services with Java Spring Boot and Oracle. I also delivered a screen end to end, from the database to the React frontend, that makes business teams' daily operations easier. I worked on event-driven integrations with the Outbox Pattern, and on the problems that real data volumes bring, with pagination and concurrency control.",
+            "In my own projects, I took this curiosity into big data and AI. I built a real-time data pipeline with Kafka, Spark and Flink, and wrote a distributed game engine in Go. My capstone project, MovieRecAI, is a recommendation system that understands your mood, suggests films, and runs live on AWS.",
+            "I enjoy solid architecture, measurable results, and understanding why something works the way it does. When I'm not coding, I go hiking, do Pilates, dance, or start a new book."
+          ],
+          "closingNote": "So why a library? Because books have always had a corner in my life. I felt the most sincere way to introduce myself was to welcome you into one of my favourite places. I hope you'll get to know me a little better as you wander between the shelves.",
+          "meta": [
+            "Izmir · Istanbul · Ankara · Remote",
+            "Turkish (native) · English (advanced) · German (pre-intermediate)",
+            "Backend · Event-driven systems · Big data · AI/NLP"
+          ],
+          "links": [
+            { "label": "GitHub", "url": "https://github.com/CansuDuru" },
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deneyim",
+      "title": "Experience",
+      "floor": 2,
+      "pages": [
+        {
+          "heading": "Software Engineering Intern",
+          "subheading": "Yapı Kredi Teknoloji · July 2025 – July 2026",
+          "body": [
+            "For a year, I worked in the bank's production environment, on systems that real customers use every day. I developed backend services on a long-established banking framework with Java Spring Boot and Oracle, building data access with dynamic, parameterized SQL queries and custom transformers.",
+            "My favourite piece of work was delivering a screen end to end that makes business teams' daily operations easier: from the database to the backend, and from the shared BFF layer to the React frontend. I designed REST APIs and added a fine-grained, configuration-based authorization check for the screen. I implemented backend-side pagination to handle production data volumes, and an optimistic concurrency check to prevent lost updates when the same record is edited at the same time.",
+            "On the event-driven side, I developed the publisher side of an integration built on EventHub with the Outbox Pattern, producing events that feed internal systems in near real time. I separated the event-preparation logic by operation type using the Factory and Singleton patterns, so new types can be added without touching existing code.",
+            "Beyond that, I contributed to Informatica ETL flows and end-of-day reconciliation jobs. I modelled database schemas with PowerDesigner, wrote unit tests with JUnit, and built monitoring dashboards with Prometheus, Grafana, Micrometer and Spring Boot Actuator that flag problems before they escalate."
+          ],
+          "meta": [
+            "Java", "Spring Boot", "Oracle", "SQL", "REST API", "BFF", "React",
+            "EventHub", "Outbox Pattern", "Informatica", "PowerDesigner",
+            "JUnit", "Prometheus", "Grafana"
+          ],
+          "links": []
+        },
+        {
+          "heading": "Food Service Crew · Work & Travel",
+          "subheading": "The Boardwalk · Put-in-Bay, Ohio, USA · June – September 2024",
+          "body": [
+            "While at university, I spent a summer working in the USA through the J-1 Work & Travel program, in a small island town on Lake Erie.",
+            "At the height of a busy season, I worked side by side with a team from many different countries. It taught me to make quick decisions, stay calm under pressure, and communicate with very different people every day. It was also a great chance to practise my spoken English.",
+            "Although it had nothing to do with software directly, the teamwork and communication habits I still rely on today come from that summer."
+          ],
+          "meta": ["English communication", "International team", "Customer relations"],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "projeler",
+      "title": "Projects",
+      "floor": 3,
+      "pages": [
+        {
+          "heading": "MovieRecAI (MoodReel)",
+          "subheading": "Capstone Thesis Project · AI that recommends films based on your mood",
+          "body": [
+            "Developed as my capstone thesis, this system looks at mood before genre when recommending films. I analysed around 1,800 TMDB films along emotional dimensions with a transformer-based NLP model (DistilRoBERTa).",
+            "Recommendations work in two stages: first, the films closest to the user's emotional profile are found with cosine similarity, then they are re-ranked by genre. Users can start in three ways: by picking a mood, by naming a film they love, or by telling a GPT-4o-mini powered chatbot how they feel. The bot understands multiple emotions and their intensity. Every recommendation also comes with a natural-language explanation grounded in emotion dimensions.",
+            "I built the backend with FastAPI and PostgreSQL, and the cinema-themed frontend with React and Vite. The app runs on AWS EC2, with the database on AWS RDS and monitoring through AWS CloudWatch."
+          ],
+          "meta": ["Python", "FastAPI", "PostgreSQL", "React", "Vite", "DistilRoBERTa", "GPT-4o-mini", "NLP", "AWS EC2", "AWS RDS", "CloudWatch"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/sentiment-based-movie-recommender" }]
+        },
+        {
+          "heading": "Twitter Big Data Analytics Pipeline",
+          "subheading": "Real-time and batch data processing",
+          "body": [
+            "I designed a big data pipeline based on the Lambda architecture that processes Twitter data both in real time and in batches.",
+            "On the streaming side, I moved data with Kafka and processed it on the fly with Flink. For batch processing, I used Spark and stored the processed data in HDFS and Hive.",
+            "I containerized the whole system with Docker, so the setup can be reproduced the same way, in a single step, in any environment."
+          ],
+          "meta": ["Apache Kafka", "Apache Flink", "Apache Spark", "HDFS", "Hive", "Docker", "Lambda Architecture"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/twitter-sentiment-lambda" }]
+        },
+        {
+          "heading": "Ring of the Middle Earth",
+          "subheading": "A distributed, event-driven game engine in Go",
+          "body": [
+            "I wrote a distributed game engine in Go for a turn-based strategy game inspired by Middle-earth.",
+            "Unit movements and battles are resolved concurrently with goroutines. Events are routed to the right place through a channel-based EventRouter.",
+            "I set up communication between regions with Apache Kafka. Each region receives only the information it should see, which gives the game real information asymmetry, and messages are guaranteed to be delivered without loss."
+          ],
+          "meta": ["Go", "Goroutines", "Apache Kafka", "Event-Driven Architecture", "Distributed Systems"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/ring-of-the-middle-earth" }]
+        },
+        {
+          "heading": "Restaurant Management System",
+          "subheading": "A role-based, end-to-end management platform",
+          "body": [
+            "I developed an end-to-end restaurant management platform with separate permissions for customers, kitchen staff and admins.",
+            "Orders are tracked in real time and tables are managed from a single screen. I wrote the mobile app with Flutter and the REST API with Node.js; data is stored in MongoDB."
+          ],
+          "meta": ["Flutter", "Dart", "Node.js", "MongoDB", "REST API"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/restaurant-management-system" }]
+        },
+        {
+          "heading": "Multi-Platform E-Commerce Database",
+          "subheading": "Database design and implementation",
+          "body": [
+            "Inspired by platforms such as Trendyol, Amazon and Hepsiburada, I designed an e-commerce database fit for real-world use.",
+            "I started with the EER model, then derived the relational schema. I wrote the SQL scripts that create the tables, constraints, triggers and sample data."
+          ],
+          "meta": ["SQL", "Database Design", "EER Modelling"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/database-schema-project" }]
+        },
+        {
+          "heading": "Cultural Heritage Awareness Website",
+          "subheading": "TÜBİTAK 2204-A High School Research Project · 2021 – 2022",
+          "body": [
+            "In high school, I entered the TÜBİTAK 2204-A Research Project Competition for High School Students with a project that aimed to raise awareness of cultural heritage. As part of the project, I developed the website kulturelmirasturkiye.com.",
+            "I ran a study measuring the website's impact on a sample group and presented the results at UÇAK 2022, the 6th National Child Research Congress. It was the first time I felt what it is like to tackle a real problem with software."
+          ],
+          "meta": ["Web Development", "TÜBİTAK 2204-A", "Research"],
+          "links": [
+            { "label": "Read the paper (in Turkish)", "url": "https://www.academia.edu/117623691/Somut_Olmayan_Kültürel_Mirasın_Aktarılmasında_Dijital_Platform_Kültürel_Miras_Türkiye_" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yetenekler-egitim",
+      "title": "Skills & Education",
+      "shelfTitle": "Skills &\nEducation",
+      "floor": 4,
+      "pages": [
+        {
+          "heading": "Technical Skills",
+          "subheading": "",
+          "body": [
+            "I mostly work on the backend and data side: designing services, building systems that communicate through events, and processing big data. Lately, I have been combining this foundation with natural language processing and AI applications."
+          ],
+          "groups": [
+            { "label": "Programming Languages", "items": ["Java", "Python", "SQL", "Go", "Dart", "JavaScript"] },
+            { "label": "Backend & Full-Stack", "items": ["Spring Boot", "REST API", "Backend-for-Frontend (BFF)", "FastAPI", "React"] },
+            { "label": "Event-Driven Architecture", "items": ["Apache Kafka", "EventHub", "Outbox Pattern", "Goroutines", "Channel-based routing"] },
+            { "label": "Big Data", "items": ["Apache Spark", "Apache Flink", "HDFS", "Hive", "Docker"] },
+            { "label": "Database & Data", "items": ["Oracle", "PostgreSQL", "Informatica", "PowerDesigner"] },
+            { "label": "AI & NLP", "items": ["Transformer models", "Sentiment analysis", "GPT-4o-mini", "Cosine similarity", "Hybrid ranking"] },
+            { "label": "Architecture & Design", "items": ["Microservices", "Factory Pattern", "Singleton Pattern"] },
+            { "label": "Cloud, Testing & Monitoring", "items": ["AWS EC2", "AWS RDS", "CloudWatch", "JUnit", "Prometheus", "Grafana"] }
+          ],
+          "links": []
+        },
+        {
+          "heading": "Languages & Certificates",
+          "subheading": "",
+          "groups": [
+            { "label": "Languages", "items": ["Turkish · Native", "English · Advanced · YDS 92.5", "German · Pre-intermediate"] },
+            { "label": "Certificates", "items": ["Google Project Management · Coursera", "Application Development with Flutter"] },
+            { "label": "Hobbies", "items": ["Reading", "Hiking", "Pilates", "Dancing"] }
+          ],
+          "links": []
+        },
+        {
+          "heading": "Education",
+          "subheading": "",
+          "entries": [
+            {
+              "title": "Ege University · Bachelor's Degree",
+              "meta": "Computer Engineering (English) · 2022 – 2026 · CGPA 3.38 / 4.00",
+              "text": "This is where I built my engineering foundations, from algorithms to distributed systems and from databases to AI. It is also where I developed my capstone project, MovieRecAI."
+            },
+            {
+              "title": "AI and Technology Academy",
+              "meta": "Game and Application Academy · December 2023 – August 2024",
+              "text": "I trained in mobile app development with Flutter and Dart. Alongside university, it was the first place where I learned to ship a product end to end."
+            },
+            {
+              "title": "Bornova Final Fen Lisesi",
+              "meta": "2018 – 2022 · Valedictorian",
+              "text": "I graduated as valedictorian and entered the TÜBİTAK 2204-A competition with my cultural heritage project. My interest in software began in those years."
+            }
+          ],
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "iletisim",
+      "title": "Contact",
+      "floor": 5,
+      "pages": [
+        {
+          "heading": "Get in Touch!",
+          "subheading": "Let's write the next chapter together",
+          "body": [
+            "Thank you for visiting my library. A chance to join a team working on backend, data or AI, a project idea, or just a question… Whatever it is, I would be glad to hear from you.",
+            "I am available to start a new role right away. I am open to positions in Izmir, Istanbul and Ankara, to remote work, and to relocating if needed."
+          ],
+          "meta": ["Available immediately", "Izmir", "Istanbul", "Ankara", "Remote", "Open to relocation"],
+          "links": [
+            { "label": "Email", "url": "mailto:cansuduru2004@gmail.com" },
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
+            { "label": "GitHub", "url": "https://github.com/CansuDuru" },
+            { "label": "View CV", "url": "#/cv" }
+          ]
+        }
+      ]
+    }
+  ],
+  "cv": {
+    "pdf": "assets/cv/Cansu_Duru_CV.pdf",
+    "contactSection": "iletisim",
+    "summaries": {
+      "hakkimda": "Computer Engineering graduate who builds production-grade backend systems — from enterprise backend development and event-driven microservices architecture to big data engineering and full-stack banking features. Hands-on with Java Spring Boot, Apache Kafka, Spark & Flink, and RESTful API design, with real-world experience shipping DB → Backend → BFF → React.js modules in a banking production environment."
+    }
+  }
+}

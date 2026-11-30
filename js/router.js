@@ -56,7 +56,7 @@ export function parseHash(hash) {
 }
 
 // Router'ı başlatır.
-// - isValidSection(id): bölüm content.json'da var mı? (yoksa salona yönlendiririz)
+// - isValidSection(id): bölüm içerik dosyasında (data/content.<dil>.json) var mı? (yoksa salona yönlendiririz)
 // - onRoute(route): geçerli bir rota bulunduğunda çağrılır; sahneyi göstermek main.js'in işi.
 export function startRouter({ isValidSection, onRoute }) {
   function handleChange() {

@@ -1,4 +1,5 @@
 // Masa menüsü: salonun üstünde açılan, eski bir kütüphane katalog kartı görünümündeki katman.
+import { t } from '../i18n.js';
 
 const CLOSE_HASH = '#/salon';
 
@@ -37,20 +38,20 @@ function buildMenu(element, content) {
   element.innerHTML = `
     <div class="menu-frame">
       <div class="menu-card" tabindex="-1">
-        <a class="menu-close" href="${CLOSE_HASH}" aria-label="Menüyü kapat">×</a>
+        <a class="menu-close" href="${CLOSE_HASH}" aria-label="${t('menu.close')}">×</a>
         <header class="menu-header">
           <h2 class="menu-title" id="menu-title">${content.site.name}</h2>
           <p class="menu-tagline">${content.site.tagline}</p>
         </header>
         <!-- CV: klasik görünüm (parşömende tek sayfa) ve doğrudan PDF indirme. -->
         <div class="menu-cv">
-          <a class="menu-link" href="#/cv">CV · klasik görünüm</a>
-          <a class="menu-pdf" href="${content.cv.pdf}" download>PDF ↓</a>
+          <a class="menu-link" href="#/cv">${t('menu.cv')}</a>
+          <a class="menu-pdf" href="${content.cv.pdf}" download>${t('menu.pdf')}</a>
         </div>
-        <nav aria-label="Bölümler">
+        <nav aria-label="${t('menu.sections')}">
           <ul class="menu-list">${sectionItems}</ul>
         </nav>
-        <a class="menu-link menu-tour" href="#/raf/${firstSection.id}">Kütüphane turuna çık →</a>
+        <a class="menu-link menu-tour" href="#/raf/${firstSection.id}">${t('menu.tour')}</a>
       </div>
     </div>
   `;

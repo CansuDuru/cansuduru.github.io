@@ -32,8 +32,15 @@
     <div class="scene" data-scene="parchment"></div>
   </main>
 
-  <!-- Her sahnenin sağ üst köşesinde: acelesi olan ziyaretçi için CV'ye en kısa yol. -->
-  <a class="cv-corner" href="#/cv" aria-label="Özgeçmiş (klasik görünüm)">CV</a>
+  <!-- Her sahnenin sağ üst köşesinde: dil seçimi ve acelesi olan ziyaretçi için CV'ye en kısa yol.
+       Etiketler main.js'te dil dosyasından gelir. Dil adları kendi dillerinde okunur (lang). -->
+  <div class="corner-tools">
+    <div class="lang-switch" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <a class="cv-corner" href="#/cv">CV</a>
+  </div>
 
   <!-- GEÇİCİ: sadece geliştirme sırasında sahneler arası gezmek için.
        Gerçek tıklanabilir alanlar geldikçe kaldırılacak. -->

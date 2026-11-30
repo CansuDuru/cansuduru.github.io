@@ -1,0 +1,58 @@
+{
+  "app.loading": "Kütüphane açılıyor…",
+  "app.error": "İçerik yüklenemedi.",
+  "app.cvCorner": "Özgeçmiş (klasik görünüm)",
+
+  "title.salon": "{name} — Kütüphane",
+  "title.menu": "Katalog · {name}",
+  "title.shelf": "{section} · {floor}. kat · {name}",
+  "title.page": "{heading} · {section} · {name}",
+  "title.cv": "Özgeçmiş · {name}",
+
+  "salon.alt": "Ahşap raflarla dolu büyük kütüphane salonu; sağda yeşil lambalı bir çalışma masası",
+  "salon.menu": "Masaya otur",
+  "salon.menu.detail": "hızlı bakış",
+  "salon.shelves": "Raflara yaklaş",
+  "salon.shelves.detail": "kütüphane turu",
+  "salon.info.desk": "Masaya oturun:",
+  "salon.info.deskText": "tüm bölümlere hızlı bakış",
+  "salon.info.shelves": "Raflara yaklaşın:",
+  "salon.info.shelvesText": "kütüphaneyi kat kat keşfedin",
+
+  "menu.close": "Menüyü kapat",
+  "menu.cv": "CV · klasik görünüm",
+  "menu.pdf": "PDF ↓",
+  "menu.sections": "Bölümler",
+  "menu.tour": "Kütüphane turuna çık →",
+
+  "shelf.back": "← Salona dön",
+  "shelf.heading": "Kütüphane turu: {floor}",
+  "shelf.floorName": "{section}, {floor}. kat",
+  "shelf.open": "{section} bölümünü aç",
+  "shelf.openWithObject": "{section} bölümünü aç ({object})",
+  "shelf.up": "Üst kata çık: {section}",
+  "shelf.down": "Alt kata in: {section}",
+  "shelf.lantern": "Kat seç",
+  "shelf.floors": "Katlar",
+  "shelf.hint.title": "Merdivenle katlar arasında gezinin",
+  "shelf.hint.mouse": "Fare tekerleği ve ↑ ↓ tuşları da çalışır · Bölümü açmak için başlığa tıklayın",
+  "shelf.hint.touch": "Yukarı-aşağı kaydırarak da gezebilirsiniz · Bölümü açmak için başlığa dokunun",
+
+  "object.clock": "masa saati",
+  "object.oil-lamp": "gaz lambası",
+  "object.hourglass": "kum saati",
+  "object.magnifier": "büyüteç",
+  "object.carved-pot": "oymalı çömlek",
+  "object.telephone": "telefon",
+
+  "parchment.close": "Parşömeni kapat",
+  "parchment.links": "Bağlantılar",
+  "parchment.tags": "Etiketler",
+  "parchment.pages": "Sayfalar",
+  "parchment.prev": "Önceki sayfa",
+  "parchment.next": "Sonraki sayfa",
+
+  "cv.title": "Özgeçmiş",
+  "cv.pdfView": "PDF görünümü",
+  "cv.pdfDownload": "PDF indir"
+}

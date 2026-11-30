@@ -1,0 +1,58 @@
+{
+  "app.loading": "Opening the library…",
+  "app.error": "The content could not be loaded.",
+  "app.cvCorner": "CV (classic view)",
+
+  "title.salon": "{name} — Library",
+  "title.menu": "Catalogue · {name}",
+  "title.shelf": "{section} · Floor {floor} · {name}",
+  "title.page": "{heading} · {section} · {name}",
+  "title.cv": "CV · {name}",
+
+  "salon.alt": "A grand library hall lined with wooden shelves; on the right, a study desk with a green lamp",
+  "salon.menu": "Sit at the desk",
+  "salon.menu.detail": "quick overview",
+  "salon.shelves": "Approach the shelves",
+  "salon.shelves.detail": "library tour",
+  "salon.info.desk": "Sit at the desk:",
+  "salon.info.deskText": "a quick look at every section",
+  "salon.info.shelves": "Approach the shelves:",
+  "salon.info.shelvesText": "explore the library floor by floor",
+
+  "menu.close": "Close the menu",
+  "menu.cv": "CV · classic view",
+  "menu.pdf": "PDF ↓",
+  "menu.sections": "Sections",
+  "menu.tour": "Take the library tour →",
+
+  "shelf.back": "← Back to the hall",
+  "shelf.heading": "Library tour: {floor}",
+  "shelf.floorName": "{section}, floor {floor}",
+  "shelf.open": "Open {section}",
+  "shelf.openWithObject": "Open {section} ({object})",
+  "shelf.up": "Go up to: {section}",
+  "shelf.down": "Go down to: {section}",
+  "shelf.lantern": "Choose a floor",
+  "shelf.floors": "Floors",
+  "shelf.hint.title": "Use the ladder to move between floors",
+  "shelf.hint.mouse": "The mouse wheel and ↑ ↓ keys work too · Click the title to open the section",
+  "shelf.hint.touch": "You can also swipe up and down · Tap the title to open the section",
+
+  "object.clock": "desk clock",
+  "object.oil-lamp": "oil lamp",
+  "object.hourglass": "hourglass",
+  "object.magnifier": "magnifying glass",
+  "object.carved-pot": "carved pot",
+  "object.telephone": "telephone",
+
+  "parchment.close": "Close the scroll",
+  "parchment.links": "Links",
+  "parchment.tags": "Tags",
+  "parchment.pages": "Pages",
+  "parchment.prev": "Previous page",
+  "parchment.next": "Next page",
+
+  "cv.title": "Curriculum Vitae",
+  "cv.pdfView": "View PDF",
+  "cv.pdfDownload": "Download PDF"
+}

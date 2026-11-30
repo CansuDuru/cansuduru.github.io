@@ -64,25 +64,42 @@
   display: flex;
   flex-direction: column;
   height: var(--paper-h);
-  /* Üst boşluk: üst rulonun gölgeli alt kenarı yazının üstüne binmesin. */
-  /* Sol boşluk biraz daha geniş: kâğıdın sol kenarındaki eskime lekelerinden uzak dursun. */
-  padding: calc(14 * var(--s) + 0.8rem) calc(35 * var(--s) + 1.2rem) 0.3rem calc(40 * var(--s) + 1.8rem);
+  /* Üst boşluk: üst rulonun gölgeli alt kenarı yazının üstüne binmesin
+     (üst satır 44 px yüksekliğinde olduğu için kendi içinde de boşluk taşır).
+     Sol boşluk biraz daha geniş: kâğıdın sol kenarındaki eskime lekelerinden uzak dursun. */
+  padding: calc(14 * var(--s) + 0.3rem) calc(35 * var(--s) + 1.2rem) 0.3rem calc(40 * var(--s) + 1.8rem);
   color: #2b170a; /* koyu kahve mürekkep: lekeli kâğıtta da okunacak kadar koyu */
 }
 
+/* Üst satır: bölüm adı solda (kalan genişliği doldurur), kapat düğmesi sağda.
+   align-items: center ikisini aynı dikey hizaya oturtur. */
+.scroll-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .scroll-close {
-  position: absolute;
-  top: calc(14 * var(--s));
-  right: calc(35 * var(--s) + 0.2rem);
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 44px; /* dokunmatik ekranda rahat basılsın */
   height: 44px;
+  /* Düğme 44 px ama çizilen × 14 px. Negatif sağ boşluk, ×'in sağ kenarını
+     metin sütununun sağ kenarıyla hizalar (44 − 14) / 2 = 15 px. */
+  margin-right: -15px;
   color: inherit;
-  font-size: 1.6rem;
-  text-decoration: none;
-  opacity: 0.6;
+  opacity: 0.75;
   cursor: pointer;
+}
+
+.scroll-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 /* Uzun metin parşömenin içinde kayar. */
@@ -105,10 +122,10 @@
    Lekeli kâğıtta kaybolmasın diye koyu ve kalın; sağında, satırı kapat düğmesine
    kadar uzanan ince bir çizgi var. */
 .scroll-section {
+  flex: 1; /* satırda kapat düğmesinden kalan genişliği doldurur */
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding-right: 2.8rem; /* kapat düğmesinin altına girmesin */
   font-size: 0.9rem;
   font-weight: bold;
   letter-spacing: 0.16em;
@@ -124,7 +141,7 @@
 }
 
 .scroll-heading {
-  margin-top: 0.3rem;
+  margin-top: 0;
   font-size: clamp(1.4rem, 3.5vw, 1.9rem);
   font-weight: normal;
   line-height: 1.2;
@@ -164,27 +181,129 @@
   list-style: none;
 }
 
-.scroll-meta li {
-  padding: 0.15em 0.7em;
-  border: 1px solid rgba(59, 36, 18, 0.4);
+/* Koyu çerçeve ve hafif mürekkep zemini: lekeli kâğıtta da net seçilsin.
+   Aynı görünüm grupların içindeki etiketlerde de kullanılır. */
+.scroll-meta li,
+.scroll-tags li {
+  padding: 0.25em 0.8em;
+  border: 1.5px solid rgba(43, 23, 10, 0.85);
   border-radius: 999px;
-  font-size: 0.8rem;
+  background: rgba(43, 23, 10, 0.11);
+  font-size: 0.9rem;
+}
+
+/* ---------- Gruplar (başlık + etiket listesi) ---------- */
+
+.scroll-group {
+  margin-top: 1.1rem;
+}
+
+/* Grup başlığı: eski kitap sırtlarındaki yaldız gibi koyu, eskimiş bir altın.
+   (Parlak altın sarısı krem kâğıtta neredeyse görünmez.) */
+.scroll-group-label {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5c3d05; /* koyu, eskimiş altın: kâğıtta net seçilir */
+}
+
+.scroll-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+/* ---------- Kayıtlar (ör. okullar) ---------- */
+
+.scroll-entry {
+  margin-top: 1rem;
+}
+
+/* Kayıtlar arasındaki süs çizgisi: ortada küçük bir elmas, iki yanında ince çizgiler.
+   Çizgiler, elmasın iki yanına konmuş iki arka plan şeridiyle çizilir. */
+.scroll-entry + .scroll-entry {
+  margin-top: 1.3rem;
+  padding-top: 1.5rem;
+  position: relative;
+}
+
+.scroll-entry + .scroll-entry::before {
+  content: "◆";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-size: 0.55rem;
+  line-height: 1;
+  text-align: center;
+  color: rgba(90, 18, 8, 0.65);
+  background:
+    linear-gradient(rgba(90, 18, 8, 0.35), rgba(90, 18, 8, 0.35)) left center / calc(50% - 1rem) 1px no-repeat,
+    linear-gradient(rgba(90, 18, 8, 0.35), rgba(90, 18, 8, 0.35)) right center / calc(50% - 1rem) 1px no-repeat;
+}
+
+.scroll-entry-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.scroll-entry-meta {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.scroll-entry-text {
+  margin-top: 0.4rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  line-height: 1.6;
 }
 
 .scroll-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.4rem;
-  margin-top: 0.6rem;
+  margin-top: 0.2rem; /* başlığın hemen altında, alt başlığa yakın */
   list-style: none;
 }
 
+/* Bağlantılar: bölüm adıyla aynı koyu kırmızı-kahve, kalın, kalın alt çizgili.
+   Sondaki işaret bağlantı türünü gösterir (aşağıda: ↗ yeni sekme, ✉ e-posta, ↓ indirme). */
 .scroll-links a {
   display: inline-flex;
   align-items: center;
+  gap: 0.25em;
   min-height: 44px;
-  color: #7a1f10;
-  text-underline-offset: 0.2em;
+  color: #5a1208;
+  font-weight: bold;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* Bağlantının yanındaki işaret, ne olacağını önceden söyler. */
+.scroll-links a::after {
+  font-size: 0.85em;
+}
+
+.scroll-links .link-external::after {
+  content: "↗"; /* yeni sekmede açılır */
+}
+
+.scroll-links .link-mail::after {
+  content: "✉"; /* e-posta uygulaması açılır */
+}
+
+.scroll-links .link-download::after {
+  content: "↓"; /* dosya indirilir */
+}
+
+.scroll-links a:hover,
+.scroll-links a:focus-visible {
+  color: #8a1f12;
 }
 
 /* Alt satır: geri oku, sayfa göstergesi, ileri oku. */
@@ -204,10 +323,6 @@
   font-size: 1.5rem;
   text-decoration: none;
   cursor: pointer;
-}
-
-.scroll-arrow--prev {
-  opacity: 0.5; /* geri oku daha soluk */
 }
 
 /* İlk ya da son sayfada ilgili ok görünmez ve Tab ile seçilemez, ama yerini korur. */

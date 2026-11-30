@@ -38,17 +38,30 @@
       "floor": 2,
       "pages": [
         {
-          "heading": "Pozisyon adı",
-          "subheading": "Şirket · 2024 – Günümüz",
-          "body": "Yer tutucu: bu pozisyonda neler yaptığını anlatan kısa bir metin.",
-          "meta": ["Teknoloji 1", "Teknoloji 2"],
+          "heading": "Yazılım Mühendisliği Stajyeri",
+          "subheading": "Yapı Kredi Teknoloji · Temmuz 2025 – Temmuz 2026",
+          "body": [
+            "Bir yıl boyunca bankanın üretim ortamında, gerçek kullanıcıların her gün kullandığı sistemler üzerinde çalıştım. Java Spring Boot ve Oracle ile köklü bir bankacılık altyapısında backend servisleri geliştirdim. Veri erişimini parametreli, dinamik SQL sorguları ve özel dönüştürücülerle kurdum.",
+            "En sevdiğim işim, iş ekiplerinin günlük operasyonunu kolaylaştıran bir ekranı uçtan uca teslim etmek oldu: veritabanından backend'e, ortak BFF katmanından React arayüzüne kadar. REST API'leri tasarladım ve ekran için yapılandırmaya dayalı, ayrıntılı bir yetkilendirme kontrolü ekledim. Üretimdeki veri hacmini karşılamak için backend tarafında sayfalama, aynı kayıt üzerindeki eşzamanlı düzenlemelerde veri kaybını önlemek için de iyimser eşzamanlılık kontrolü uyguladım.",
+            "Olay tabanlı tarafta, EventHub üzerinde Outbox Pattern ile çalışan bir entegrasyonun yayıncı tarafını geliştirdim. İç sistemlere neredeyse anlık veri akışı sağlayan olaylar ürettim. Olay hazırlama mantığını Factory ve Singleton desenleriyle işlem türüne göre ayırdım, böylece yeni türler mevcut koda dokunmadan eklenebilir hâle geldi.",
+            "Bunların yanında Informatica ETL akışlarına ve gün sonu mutabakat işlerine katkı verdim. PowerDesigner ile veritabanı şemaları modelledim, JUnit ile birim testleri yazdım. Prometheus, Grafana, Micrometer ve Spring Boot Actuator ile sorunları önceden haber veren izleme panelleri kurdum."
+          ],
+          "meta": [
+            "Java", "Spring Boot", "Oracle", "SQL", "REST API", "BFF", "React",
+            "EventHub", "Outbox Pattern", "Informatica", "PowerDesigner",
+            "JUnit", "Prometheus", "Grafana"
+          ],
           "links": []
         },
         {
-          "heading": "Pozisyon adı",
-          "subheading": "Şirket · 2023",
-          "body": "Yer tutucu: bu pozisyonda neler yaptığını anlatan kısa bir metin.",
-          "meta": ["Teknoloji 1"],
+          "heading": "Garson · Work & Travel",
+          "subheading": "The Boardwalk · Put-in-Bay, Ohio, ABD · Haziran – Eylül 2024",
+          "body": [
+            "Üniversitedeyken J-1 Work & Travel programıyla bir yaz boyunca ABD'de, Erie Gölü'ndeki küçük bir ada kasabasında çalıştım.",
+            "Yoğun sezon temposunda farklı ülkelerden gelen bir ekiple omuz omuza çalıştım. Bu deneyim bana hızlı karar vermeyi, baskı altında sakin kalmayı ve her gün çok farklı insanlarla iletişim kurmayı öğretti. Aynı zamanda İngilizce konuşma açısından da pratik şansı bulmuş oldum.",
+            "Yazılımla doğrudan ilgisi olmasa da ekip çalışması ve iletişim konusunda bugün hâlâ kullandığım alışkanlıklar o yazdan kaldı."
+          ],
+          "meta": ["İngilizce iletişim", "Uluslararası ekip", "Müşteri ilişkileri"],
           "links": []
         }
       ]
@@ -59,25 +72,69 @@
       "floor": 3,
       "pages": [
         {
-          "heading": "MovieRecAI",
-          "subheading": "Ruh haline göre film önerisi",
-          "body": "Yer tutucu: projenin ne yaptığı, nasıl yapıldığı ve senin rolün.",
-          "meta": ["FastAPI", "PostgreSQL", "React", "AWS"],
-          "links": [{ "label": "GitHub", "url": "https://github.com/" }]
+          "heading": "MovieRecAI (MoodReel)",
+          "subheading": "Bitirme Projesi · Ruh haline göre film öneren yapay zekâ",
+          "body": [
+            "Bitirme tezim olarak geliştirdiğim bu sistem film önerirken türden önce ruh haline bakıyor. Yaklaşık 1.800 TMDB filmini, transformer tabanlı bir NLP modeliyle (DistilRoBERTa) duygu boyutlarına göre analiz ettim.",
+            "Öneri iki aşamada çalışıyor: önce kullanıcının duygu profiline kosinüs benzerliğiyle en yakın filmler bulunuyor, ardından türe göre yeniden sıralanıyor. Kullanıcı üç yoldan başlayabiliyor: ruh halini seçerek, sevdiği bir filmi söyleyerek ya da GPT-4o-mini ile çalışan sohbet botuna nasıl hissettiğini anlatarak. Bot birden fazla duyguyu ve bu duyguların yoğunluğunu anlayabiliyor. Her önerinin neden yapıldığı da duygu boyutlarına dayanan doğal bir dille açıklanıyor.",
+            "Backend'i FastAPI ve PostgreSQL ile, sinema temalı arayüzü React ve Vite ile geliştirdim. Uygulama AWS EC2 üzerinde çalışıyor; veritabanı AWS RDS'te, izleme AWS CloudWatch ile yapılıyor."
+          ],
+          "meta": ["Python", "FastAPI", "PostgreSQL", "React", "Vite", "DistilRoBERTa", "GPT-4o-mini", "NLP", "AWS EC2", "AWS RDS", "CloudWatch"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/MovieRecAI" }]
         },
         {
-          "heading": "Proje 2",
-          "subheading": "Kısa açıklama",
-          "body": "Yer tutucu: projenin ne yaptığı, nasıl yapıldığı ve senin rolün.",
-          "meta": ["Teknoloji"],
-          "links": []
+          "heading": "Twitter Büyük Veri Analiz Hattı",
+          "subheading": "Gerçek zamanlı ve toplu veri işleme",
+          "body": [
+            "Twitter verisini hem gerçek zamanlı hem toplu olarak işleyen, Lambda mimarisine dayalı bir büyük veri hattı tasarladım.",
+            "Akış tarafında veriyi Kafka ile taşıyıp Flink ile anlık işledim. Toplu işlemede Spark kullandım ve işlenen verileri HDFS ve Hive üzerinde sakladım.",
+            "Sistemin tamamını Docker ile konteynerleştirdim. Böylece kurulum her ortamda aynı şekilde, tek adımda tekrarlanabiliyor."
+          ],
+          "meta": ["Apache Kafka", "Apache Flink", "Apache Spark", "HDFS", "Hive", "Docker", "Lambda Mimarisi"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/twitter-sentiment-lambda" }]
         },
         {
-          "heading": "Proje 3",
-          "subheading": "Kısa açıklama",
-          "body": "Yer tutucu: projenin ne yaptığı, nasıl yapıldığı ve senin rolün.",
-          "meta": ["Teknoloji"],
-          "links": []
+          "heading": "Ring of the Middle Earth",
+          "subheading": "Go ile dağıtık, olay tabanlı oyun motoru",
+          "body": [
+            "Orta Dünya'dan ilham alan, sıra tabanlı bir strateji oyunu için Go ile dağıtık bir oyun motoru yazdım.",
+            "Birliklerin hareketleri ve savaşlar goroutine'lerle eşzamanlı çözülüyor. Olaylar, kanal tabanlı bir EventRouter üzerinden doğru yere yönlendiriliyor.",
+            "Bölgeler arası iletişimi Apache Kafka ile kurdum. Her bölge yalnızca görmesi gereken bilgiyi alıyor, bu da oyuna gerçek bir bilgi asimetrisi katıyor. Mesajların kaybolmadan iletilmesi de garanti altında."
+          ],
+          "meta": ["Go", "Goroutines", "Apache Kafka", "Olay Tabanlı Mimari", "Dağıtık Sistemler"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/ring-of-the-middle-earth" }]
+        },
+        {
+          "heading": "Restoran Yönetim Sistemi",
+          "subheading": "Rol tabanlı, uçtan uca yönetim platformu",
+          "body": [
+            "Müşteri, mutfak ve yönetici için ayrı yetkileri olan, uçtan uca bir restoran yönetim platformu geliştirdim.",
+            "Siparişler gerçek zamanlı takip ediliyor, masalar tek ekrandan yönetiliyor. Mobil uygulamayı Flutter ile, REST API'yi Node.js ile yazdım; veriler MongoDB'de tutuluyor."
+          ],
+          "meta": ["Flutter", "Dart", "Node.js", "MongoDB", "REST API"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/Restaurant-Management-System" }]
+        },
+        {
+          "heading": "Çok Platformlu E-Ticaret Veritabanı",
+          "subheading": "Veritabanı tasarımı ve uygulaması",
+          "body": [
+            "Trendyol, Amazon ve Hepsiburada gibi platformlardan ilham alarak, gerçek kullanıma uygun bir e-ticaret veritabanı tasarladım.",
+            "Önce EER modelini, ardından ilişkisel şemayı çıkardım. Tabloları, kısıtları, tetikleyicileri ve örnek verileri oluşturan SQL betiklerini yazdım."
+          ],
+          "meta": ["SQL", "Veritabanı Tasarımı", "EER Modelleme"],
+          "links": [{ "label": "GitHub", "url": "https://github.com/CansuDuru/Database-Schema-Project" }]
+        },
+        {
+          "heading": "Kültürel Miras Farkındalık Sitesi",
+          "subheading": "TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projesi · 2021 – 2022",
+          "body": [
+            "Lisedeyken TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması'na kültürel mirasa dikkat çekmeyi amaçlayan bir projeyle katıldım. Proje kapsamında kulturelmirasturkiye.com sitesini geliştirdim.",
+            "Sitenin etkisini bir örneklem grubuyla ölçen bir araştırma yürüttüm ve sonuçları UÇAK 2022, VI. Ulusal Çocuk Araştırmaları Kongresi'nde sundum. Yazılımla gerçek bir soruna dokunmanın nasıl bir his olduğunu ilk kez orada yaşadım."
+          ],
+          "meta": ["Web Geliştirme", "TÜBİTAK 2204-A", "Araştırma"],
+          "links": [
+            { "label": "Makaleyi oku", "url": "https://www.academia.edu/117623691/Somut_Olmayan_Kültürel_Mirasın_Aktarılmasında_Dijital_Platform_Kültürel_Miras_Türkiye_" }
+          ]
         }
       ]
     },
@@ -87,17 +144,52 @@
       "floor": 4,
       "pages": [
         {
-          "heading": "Yetenekler",
-          "subheading": "Yer tutucu",
-          "body": "Yer tutucu: kullandığın diller, araçlar ve alanlar.",
-          "meta": ["Python", "JavaScript", "SQL"],
+          "heading": "Teknik Yetenekler",
+          "subheading": "",
+          "body": [
+            "Ağırlıklı olarak backend ve veri tarafında çalışıyorum: servisleri tasarlamak, olaylarla haberleşen sistemler kurmak ve büyük veriyi işlemek. Son dönemde bu temeli doğal dil işleme ve yapay zekâ uygulamalarıyla birleştiriyorum."
+          ],
+          "groups": [
+            { "label": "Programlama Dilleri", "items": ["Java", "Python", "SQL", "Go", "Dart", "JavaScript"] },
+            { "label": "Backend ve Full-Stack", "items": ["Spring Boot", "REST API", "Backend-for-Frontend (BFF)", "FastAPI", "React"] },
+            { "label": "Olay Tabanlı Mimari", "items": ["Apache Kafka", "EventHub", "Outbox Pattern", "Goroutines", "Kanal tabanlı yönlendirme"] },
+            { "label": "Büyük Veri", "items": ["Apache Spark", "Apache Flink", "HDFS", "Hive", "Docker"] },
+            { "label": "Veritabanı ve Veri", "items": ["Oracle", "PostgreSQL", "Informatica", "PowerDesigner"] },
+            { "label": "Yapay Zekâ ve NLP", "items": ["Transformer modelleri", "Duygu analizi", "GPT-4o-mini", "Kosinüs benzerliği", "Hibrit sıralama"] },
+            { "label": "Mimari ve Tasarım", "items": ["Mikroservisler", "Factory Pattern", "Singleton Pattern"] },
+            { "label": "Bulut, Test ve İzleme", "items": ["AWS EC2", "AWS RDS", "CloudWatch", "JUnit", "Prometheus", "Grafana"] }
+          ],
+          "links": []
+        },
+        {
+          "heading": "Diller ve Sertifikalar",
+          "subheading": "",
+          "groups": [
+            { "label": "Diller", "items": ["Türkçe · Ana dil", "İngilizce · İleri · YDS 92,5", "Almanca · Başlangıç-orta"] },
+            { "label": "Sertifikalar", "items": ["Google Project Management · Coursera", "Application Development with Flutter"] }
+          ],
           "links": []
         },
         {
           "heading": "Eğitim",
-          "subheading": "Üniversite · Bilgisayar Mühendisliği",
-          "body": "Yer tutucu: okul, bölüm, yıllar ve öne çıkan dersler.",
-          "meta": [],
+          "subheading": "",
+          "entries": [
+            {
+              "title": "Ege Üniversitesi · Lisans",
+              "meta": "Bilgisayar Mühendisliği (İngilizce) · Lisans · 2022 – 2026 · GANO 3.38 / 4.00",
+              "text": "Algoritmalardan dağıtık sistemlere, veritabanlarından yapay zekâya kadar mühendisliğin temellerini burada edindim. Bitirme projem MovieRecAI'ı da burada geliştirdim."
+            },
+            {
+              "title": "Yapay Zekâ ve Teknoloji Akademisi",
+              "meta": "Oyun ve Uygulama Akademisi · Aralık 2023 – Ağustos 2024",
+              "text": "Flutter ve Dart ile mobil uygulama geliştirme eğitimi aldım. Okulun yanında, uçtan uca ürün çıkarmayı öğrendiğim ilk yer oldu."
+            },
+            {
+              "title": "Bornova Final Fen Lisesi",
+              "meta": "2018 – 2022 · Okul birincisi",
+              "text": "Okulu birincilikle bitirdim ve TÜBİTAK 2204-A yarışmasına kültürel miras projemle katıldım. Yazılıma olan ilgim de o yıllarda başladı."
+            }
+          ],
           "links": []
         }
       ]
@@ -108,19 +200,24 @@
       "floor": 5,
       "pages": [
         {
-          "heading": "Bana ulaşın",
-          "subheading": "Yer tutucu",
-          "body": "Yer tutucu: kısa bir davet cümlesi.",
-          "meta": [],
+          "heading": "Benimle İletişime Geçin!",
+          "subheading": "Bir sonraki bölümü birlikte yazalım",
+          "body": [
+            "Kütüphanemi gezdiğiniz için teşekkür ederim. Backend, veri ya da yapay zekâ üzerine bir ekipte çalışma fırsatı, bir proje fikri ya da sadece bir soru… Hangisi olursa olsun, yazmanızdan mutluluk duyarım.",
+            "Yeni bir rolde hemen başlayabilirim. İzmir ve İstanbul'daki pozisyonlara, uzaktan çalışmaya ve gerektiğinde taşınmaya açığım."
+          ],
+          "meta": ["Hemen başlayabilirim", "İzmir", "İstanbul", "Uzaktan", "Taşınmaya açık"],
           "links": [
-            { "label": "GitHub", "url": "https://github.com/" },
-            { "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+            { "label": "E-posta", "url": "mailto:cansuduru2004@gmail.com" },
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
+            { "label": "GitHub", "url": "https://github.com/CansuDuru" },
+            { "label": "CV'yi indir (PDF)", "url": "assets/cv/Cansu_Duru_CV.pdf" }
           ]
         }
       ]
     }
   ],
   "cv": {
-    "pdf": "assets/cv/cansu-duru-cv.pdf"
+    "pdf": "assets/cv/Cansu_Duru_CV.pdf"
   }
 }

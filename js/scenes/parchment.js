@@ -73,16 +73,27 @@ function buildParchment(element) {
       <div class="scroll-roll scroll-roll--top" aria-hidden="true"></div>
       <div class="scroll-paper">
         <div class="scroll-inner">
-          <a class="scroll-close" aria-label="Parşömeni kapat">×</a>
+          <!-- Üst satır: bölüm adı ve kapat düğmesi aynı flex satırında, kendiliğinden hizalı.
+               Kaydırılan metnin dışında olduğu için uzun metinde de hep görünür kalır. -->
+          <div class="scroll-header">
+            <p class="scroll-section"></p>
+            <a class="scroll-close" aria-label="Parşömeni kapat">
+              <!-- × işareti çizgiyle çizilir: yazı karakteri gibi aşağı kaymaz, tam ortalanır. -->
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13M13 3 3 13"/></svg>
+            </a>
+          </div>
 
           <!-- tabindex="0": metin uzunsa klavyeyle de (ok tuşları / boşluk) kaydırılabilsin. -->
           <article class="scroll-content" tabindex="0" aria-labelledby="scroll-heading">
-            <p class="scroll-section"></p>
             <h2 class="scroll-heading" id="scroll-heading"></h2>
             <p class="scroll-subheading"></p>
-            <div class="scroll-body"></div>
-            <ul class="scroll-meta" aria-label="Etiketler"></ul>
+            <!-- Bağlantılar başlığın hemen altında: en önemli eylem (GitHub, e-posta, CV)
+                 metin ne kadar uzun olursa olsun, mobilde bile kaydırmadan görünsün. -->
             <ul class="scroll-links" aria-label="Bağlantılar"></ul>
+            <div class="scroll-body"></div>
+            <div class="scroll-groups"></div>
+            <div class="scroll-entries"></div>
+            <ul class="scroll-meta" aria-label="Etiketler"></ul>
           </article>
 
           <nav class="scroll-nav" aria-label="Sayfalar">
@@ -152,6 +163,30 @@ function fillPage(element, section, index) {
   }
   find('.scroll-body').replaceChildren(...paragraphs);
 
+  // Gruplar (isteğe bağlı): her grubun bir başlığı ve altında etiket listesi var.
+  //   "groups": [{ "label": "Diller", "items": ["Java", "Python"] }]
+  const groups = find('.scroll-groups');
+  groups.replaceChildren(...(page.groups || []).map((group) => {
+    const box = createElement('section', 'scroll-group');
+    const list = createElement('ul', 'scroll-tags');
+    list.append(...group.items.map((item) => createElement('li', '', item)));
+    box.append(createElement('h3', 'scroll-group-label', group.label), list);
+    return box;
+  }));
+  groups.hidden = groups.children.length === 0;
+
+  // Kayıtlar (isteğe bağlı): başlık, alt bilgi satırı ve kısa metin (ör. okullar).
+  //   "entries": [{ "title": "...", "meta": "...", "text": "..." }]
+  const entries = find('.scroll-entries');
+  entries.replaceChildren(...(page.entries || []).map((entry) => {
+    const box = createElement('section', 'scroll-entry');
+    box.append(createElement('h3', 'scroll-entry-title', entry.title));
+    if (entry.meta) box.append(createElement('p', 'scroll-entry-meta', entry.meta));
+    if (entry.text) box.append(createElement('p', 'scroll-entry-text', entry.text));
+    return box;
+  }));
+  entries.hidden = entries.children.length === 0;
+
   const meta = find('.scroll-meta');
   meta.replaceChildren(...(page.meta || []).map((tag) => {
     const li = document.createElement('li');
@@ -166,8 +201,20 @@ function fillPage(element, section, index) {
     const a = document.createElement('a');
     a.href = link.url;
     a.textContent = link.label;
-    a.target = '_blank'; // dış bağlantılar yeni sekmede açılsın, site kapanmasın
-    a.rel = 'noopener noreferrer';
+    // Bağlantı türüne göre davranış ve yanındaki işaret (CSS'te) değişir:
+    if (link.url.startsWith('mailto:')) {
+      // E-posta: e-posta uygulamasını açar; yeni sekme açmaya gerek yok (boş sekme kalırdı).
+      a.className = 'link-mail';
+    } else if (link.url.toLowerCase().endsWith('.pdf')) {
+      // PDF: tarayıcıda açmak yerine indirilir.
+      a.className = 'link-download';
+      a.download = '';
+    } else {
+      // Dış web adresi: yeni sekmede açılsın, site kapanmasın.
+      a.className = 'link-external';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
     li.append(a);
     return li;
   }));
@@ -218,6 +265,14 @@ function playAnimation(scroll, className) {
   scroll.classList.remove('is-opening', 'is-turning', 'is-closing');
   void scroll.offsetWidth;
   scroll.classList.add(className);
+}
+
+// Küçük yardımcı: etiket adı, sınıf ve metinle bir öğe oluşturur (metin textContent ile yazılır).
+function createElement(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
 function pageHash(section, index) {

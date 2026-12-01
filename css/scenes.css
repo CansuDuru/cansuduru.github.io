@@ -17,7 +17,7 @@
 /* Salonun üstünde bir katman: yarı saydam arka plan, salon arkadan görünür. */
 .scene[data-scene="menu"] {
   z-index: 1;
-  padding: 1rem 1rem 3.5rem; /* altta geçici dev-nav'a yer */
+  padding: 1rem;
   background: rgba(10, 6, 4, 0.6);
   animation: fade-in 0.7s ease both;
 }
@@ -342,7 +342,7 @@
 .salon-intro {
   position: absolute;
   left: clamp(1rem, 4vw, 3.5rem);
-  bottom: 4.5rem; /* geçici dev-nav çubuğunun üstünde kalsın */
+  bottom: 2rem;
   max-width: calc(100% - 2rem);
   pointer-events: none; /* altındaki tıklanabilir alanları engellemesin */
   animation: hint-in 0.8s ease both;
@@ -384,7 +384,7 @@
 .salon-info {
   position: absolute;
   left: 50%;
-  bottom: 4.5rem; /* geçici dev-nav çubuğunun üstünde kalsın */
+  bottom: 2rem;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -715,7 +715,7 @@
 .shelf-hint {
   position: absolute;
   left: 50%;
-  bottom: 4.5rem; /* geçici dev-nav çubuğunun üstünde kalsın */
+  bottom: 2rem;
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -1070,24 +1070,4 @@
   .salon-info {
     top: 4.2rem;
   }
-}
-
-/* GEÇİCİ geliştirici gezinmesi: ekranın altında sabit bir link çubuğu. */
-.dev-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 100;
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto; /* dar ekranda tek satır kalsın, yana kaydırılsın */
-  white-space: nowrap;
-  padding: 0.5rem 1rem;
-  background: rgba(0, 0, 0, 0.8);
-  font: 14px/1.4 monospace;
-}
-
-.dev-nav a {
-  color: #e8c77a;
 }

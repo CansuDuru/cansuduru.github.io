@@ -20,7 +20,6 @@
 
   position: relative;
   width: var(--scroll-w);
-  margin-bottom: 2.5rem; /* geçici dev-nav çubuğuna yer */
   font-size: 1rem;
   /* drop-shadow, kutuya değil görselin saydam olmayan kısmına gölge düşürür. */
   filter: drop-shadow(0 1.2rem 1.2rem rgba(0, 0, 0, 0.55));

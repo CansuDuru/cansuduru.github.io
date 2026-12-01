@@ -86,7 +86,7 @@ function buildParchment(element) {
                Kaydırılan metnin dışında olduğu için uzun metinde de hep görünür kalır. -->
           <div class="scroll-header">
             <h1 class="scroll-section"></h1>
-            <a class="scroll-close" aria-label="${t('parchment.close')}">
+            <a class="scroll-close">
               <!-- × işareti çizgiyle çizilir: yazı karakteri gibi aşağı kaymaz, tam ortalanır. -->
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 13 13M13 3 3 13"/></svg>
             </a>
@@ -98,23 +98,35 @@ function buildParchment(element) {
             <p class="scroll-subheading"></p>
             <!-- Bağlantılar başlığın hemen altında: en önemli eylem (GitHub, e-posta, CV)
                  metin ne kadar uzun olursa olsun, mobilde bile kaydırmadan görünsün. -->
-            <ul class="scroll-links" aria-label="${t('parchment.links')}"></ul>
+            <ul class="scroll-links"></ul>
             <div class="scroll-body"></div>
             <div class="scroll-groups"></div>
             <div class="scroll-entries"></div>
-            <ul class="scroll-meta" aria-label="${t('parchment.tags')}"></ul>
+            <ul class="scroll-meta"></ul>
           </article>
 
-          <nav class="scroll-nav" aria-label="${t('parchment.pages')}">
-            <a class="scroll-arrow scroll-arrow--prev" aria-label="${t('parchment.prev')}">←</a>
+          <nav class="scroll-nav">
+            <a class="scroll-arrow scroll-arrow--prev">←</a>
             <span class="scroll-indicator"></span>
-            <a class="scroll-arrow scroll-arrow--next" aria-label="${t('parchment.next')}">→</a>
+            <a class="scroll-arrow scroll-arrow--next">→</a>
           </nav>
         </div>
       </div>
       <div class="scroll-roll scroll-roll--bottom" aria-hidden="true"></div>
     </div>
   `;
+
+  // Ekran okuyucu etiketleri dil dosyasından; şablona eklenmez, burada yazılır.
+  for (const [selector, key] of [
+    ['.scroll-close', 'parchment.close'],
+    ['.scroll-links', 'parchment.links'],
+    ['.scroll-meta', 'parchment.tags'],
+    ['.scroll-nav', 'parchment.pages'],
+    ['.scroll-arrow--prev', 'parchment.prev'],
+    ['.scroll-arrow--next', 'parchment.next'],
+  ]) {
+    element.querySelector(selector).setAttribute('aria-label', t(key));
+  }
 
   const scroll = element.querySelector('.scroll');
 
@@ -222,8 +234,20 @@ function fillPage(element, section, index) {
 }
 
 // Bağlantı listesini çizer. Bağlantı türüne göre davranış ve yanındaki işaret (CSS'te) değişir.
+// Güvenlik: içerikten gelen bağlantı adresleri yalnızca bilinen, zararsız türlerden olabilir.
+// Böylece içeriğe yanlışlıkla "javascript:" gibi çalıştırılabilir bir adres girse de yok sayılır.
+//   https://…  dış site · mailto:…  e-posta · #/…  site içi sahne · assets/…  sitenin kendi dosyası
+function isSafeUrl(url) {
+  return /^(https:\/\/|mailto:|#\/|assets\/)/i.test(url);
+}
+
 function renderLinks(container, links) {
-  container.replaceChildren(...links.map((link) => {
+  const safeLinks = links.filter((link) => {
+    if (isSafeUrl(link.url)) return true;
+    console.warn(`Güvenli olmayan bağlantı atlandı: ${link.url}`);
+    return false;
+  });
+  container.replaceChildren(...safeLinks.map((link) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = link.url;
@@ -248,7 +272,7 @@ function renderLinks(container, links) {
     li.append(a);
     return li;
   }));
-  container.hidden = links.length === 0;
+  container.hidden = safeLinks.length === 0;
 }
 
 // ---------- CV (klasik görünüm) ----------

@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Güvenlik (CSP): tarayıcı yalnızca bu siteden gelen kodu, stili, görseli ve veriyi kabul eder.
+       Satır içi <script>, başka sitelerden kod, eklenti (object) ve form gönderimi engellenir.
+       GitHub Pages sunucu başlığı eklemeye izin vermediği için meta etiketiyle verilir. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Dış sitelere giderken yalnızca alan adı gönderilir, sayfanın tam adresi değil. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Cansu Duru — Kütüphane</title>
   <!-- Tarayıcı simgesi: SVG (her boyutta net), SVG'yi tanımayan tarayıcılar için PNG yedeği,
        iPhone'da "Ana Ekrana Ekle" için kare simge. -->

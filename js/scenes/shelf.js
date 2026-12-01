@@ -155,10 +155,13 @@ function buildStage(index, hotspots) {
   frame.className = 'scene-frame';
   frame.innerHTML = `
     <picture>
-      <source media="(orientation: portrait)" srcset="assets/img/mobile/${floor.image}">
-      <img class="scene-image" src="assets/img/desktop/${floor.image}" alt="">
+      <source media="(orientation: portrait)">
+      <img class="scene-image" alt="">
     </picture>
   `;
+  // Görsel adı veri dosyasından gelir; şablona eklenmez, nitelik olarak yazılır.
+  frame.querySelector('source').srcset = `assets/img/mobile/${floor.image}`;
+  frame.querySelector('img').src = `assets/img/desktop/${floor.image}`;
   // İki katman: hangisinin görüneceğine CSS ekran yönüne göre karar verir.
   frame.append(
     buildLayer(index, floor.desktop, 'desktop'),

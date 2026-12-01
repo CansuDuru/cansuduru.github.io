@@ -7,9 +7,13 @@ const RETURN_HASH_KEY = 'returnHash';
 
 // Parşömen kapanınca kullanıcının geldiği yere (menü ya da raftaki kat) dönmesi için
 // parşömen dışındaki son adresi hatırlarız. sessionStorage sayesinde sayfa yenilense de kalır.
+// Güvenlik: depodan okunan değer yalnızca site içi bir sahne adresiyse (#/...) kullanılır.
+const SAFE_HASH = /^#\/[\w\-/]*$/;
+
 let returnHash = DEFAULT_HASH;
 try {
-  returnHash = sessionStorage.getItem(RETURN_HASH_KEY) || DEFAULT_HASH;
+  const saved = sessionStorage.getItem(RETURN_HASH_KEY);
+  if (saved && SAFE_HASH.test(saved)) returnHash = saved;
 } catch {
   // depolama kullanılamıyor (ör. gizli pencere); bellekteki değerle devam ederiz
 }
@@ -19,6 +23,7 @@ export function getReturnHash() {
 }
 
 function rememberReturnHash(hash) {
+  if (!SAFE_HASH.test(hash)) return;
   returnHash = hash;
   try {
     sessionStorage.setItem(RETURN_HASH_KEY, hash);

@@ -97,7 +97,7 @@
 
 /* Üzerine gelince ya da Tab ile seçilince: mürekkep koyulaşır, altı çizilir. */
 .menu-link:hover,
-.menu-link:focus-visible {
+.keyboard-nav .menu-link:focus-visible {
   color: #8a1f12;
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -126,7 +126,7 @@
 }
 
 .menu-pdf:hover,
-.menu-pdf:focus-visible {
+.keyboard-nav .menu-pdf:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25em;
   outline: none;
@@ -154,7 +154,7 @@
 }
 
 .menu-close:hover,
-.menu-close:focus-visible {
+.keyboard-nav .menu-close:focus-visible {
   opacity: 1;
   outline: 2px solid rgba(138, 31, 18, 0.6);
   outline-offset: -6px;
@@ -268,14 +268,14 @@
 
 /* Fareyle üstüne gelince ya da klavyeyle (Tab) seçilince parlama ve etiket belirir. */
 .hotspot:hover::before,
-.hotspot:focus-visible::before,
+.keyboard-nav .hotspot:focus-visible::before,
 .hotspot:hover .hotspot-label,
-.hotspot:focus-visible .hotspot-label {
+.keyboard-nav .hotspot:focus-visible .hotspot-label {
   opacity: 1;
 }
 
 /* Klavye kullanıcısı nerede olduğunu görsün. */
-.hotspot:focus-visible {
+.keyboard-nav .hotspot:focus-visible {
   outline: 2px dashed #e8c77a;
   outline-offset: -4px;
 }
@@ -332,7 +332,7 @@
 
 /* Üstüne gelince ya da Tab ile seçilince ışık noktası yerini parlamaya ve etikete bırakır. */
 .hotspot:hover .hotspot-cue,
-.hotspot:focus-visible .hotspot-cue {
+.keyboard-nav .hotspot:focus-visible .hotspot-cue {
   opacity: 0;
 }
 
@@ -542,11 +542,11 @@
 
 /* Üzerine gelince ya da Tab ile seçilince yaldız ışık alır. */
 .shelf-title:hover .shelf-title-text,
-.shelf-title:focus-visible .shelf-title-text {
+.keyboard-nav .shelf-title:focus-visible .shelf-title-text {
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 0 0.8cqw rgba(255, 205, 110, 0.75));
 }
 
-.shelf-title:focus-visible {
+.keyboard-nav .shelf-title:focus-visible {
   outline: 2px dashed #e8c77a;
   outline-offset: 2px;
 }
@@ -701,12 +701,12 @@
 
 /* Üstüne gelince ya da Tab ile seçilince ok ve halesi yerini metin etiketine bırakır. */
 .shelf-ladder:hover .shelf-ladder-cue,
-.shelf-ladder:focus-visible .shelf-ladder-cue {
+.keyboard-nav .shelf-ladder:focus-visible .shelf-ladder-cue {
   visibility: hidden;
 }
 
 .shelf-ladder:hover::after,
-.shelf-ladder:focus-visible::after {
+.keyboard-nav .shelf-ladder:focus-visible::after {
   opacity: 0;
 }
 
@@ -909,7 +909,7 @@
 }
 
 .lantern-menu a:hover,
-.lantern-menu a:focus-visible {
+.keyboard-nav .lantern-menu a:focus-visible {
   background: rgba(58, 37, 21, 0.1);
   color: #8a1f12;
   outline: none;
@@ -945,7 +945,7 @@
 }
 
 .shelf-back:hover,
-.shelf-back:focus-visible {
+.keyboard-nav .shelf-back:focus-visible {
   border-color: #e8c77a;
   color: #e8c77a;
   outline: none;
@@ -1018,7 +1018,7 @@
 }
 
 .cv-corner:hover,
-.cv-corner:focus-visible {
+.keyboard-nav .cv-corner:focus-visible {
   border-color: #e8c77a;
   color: #fbeab0;
   outline: none;
@@ -1047,7 +1047,7 @@
 }
 
 .lang-switch button:hover,
-.lang-switch button:focus-visible {
+.keyboard-nav .lang-switch button:focus-visible {
   color: #fbeab0;
   outline: none;
   background: rgba(232, 199, 122, 0.12);
@@ -1060,7 +1060,7 @@
 }
 
 /* Klavyeyle seçili dile gelindiğinde de odak görünsün (açık zeminde koyu çerçeve). */
-.lang-switch button[aria-pressed="true"]:focus-visible {
+.keyboard-nav .lang-switch button[aria-pressed="true"]:focus-visible {
   outline: 2px solid #fbeab0;
   outline-offset: -4px;
 }

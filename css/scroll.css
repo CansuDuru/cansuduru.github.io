@@ -307,7 +307,7 @@
 }
 
 .scroll-links a:hover,
-.scroll-links a:focus-visible {
+.keyboard-nav .scroll-links a:focus-visible {
   color: #8a1f12;
 }
 
@@ -343,16 +343,16 @@
 }
 
 .scroll-close:hover,
-.scroll-close:focus-visible,
+.keyboard-nav .scroll-close:focus-visible,
 .scroll-arrow:hover,
-.scroll-arrow:focus-visible {
+.keyboard-nav .scroll-arrow:focus-visible {
   opacity: 1;
   background: rgba(59, 36, 18, 0.1);
   border-radius: 50%;
   outline: none;
 }
 
-.scroll-content:focus-visible {
+.keyboard-nav .scroll-content:focus-visible {
   outline: 1px dashed rgba(59, 36, 18, 0.5);
   outline-offset: 4px;
 }

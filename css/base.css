@@ -48,3 +48,9 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Fareyle gezinirken tarayıcının kendi odak çerçevesi de çizilmesin (bkz. main.js →
+   setupInputModality). Klavyeyle gezinen kullanıcı için kurallar "keyboard-nav" altında. */
+:root:not(.keyboard-nav) :focus-visible {
+  outline: none;
+}

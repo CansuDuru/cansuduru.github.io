@@ -92,6 +92,23 @@ function setupLanguageSwitch() {
   }
 }
 
+// Odak çerçeveleri yalnızca gerçekten klavyeyle gezinilirken görünsün.
+// Chrome, fareyle tıklanıp odakta kalan bir öğede herhangi bir tuşa (ör. uygulama değiştirmek
+// için ⌘+Tab) basılınca da çerçeveyi açar. Bu yüzden <html>'e "keyboard-nav" sınıfını yalnızca
+// gezinme tuşlarında (Tab, oklar, Enter, Esc…) ekliyor, fare/dokunma ile kaldırıyoruz.
+// CSS'teki :focus-visible kuralları bu sınıfa bağlı.
+function setupInputModality() {
+  const root = document.documentElement;
+  const MODIFIER_KEYS = ['Meta', 'Control', 'Alt', 'Shift', 'CapsLock', 'OS'];
+  document.addEventListener('keydown', (event) => {
+    if (MODIFIER_KEYS.includes(event.key) || event.metaKey || event.ctrlKey || event.altKey) return;
+    root.classList.add('keyboard-nav');
+  }, true);
+  document.addEventListener('pointerdown', () => root.classList.remove('keyboard-nav'), true);
+}
+
+setupInputModality();
+
 // Önce dil ve arayüz metinleri; ardından içerik ve koordinatlar aynı anda (paralel) yüklenir.
 loadLanguage(detectLanguage())
   .then(() => {

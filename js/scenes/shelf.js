@@ -12,6 +12,7 @@
 // yatay ekran için "desktop", dikey ekran için "mobile" (görseller de assets/img/desktop|mobile).
 
 import { t } from '../i18n.js';
+import { setBackLabel } from '../back-link.js';
 
 const SLIDE_MS = 700; // bir kat geçişinin süresi
 const EXTRA_MS_PER_FLOOR = 150; // birden fazla kat atlanırsa (8. adım, fener) her ek kat için
@@ -35,6 +36,11 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
   if (!inputsReady) {
     inputsReady = true;
     setupInputs(element);
+    // Ekran yönü değişince (dikey ↔ yatay) öbür katman görünür olur; onun başlığı da sığdırılır.
+    window.addEventListener('resize', () => {
+      const current = element.querySelector('.shelf-stage:not(.is-leaving)');
+      if (current) fitTitles(current);
+    });
   }
 
   // "← Salona dön" bir kez oluşturulur, katlar değişse de yerinde kalır.
@@ -43,7 +49,7 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
     back = document.createElement('a');
     back.className = 'shelf-back';
     back.href = '#/salon';
-    back.textContent = t('shelf.back');
+    setBackLabel(back, t('shelf.back'));
     // Ekran okuyucu için görünmez sahne başlığı ve kat değişince yeni katı söyleyen duyuru alanı.
     const heading = document.createElement('h1');
     heading.className = 'visually-hidden shelf-heading';
@@ -107,6 +113,7 @@ export function renderShelf(element, { route, content, hotspots, wasActive }) {
   }
 
   element.insertBefore(stage, back);
+  fitTitles(stage);
 
   const layer = visibleLayer(stage);
   if (!wasActive) {
@@ -207,10 +214,31 @@ function createTitle(section, box, href) {
   text.textContent = section.shelfTitle ?? section.title;
   // Uzun başlık dar bir boşluğa sığmıyorsa hotspots.json'da kat başına yazı boyutu verilebilir
   // ("size", görsel genişliğinin yüzdesi olarak; cqw).
-  if (box.size) text.style.fontSize = `${box.size}cqw`;
+  if (box.size) {
+    text.style.fontSize = `${box.size}cqw`;
+    text.dataset.baseSize = text.style.fontSize;
+  }
   text.setAttribute('aria-hidden', 'true'); // aria-label zaten okunuyor
   link.append(text);
   return link;
+}
+
+// Başlık, rafta kendisine ayrılan kutuya sığmıyorsa (ör. İngilizce "EXPERIENCE" Türkçesinden
+// uzun) yazı sığana kadar küçültülür; kutunun ortasında kalır, merdivene ya da kitaplara taşmaz.
+// Yazı (cqw) ve kutu (%) görselle aynı oranda büyüyüp küçüldüğü için bir kez sığdırmak yeterli.
+// Yalnızca görünen katman ölçülür; gizli katmanın genişliği yoktur.
+function fitTitles(stage) {
+  for (const link of stage.querySelectorAll('.shelf-title')) {
+    if (!link.offsetParent) continue;
+    const text = link.querySelector('.shelf-title-text');
+    text.style.fontSize = text.dataset.baseSize ?? '';
+    const available = link.clientWidth * 0.94; // kenarlarda biraz nefes payı
+    const needed = text.offsetWidth;
+    if (!available || needed <= available) continue;
+    const frameWidth = link.closest('.scene-frame').clientWidth;
+    const current = (parseFloat(getComputedStyle(text).fontSize) / frameWidth) * 100;
+    text.style.fontSize = `${((current * available) / needed).toFixed(2)}cqw`;
+  }
 }
 
 // Parıldayan nesne: görseldeki nesnenin üstünde yavaşça "nefes alan" bir ışık.

@@ -39,3 +39,8 @@ done
 # Parşömen: saydam arka planlı; saydamlık kayıpsız (-alpha_q 100), kenar renkleri korunur (-exact).
 # CSS boyutu kendisi belirlediği için (background-size) piksel sayısı yerleşimi etkilemez.
 convert assets/img-source/parsomen.png assets/img/parsomen.webp 1272 88 -alpha_q 100 -exact
+
+# Avatar (salonda kenardan eğilen hâli): saydam arka planlı. Orijinalin üst ~1/3'ü boş olduğu için
+# kırpılır (-crop x y genişlik yükseklik, küçültmeden önce uygulanır). Ekranda en çok ~470 px boyunda
+# görünür; 700 px genişlik retina ekranlarda da net kalır.
+convert assets/img-source/avatar.png assets/img/avatar.webp 700 88 -crop 0 1000 1408 2040 -alpha_q 100 -exact

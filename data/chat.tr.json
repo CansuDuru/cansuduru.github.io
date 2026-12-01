@@ -1,0 +1,111 @@
+{
+  "topics": [
+    {
+      "id": "about",
+      "question": "Kimsin, ne yapıyorsun?",
+      "keywords": ["kimsin", "kendini", "kendinden", "hakkinda", "hakkimda", "tanit", "tanimak", "ne yapiyorsun", "ne is", "meslek", "muhendis", "ozet"],
+      "answer": "Ege Üniversitesi Bilgisayar Mühendisliği'nden 2026'da mezun oldum. Ağırlıklı olarak backend ve veri tarafında çalışıyorum: servisler tasarlamak, olaylarla haberleşen sistemler kurmak ve büyük veriyi işlemek. Son dönemde bu temeli yapay zekâ ve doğal dil işleme uygulamalarıyla birleştiriyorum.",
+      "links": [{ "label": "Hakkımda parşömenini aç", "url": "#/parsomen/hakkimda/0" }]
+    },
+    {
+      "id": "projects",
+      "question": "Hangi projeler üzerinde çalıştın?",
+      "keywords": ["proje", "projeler", "neler yaptin", "calisma", "portfolyo", "github", "repo"],
+      "answer": "En sevdiklerim: ruh haline göre film öneren ve AWS'de canlıda çalışan bitirme projem MovieRecAI; Kafka, Spark ve Flink ile kurduğum gerçek zamanlı bir Twitter veri hattı ve Go ile yazdığım dağıtık bir oyun motoru. Bunların yanında Flutter ile bir restoran yönetim sistemi ve bir e-ticaret veritabanı tasarımı da var.",
+      "links": [{ "label": "Projeler parşömenini aç", "url": "#/parsomen/projeler/0" }]
+    },
+    {
+      "id": "skills",
+      "question": "Hangi teknolojileri kullanıyorsun?",
+      "keywords": ["teknoloji", "yetenek", "beceri", "programlama", "stack", "java", "spring", "python", "go", "golang", "sql", "react", "framework", "arac"],
+      "answer": "En çok Java ve Spring Boot ile backend geliştiriyorum. Olay tabanlı sistemlerde Kafka ve Outbox Pattern, büyük veride Spark, Flink ve Hive kullandım. Python ile FastAPI ve NLP modelleri, Go ile eşzamanlı sistemler yazdım. Veritabanında Oracle ve PostgreSQL, bulutta AWS, izlemede Prometheus ve Grafana ile çalıştım.",
+      "links": [{ "label": "Yetenekler parşömenini aç", "url": "#/parsomen/yetenekler-egitim/0" }]
+    },
+    {
+      "id": "cv",
+      "question": "CV'ne nereden bakabilirim?",
+      "keywords": ["cv", "ozgecmis", "resume", "pdf", "indir"],
+      "answer": "Tüm bölümlerin özetini tek sayfada klasik CV görünümünde okuyabilir ya da PDF olarak indirebilirsin. Sitenin her yerinde sağ üst köşedeki \"CV\" bağlantısı da aynı yere götürür.",
+      "links": [
+        { "label": "CV'yi görüntüle", "url": "#/cv" },
+        { "label": "PDF indir", "url": "assets/cv/Cansu_Duru_CV.pdf" }
+      ]
+    },
+    {
+      "id": "contact",
+      "question": "Seninle nasıl iletişime geçebilirim?",
+      "keywords": ["iletisim", "ulas", "e-posta", "eposta", "mail", "linkedin", "yaz", "konus", "gorus", "baglanti"],
+      "answer": "En hızlı yol e-posta. LinkedIn'den de yazabilirsin; yeni bir rol, bir proje fikri ya da sadece bir soru, hangisi olursa olsun yazmanı çok isterim.",
+      "links": [
+        { "label": "E-posta", "url": "mailto:cansuduru2004@gmail.com" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
+        { "label": "GitHub", "url": "https://github.com/CansuDuru" }
+      ]
+    },
+    {
+      "id": "experience",
+      "keywords": ["deneyim", "tecrube", "staj", "yapi kredi", "banka", "is deneyimi", "calistin", "nerede calis", "work", "travel", "garson", "amerika"],
+      "answer": "Yapı Kredi Teknoloji'de bir yıl boyunca bankacılık üretim ortamında yazılım mühendisliği stajı yaptım. Java Spring Boot ve Oracle ile backend servisleri geliştirdim, bir operasyon ekranını veritabanından React arayüzüne kadar uçtan uca teslim ettim ve Outbox Pattern ile olay tabanlı bir entegrasyon üzerinde çalıştım. Üniversitede bir yaz da Work & Travel ile ABD'de çalıştım.",
+      "links": [{ "label": "Deneyim parşömenini aç", "url": "#/parsomen/deneyim/0" }]
+    },
+    {
+      "id": "movierecai",
+      "keywords": ["movierecai", "moodreel", "film", "oneri", "bitirme", "tez", "ruh hali"],
+      "answer": "MovieRecAI bitirme projem: film önerirken türden önce ruh haline bakıyor. Yaklaşık 1.800 filmi DistilRoBERTa ile duygu boyutlarına göre analiz ettim; kullanıcı ruh halini seçebiliyor ya da GPT-4o-mini ile çalışan sohbet botuna nasıl hissettiğini anlatabiliyor. FastAPI, PostgreSQL ve React ile yazdım, AWS'de çalışıyor.",
+      "links": [
+        { "label": "Projeyi parşömende aç", "url": "#/parsomen/projeler/0" },
+        { "label": "GitHub", "url": "https://github.com/CansuDuru/sentiment-based-movie-recommender" }
+      ]
+    },
+    {
+      "id": "bigdata",
+      "keywords": ["buyuk veri", "big data", "kafka", "spark", "flink", "hadoop", "hdfs", "hive", "twitter", "veri hatti", "lambda", "gercek zamanli"],
+      "answer": "Twitter verisini hem gerçek zamanlı hem toplu işleyen, Lambda mimarisine dayalı bir veri hattı kurdum: Kafka ile taşıyıp Flink ile anlık, Spark ile toplu işledim; sonuçları HDFS ve Hive'da sakladım. Kafka'yı ayrıca Go ile yazdığım dağıtık oyun motorunda bölgeler arası iletişim için kullandım.",
+      "links": [
+        { "label": "Veri hattı projesini aç", "url": "#/parsomen/projeler/1" },
+        { "label": "Oyun motoru projesini aç", "url": "#/parsomen/projeler/2" }
+      ]
+    },
+    {
+      "id": "education",
+      "keywords": ["egitim", "okul", "universite", "ege", "mezun", "lisans", "not", "gano", "ortalama", "lise", "akademi"],
+      "answer": "Ege Üniversitesi'nde İngilizce Bilgisayar Mühendisliği okudum ve 2026'da 3.38 ortalamayla mezun oldum. Öncesinde Bornova Final Fen Lisesi'ni okul birincisi olarak bitirdim; üniversitedeyken Flutter ile mobil geliştirme eğitimi de aldım.",
+      "links": [{ "label": "Eğitim parşömenini aç", "url": "#/parsomen/yetenekler-egitim/2" }]
+    },
+    {
+      "id": "languages",
+      "keywords": ["ingilizce", "almanca", "yabanci dil", "dil biliyor", "konusabiliyor", "konusuyor", "hangi dilleri", "yds", "sertifika"],
+      "answer": "Türkçe ana dilim. İngilizcem ileri seviyede (YDS 92,5), Almancam başlangıç-orta seviyede. Google Project Management ve Flutter ile uygulama geliştirme sertifikalarım da var.",
+      "links": [{ "label": "Diller ve sertifikalar", "url": "#/parsomen/yetenekler-egitim/1" }]
+    },
+    {
+      "id": "availability",
+      "keywords": ["musait", "baslayabilir", "ne zaman", "is ariyor", "pozisyon", "rol", "sehir", "nerede", "izmir", "istanbul", "ankara", "uzaktan", "remote", "tasin", "ise alim"],
+      "answer": "Yeni bir rolde hemen başlayabilirim. İzmir, İstanbul ve Ankara'daki pozisyonlara, uzaktan çalışmaya ve gerektiğinde taşınmaya açığım. Backend, veri ya da yapay zekâ üzerine çalışan bir ekip özellikle ilgimi çeker.",
+      "links": [{ "label": "İletişim parşömenini aç", "url": "#/parsomen/iletisim/0" }]
+    },
+    {
+      "id": "hobbies",
+      "keywords": ["hobi", "bos zaman", "ilgi alan", "kitap", "okuma", "yuruyus", "pilates", "dans", "kutuphane"],
+      "answer": "Kod yazmadığım zamanlarda doğa yürüyüşüne çıkıyor, pilates yapıyor, dans ediyor ya da yeni bir kitaba başlıyorum. Bu siteyi de kütüphane olarak tasarlamamın sebebi bu: kitaplar hayatımın hep bir köşesinde oldu.",
+      "links": [{ "label": "Hakkımda parşömenini aç", "url": "#/parsomen/hakkimda/0" }]
+    },
+    {
+      "id": "greeting",
+      "keywords": ["merhaba", "selam", "selamlar", "slm", "mrb", "hey", "gunaydin", "iyi gunler", "iyi aksamlar", "nasilsin"],
+      "answer": "Merhaba, hoş geldin! Projelerimi, deneyimimi ya da kullandığım teknolojileri sorabilirsin; aşağıdaki sorulardan biriyle de başlayabilirsin."
+    },
+    {
+      "id": "thanks",
+      "keywords": ["tesekkur", "sagol", "sag ol", "eyvallah", "harika", "super", "guzel"],
+      "answer": "Ben teşekkür ederim! Kütüphanede dolaşmaya devam edebilirsin; bir sorun olursa buradayım."
+    }
+  ],
+  "fallback": {
+    "answer": "Bunun cevabını henüz bilmiyorum. Aşağıdaki sorulardan birini seçebilir ya da bana doğrudan yazabilirsin.",
+    "links": [
+      { "label": "E-posta", "url": "mailto:cansuduru2004@gmail.com" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" }
+    ]
+  }
+}

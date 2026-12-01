@@ -1,0 +1,111 @@
+{
+  "topics": [
+    {
+      "id": "about",
+      "question": "Who are you and what do you do?",
+      "keywords": ["who are you", "yourself", "about you", "introduce", "what do you do", "background", "summary", "engineer"],
+      "answer": "I graduated in Computer Engineering from Ege University in 2026. I mostly work on the backend and data side: designing services, building event-driven systems and processing big data. Lately I've been combining that foundation with AI and natural language processing.",
+      "links": [{ "label": "Open the About Me scroll", "url": "#/parsomen/hakkimda/0" }]
+    },
+    {
+      "id": "projects",
+      "question": "What projects have you worked on?",
+      "keywords": ["project", "built", "build", "portfolio", "github", "repo", "work on", "worked on"],
+      "answer": "My favourites: MovieRecAI, my graduation project that recommends films based on your mood and runs live on AWS; a real-time Twitter data pipeline built with Kafka, Spark and Flink; and a distributed game engine written in Go. There's also a restaurant management system in Flutter and an e-commerce database design.",
+      "links": [{ "label": "Open the Projects scroll", "url": "#/parsomen/projeler/0" }]
+    },
+    {
+      "id": "skills",
+      "question": "Which technologies do you use?",
+      "keywords": ["technolog", "tech", "skill", "stack", "programming", "java", "spring", "python", "go", "golang", "sql", "react", "framework", "tool"],
+      "answer": "I mostly build backends with Java and Spring Boot. I've used Kafka and the Outbox Pattern for event-driven systems, and Spark, Flink and Hive for big data. I've written FastAPI services and NLP models in Python and concurrent systems in Go. For data I work with Oracle and PostgreSQL, on the cloud with AWS, and for monitoring with Prometheus and Grafana.",
+      "links": [{ "label": "Open the Skills scroll", "url": "#/parsomen/yetenekler-egitim/0" }]
+    },
+    {
+      "id": "cv",
+      "question": "Where can I see your CV?",
+      "keywords": ["cv", "resume", "résumé", "pdf", "download"],
+      "answer": "You can read a one-page summary of every section in the classic CV view, or download it as a PDF. The \"CV\" link in the top-right corner takes you there from anywhere on the site.",
+      "links": [
+        { "label": "View CV", "url": "#/cv" },
+        { "label": "Download PDF", "url": "assets/cv/Cansu_Duru_CV.pdf" }
+      ]
+    },
+    {
+      "id": "contact",
+      "question": "How can I get in touch with you?",
+      "keywords": ["contact", "reach", "email", "e-mail", "mail", "linkedin", "touch", "talk", "message", "connect"],
+      "answer": "Email is the quickest way, and you can also message me on LinkedIn. A new role, a project idea or just a question — I'd love to hear from you.",
+      "links": [
+        { "label": "Email", "url": "mailto:cansuduru2004@gmail.com" },
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
+        { "label": "GitHub", "url": "https://github.com/CansuDuru" }
+      ]
+    },
+    {
+      "id": "experience",
+      "keywords": ["experience", "intern", "internship", "yapi kredi", "bank", "job", "worked", "work experience", "career", "work and travel", "work & travel"],
+      "answer": "I spent a year as a software engineering intern at Yapı Kredi Technology, working in a production banking environment. I built backend services with Java Spring Boot and Oracle, delivered an operations screen end to end from the database to the React UI, and worked on an event-driven integration using the Outbox Pattern. During university I also spent a summer working in the US on Work & Travel.",
+      "links": [{ "label": "Open the Experience scroll", "url": "#/parsomen/deneyim/0" }]
+    },
+    {
+      "id": "movierecai",
+      "keywords": ["movierecai", "moodreel", "movie", "film", "recommend", "graduation", "thesis", "mood"],
+      "answer": "MovieRecAI is my graduation project: it looks at your mood before genre when recommending films. I analysed around 1,800 films by emotional dimensions with DistilRoBERTa; users can pick a mood or tell a GPT-4o-mini chatbot how they feel. It's built with FastAPI, PostgreSQL and React and runs on AWS.",
+      "links": [
+        { "label": "Open it on the scroll", "url": "#/parsomen/projeler/0" },
+        { "label": "GitHub", "url": "https://github.com/CansuDuru/sentiment-based-movie-recommender" }
+      ]
+    },
+    {
+      "id": "bigdata",
+      "keywords": ["big data", "data engineering", "kafka", "spark", "flink", "hadoop", "hdfs", "hive", "twitter", "pipeline", "lambda", "real-time", "real time", "streaming"],
+      "answer": "I built a Lambda-architecture pipeline that processes Twitter data both in real time and in batches: Kafka moves the data, Flink processes it live and Spark in batches, and the results are stored in HDFS and Hive. I also used Kafka for inter-region messaging in the distributed game engine I wrote in Go.",
+      "links": [
+        { "label": "Open the pipeline project", "url": "#/parsomen/projeler/1" },
+        { "label": "Open the game engine project", "url": "#/parsomen/projeler/2" }
+      ]
+    },
+    {
+      "id": "education",
+      "keywords": ["education", "school", "university", "ege", "degree", "graduate", "graduated", "gpa", "grade", "study", "studied", "high school", "academy"],
+      "answer": "I studied Computer Engineering (taught in English) at Ege University and graduated in 2026 with a GPA of 3.38. Before that I finished Bornova Final Science High School at the top of my class, and during university I also trained in mobile development with Flutter.",
+      "links": [{ "label": "Open the Education scroll", "url": "#/parsomen/yetenekler-egitim/2" }]
+    },
+    {
+      "id": "languages",
+      "keywords": ["english", "german", "turkish", "language", "speak", "certificate", "certification"],
+      "answer": "Turkish is my native language. My English is advanced (YDS 92.5) and my German is beginner to intermediate. I also hold certificates in Google Project Management and application development with Flutter.",
+      "links": [{ "label": "Languages & certificates", "url": "#/parsomen/yetenekler-egitim/1" }]
+    },
+    {
+      "id": "availability",
+      "keywords": ["available", "availability", "start", "hire", "hiring", "open to", "looking for", "position", "role", "where", "location", "based", "izmir", "istanbul", "ankara", "remote", "relocate", "relocation"],
+      "answer": "I can start a new role right away. I'm open to positions in İzmir, Istanbul and Ankara, to remote work and to relocating if needed. Teams working on backend, data or AI interest me most.",
+      "links": [{ "label": "Open the Contact scroll", "url": "#/parsomen/iletisim/0" }]
+    },
+    {
+      "id": "hobbies",
+      "keywords": ["hobby", "hobbies", "free time", "interests", "fun", "book", "reading", "hiking", "pilates", "dance", "dancing", "library"],
+      "answer": "When I'm not coding I go hiking, do pilates, dance or start a new book. That's also why I designed this site as a library: books have always had a corner in my life.",
+      "links": [{ "label": "Open the About Me scroll", "url": "#/parsomen/hakkimda/0" }]
+    },
+    {
+      "id": "greeting",
+      "keywords": ["hello", "hi", "hey", "hiya", "good morning", "good afternoon", "good evening", "how are you"],
+      "answer": "Hi, welcome! Ask me about my projects, my experience or the technologies I use — or start with one of the questions below."
+    },
+    {
+      "id": "thanks",
+      "keywords": ["thank", "thanks", "thx", "cheers", "great", "awesome", "nice"],
+      "answer": "Thank you! Feel free to keep exploring the library; I'm here if you have more questions."
+    }
+  ],
+  "fallback": {
+    "answer": "I don't know the answer to that yet. You can pick one of the questions below or write to me directly.",
+    "links": [
+      { "label": "Email", "url": "mailto:cansuduru2004@gmail.com" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" }
+    ]
+  }
+}

@@ -57,6 +57,12 @@ export function loadContent() {
     .catch(() => fetchJson(`data/content.${FALLBACK}.json`));
 }
 
+// Sohbet verisi (hazır sorular, ileride cevaplar): seçilen dilde yoksa Türkçesi.
+export function loadChat() {
+  return fetchJson(`data/chat.${current}.json`)
+    .catch(() => fetchJson(`data/chat.${FALLBACK}.json`));
+}
+
 // t('shelf.back') → "← Salona dön"
 // t('shelf.up', { title: 'Projeler' }) → "Üst kata çık: Projeler" (metindeki {title} doldurulur)
 export function t(key, params = {}) {

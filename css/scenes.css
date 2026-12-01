@@ -50,6 +50,51 @@
   outline: none; /* odak karta programla geliyor; çerçeve çizmeye gerek yok */
 }
 
+/* Dar ekranda sağ üstte dil ve CV düğmeleri kartın üstüne denk gelir: kart kısa ekranlarda
+   onların altına girmesin diye biraz daha alçak tutulur (sığmayan içerik kartın içinde kayar). */
+@media (max-width: 600px) {
+  .menu-card {
+    max-height: calc(100dvh - 9.5rem);
+  }
+}
+
+/* Kısa telefon ekranlarında (ör. 375×667, 320×640) kartın tamamı, en alttaki "Benimle sohbet et"
+   dahil, kaydırmadan görünsün: boşluklar daralır, satırlar 44 yerine 40 px olur (dokunmatik
+   için hâlâ rahat). Büyük telefonlar ve masaüstü bundan etkilenmez. */
+@media (max-width: 600px) and (max-height: 760px) {
+  .menu-card {
+    padding: 1.1rem 1.4rem 0.8rem;
+  }
+  .menu-header {
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.3rem;
+  }
+  .menu-cv {
+    margin: 0.1rem 0 0.4rem;
+  }
+  .menu-card .menu-link,
+  .menu-card .menu-pdf {
+    min-height: 40px;
+  }
+  .menu-tour {
+    margin-top: 0.35rem;
+  }
+}
+
+@media (max-width: 360px) and (max-height: 760px) {
+  .menu-card {
+    padding: 1rem 1.1rem 0.7rem;
+    font-size: 0.92rem;
+  }
+  .menu-title {
+    font-size: 1.4rem;
+  }
+  .menu-card .menu-link,
+  .menu-card .menu-pdf {
+    min-height: 38px;
+  }
+}
+
 /* Başlığın altındaki kırmızı çizgi: katalog kartlarının klasik ayırıcısı. */
 .menu-header {
   margin-bottom: 0.6rem;
@@ -104,25 +149,51 @@
   outline: none;
 }
 
-/* CV satırı: başlığın altında, solda klasik görünüm, sağda PDF indirme. */
+/* CV: menüye giren ilk bunu görsün. Kırmızı mürekkep ve eski kütüphane damgası gibi çift
+   çizgili bir çerçeve (dış çizgi kenarlık, iç ince çizgi gölge). Üst satırda klasik görünüm,
+   altında PDF seçenekleri: aynı kutuda, birbirine bağlı. */
 .menu-cv {
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.15rem 0.9rem;
+  border: 2px solid rgba(122, 31, 16, 0.7);
+  border-radius: 3px;
+  background: rgba(122, 31, 16, 0.06);
+  box-shadow: inset 0 0 0 3px rgba(243, 233, 216, 0.9), inset 0 0 0 4px rgba(122, 31, 16, 0.35);
+  color: #7a1f10;
+}
+
+.menu-cv .menu-link {
+  font-weight: bold;
+}
+
+/* Alt satır: "PDF: görüntüle ↗ · indir ↓", üst satırdan ince kesik çizgiyle ayrılır. */
+.menu-cv-pdf {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.3rem;
-  border-bottom: 1px dashed rgba(58, 37, 21, 0.35);
+  column-gap: 0.5rem;
+  border-top: 1px dashed rgba(122, 31, 16, 0.35);
+  font-size: 0.92em;
+}
+
+.menu-cv-pdf-label {
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.menu-cv-dot {
+  opacity: 0.6;
 }
 
 .menu-pdf {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.2rem;
+  padding: 0 0.15rem;
   color: #7a1f10;
-  font-size: 0.9rem;
-  font-weight: bold;
+  font-style: italic;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .menu-pdf:hover,
@@ -132,9 +203,13 @@
   outline: none;
 }
 
-/* Tur bağlantısı listeden biraz boşlukla ayrılır. */
+/* Tur ve sohbet bağlantıları listeden biraz boşlukla ayrılır, alt alta durur. */
 .menu-tour {
   margin-top: 0.8rem;
+  font-style: italic;
+}
+
+.menu-chat {
   font-style: italic;
 }
 
@@ -292,6 +367,28 @@
   }
 }
 
+/* Mobilde raf alanı ekranın sol kenarına yaslı: ortalanan etiket ("Approach the shelves")
+   ekranın solundan taşar. Etiketi kenardan biraz içeride başlatırız. */
+.hotspots--mobile .hotspot[data-action="shelves"] .hotspot-label {
+  left: 0.75rem;
+  transform: translateY(-50%);
+}
+
+/* Geri düğmesinin kısa yazısı ("← Geri") yalnızca çok dar ekranlarda: tam ad ("← Back to the
+   hall") orada sağ üstteki dil ve CV düğmelerine çarpar. */
+.back-short {
+  display: none;
+}
+
+@media (max-width: 380px) {
+  .back-full {
+    display: none;
+  }
+  .back-short {
+    display: inline;
+  }
+}
+
 /* ---------- Salondaki kalıcı ışık noktaları ---------- */
 
 /* Küçük, sıcak bir ışık ve etrafında yavaşça genişleyip kaybolan ince bir halka.
@@ -368,6 +465,24 @@
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8)); /* hafif kabartma etkisi */
+}
+
+.salon-name-link {
+  color: inherit; /* altın geçiş h1'den gelir (background-clip: text) */
+  text-decoration: none;
+  pointer-events: auto; /* karşılama bloğu tıklamaları geçirir; isim ise tıklanabilir */
+  outline: none;
+}
+
+/* Üstüne gelince ya da klavyeyle seçilince isim hafifçe parlar. Parlama h1'e verilir:
+   altın renk h1'in arka planından kırpıldığı için (background-clip: text) bağlantının kendisine
+   filtre vermek bu kırpmayı bozar. */
+.salon-name {
+  transition: filter 0.6s ease;
+}
+.salon-name:has(.salon-name-link:hover),
+.keyboard-nav .salon-name:has(.salon-name-link:focus-visible) {
+  filter: brightness(1.2) drop-shadow(0 0 0.5rem rgba(232, 199, 122, 0.6));
 }
 
 .salon-tagline {
@@ -468,7 +583,8 @@
   pointer-events: none;
 }
 
-.scene[data-scene="salon"].is-zooming .salon-intro {
+.scene[data-scene="salon"].is-zooming .salon-intro,
+.scene[data-scene="salon"].is-zooming .salon-avatar {
   filter: opacity(0);
 }
 
@@ -925,8 +1041,10 @@
   opacity: 0.8;
 }
 
-/* "← Salona dön": ekranın sol üstünde, pirinç kenarlı küçük bir levha. */
-.shelf-back {
+/* "← Salona dön" / "← Rafa dön": ekranın sol üstünde, pirinç kenarlı küçük bir levha. */
+.shelf-back,
+.chat-back,
+.scroll-back {
   position: absolute;
   top: 1rem;
   left: 1rem;
@@ -945,7 +1063,11 @@
 }
 
 .shelf-back:hover,
-.keyboard-nav .shelf-back:focus-visible {
+.chat-back:hover,
+.scroll-back:hover,
+.keyboard-nav .shelf-back:focus-visible,
+.keyboard-nav .chat-back:focus-visible,
+.keyboard-nav .scroll-back:focus-visible {
   border-color: #e8c77a;
   color: #e8c77a;
   outline: none;
@@ -1069,5 +1191,413 @@
 @media (max-width: 1100px) {
   .salon-info {
     top: 4.2rem;
+  }
+}
+
+/* ---------- Sohbet sahnesi (#/sohbet) ---------- */
+
+/* Arka plan görseli salonla aynı çerçeve mantığıyla ekranı doldurur (.scene-frame).
+   Avatar görselin solunda; panel masaüstünde sağdaki rafların önünde durur. */
+.scene[data-scene="chat"].is-active {
+  animation: fade-in 0.7s ease both;
+}
+
+.chat-panel {
+  position: absolute;
+  top: 5.5rem;
+  bottom: 2rem;
+  right: clamp(1rem, 5vw, 5rem);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(42vw, 34rem);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(232, 199, 122, 0.55);
+  border-radius: 6px;
+  background: rgba(20, 14, 10, 0.78);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.55);
+  color: #f3e9d8;
+  font-size: 1rem;
+}
+
+.chat-heading {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  color: #e8c77a;
+}
+
+.chat-heading:focus {
+  outline: none; /* odak başlığa programla geliyor; çerçeve çizmeye gerek yok */
+}
+
+/* Mesaj geçmişi panelin kalan yüksekliğini doldurur ve kendi içinde kayar. */
+.chat-log {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0.75rem;
+  padding: 0.25rem 0.35rem 0.25rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 199, 122, 0.45) transparent;
+}
+
+.chat-message {
+  max-width: 85%;
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  animation: chat-message-in 0.6s ease both;
+}
+
+/* Avatarın sözleri: parşömen renginde kâğıt, koyu kahve mürekkep. Sol üst köşe sivri
+   (konuşan taraf solda). */
+.chat-message--avatar {
+  align-self: flex-start;
+  border-radius: 2px 10px 10px 10px;
+  background: linear-gradient(160deg, #f3e6c8, #e2cfa4);
+  box-shadow: inset 0 0 0.9rem rgba(120, 80, 30, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35);
+  color: #3b2614;
+}
+
+/* Ziyaretçinin soruları: sağda, koyu zemin üzerinde pirinç kenar. */
+.chat-message--visitor {
+  align-self: flex-end;
+  border: 1px solid rgba(232, 199, 122, 0.55);
+  border-radius: 10px 2px 10px 10px;
+  background: rgba(60, 40, 22, 0.85);
+  color: #f3e9d8;
+}
+
+/* Cevaptaki bağlantılar: parşömendeki gibi koyu kırmızı-kahve mürekkep; sondaki işaret türünü
+   söyler (→ site içi, ↗ yeni sekme, ✉ e-posta, ↓ indirme). */
+.chat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.3rem;
+}
+
+.chat-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  min-height: 44px;
+  color: #5a1208;
+  font-weight: bold;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.chat-links a:hover,
+.keyboard-nav .chat-links a:focus-visible {
+  color: #8a1f12;
+}
+
+.keyboard-nav .chat-links a:focus-visible {
+  outline: 2px solid #5a1208;
+  outline-offset: 2px;
+}
+
+.chat-links a::after { font-size: 0.85em; }
+.chat-links .link-internal::after { content: "→"; }
+.chat-links .link-external::after { content: "↗"; }
+.chat-links .link-mail::after { content: "✉"; }
+.chat-links .link-download::after { content: "↓"; }
+
+@keyframes chat-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+/* "Yazıyor…": mürekkep damlası gibi sırayla beliren üç nokta. */
+.chat-typing {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.chat-typing span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #6b4a2a;
+  animation: chat-typing 0.9s ease-in-out infinite;
+}
+
+.chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes chat-typing {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-0.2rem); }
+}
+
+/* Hazır sorular: küçük, pirinç kenarlı etiketler. Sorulan soru listeden kalkar. */
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.chat-suggestions:empty {
+  display: none;
+}
+
+.chat-suggestion {
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(232, 199, 122, 0.5);
+  border-radius: 999px;
+  background: rgba(20, 14, 10, 0.6);
+  color: #e8c77a;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.6s ease, background-color 0.6s ease;
+}
+
+.chat-suggestion:hover,
+.keyboard-nav .chat-suggestion:focus-visible {
+  border-color: #e8c77a;
+  background: rgba(232, 199, 122, 0.14);
+  outline: none;
+}
+
+/* Yazı kutusu ve "Sor" düğmesi: alt satırda yan yana. */
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(232, 199, 122, 0.45);
+  border-radius: 4px;
+  background: rgba(8, 5, 3, 0.55);
+  color: #f3e9d8;
+  font: inherit;
+  font-size: 1rem; /* 16 px altı iPhone'da odaklanınca sayfayı yakınlaştırır */
+  transition: border-color 0.6s ease;
+}
+
+.chat-input::placeholder {
+  color: rgba(243, 233, 216, 0.5);
+}
+
+.chat-input:focus {
+  border-color: #e8c77a;
+  outline: none;
+}
+
+.chat-send {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f0cf7a, #c99a45);
+  color: #2a1c12;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chat-send:hover {
+  background: linear-gradient(180deg, #f6dc94, #d4a857);
+}
+
+.keyboard-nav .chat-send:focus-visible {
+  outline: 2px solid #fbeab0;
+  outline-offset: 2px;
+}
+
+/* Mobil: panel ekranın alt yarısında; avatarın yüzü üst yarıda görünür kalır. */
+@media (orientation: portrait) {
+  .chat-panel {
+    top: auto;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    height: 46dvh;
+    padding: 0.9rem 1rem;
+  }
+  /* Panel kısa: hazır sorular tek satırda, yana kaydırılarak. */
+  .chat-suggestions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chat-suggestion {
+    flex: none;
+    white-space: nowrap;
+  }
+  /* Görselin üstünde boş tavan var; görseli 1.2 kat büyütüp yukarı kaydırarak yüzü panelin
+     üst kenarından uzaklaştırıyoruz. Büyütme sayesinde alt kenar yine ekranın altına ulaşır. */
+  .scene[data-scene="chat"] .scene-frame {
+    transform: translate(-50%, -60%) scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-scene="chat"].is-active,
+  .chat-message {
+    animation-duration: 0.1s;
+  }
+  .chat-typing span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Salondaki avatar ve "Bana soru sor" balonu ---------- */
+
+/* Konum ve boyut salon-avatar.js'te hesaplanır (parmak ucu ismin üstüne gelecek şekilde):
+   --figure-h avatarın boyu, --tilt eğimi, --bubble-x/y balonun yeri, --slide gizlenme mesafesi.
+   Gizliyken ekranın solundan dışarıda ve biraz geriye yatık durur; gelirken kenardan eğilir. */
+.salon-avatar {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(calc(var(--slide, 100vw) * -1)) rotate(-12deg);
+  transition: transform 0.9s cubic-bezier(0.55, 0, 0.75, 0.2), visibility 0s 0.9s;
+}
+
+.salon-avatar.is-visible {
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.25, 1), visibility 0s;
+}
+
+/* Menü açılınca ya da salondan çıkınca geçişsiz gizlenir. */
+.salon-avatar.is-instant,
+.salon-avatar.is-instant .salon-bubble {
+  transition: none;
+}
+
+.salon-avatar-figure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--figure-h, 0);
+  width: auto;
+  transform: rotate(var(--tilt, 25deg));
+  transform-origin: 0 0;
+  /* Fotoğraf gerçekliğindeki salona otursun: sıcak bir ton ve yumuşak bir gölge. */
+  filter: drop-shadow(0 0 1.2rem rgba(0, 0, 0, 0.6)) sepia(0.08) brightness(0.97);
+  transition: filter 0.6s ease;
+}
+
+.salon-avatar:hover .salon-avatar-figure {
+  filter: drop-shadow(0 0 1.2rem rgba(232, 199, 122, 0.45)) sepia(0.08) brightness(1.03);
+}
+
+/* Balon: avatar yerleştikten sonra belirir, avatar çekilirken önce o kaybolur. */
+.salon-bubble {
+  position: absolute;
+  left: var(--bubble-x, 0);
+  top: var(--bubble-y, 0);
+  opacity: 0;
+  transform: translateY(0.4rem);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  /* Gölge burada: içteki kâğıt yırtık kenarla kırpıldığı için gölge kenarı izler. */
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.65)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+.salon-avatar.is-visible .salon-bubble {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.7s;
+}
+
+/* Yırtılmış parşömen parçası: kâğıt dokusu sitedeki parşömenin kendisinden gelir; kenarlar
+   clip-path ile tırtıklı kesilir, sol üstteki sivri uç avatarın yüzünü gösterir. */
+.salon-bubble-paper {
+  display: block;
+  padding: 1.15em 1.25em 0.7em;
+  white-space: nowrap;
+  text-align: center;
+  color: #3b2412;
+  font-size: clamp(0.85rem, 1.3vw, 1.15rem);
+  background:
+    radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(95, 50, 12, 0.6) 100%),
+    radial-gradient(circle at 82% 78%, rgba(120, 75, 25, 0.22), transparent 30%),
+    url("../assets/img/parsomen.webp") 46% 42% / 1100px auto,
+    #e9d6a8;
+  clip-path: polygon(
+    1.5% 25.0%, 5.0% 21.7%, 9.0% 23.0%, 7.0% 1.0%, 19.0% 23.0%, 23.0% 22.5%,
+    27.8% 21.7%, 31.6% 22.7%, 34.5% 22.1%, 38.6% 24.3%, 41.4% 20.4%, 44.1% 24.5%,
+    48.3% 18.3%, 53.3% 25.7%, 57.4% 22.9%, 60.3% 18.1%, 64.1% 18.5%, 67.1% 19.9%,
+    69.7% 21.7%, 73.3% 24.7%, 77.1% 23.1%, 80.8% 23.3%, 84.5% 20.2%, 89.5% 26.0%,
+    94.1% 23.7%, 97.3% 19.8%, 98.5% 26.0%, 97.9% 30.0%, 99.5% 38.1%, 99.5% 46.5%,
+    98.3% 55.3%, 98.6% 60.3%, 99.9% 68.9%, 99.5% 77.8%, 99.4% 83.1%, 98.9% 91.3%,
+    98.0% 99.5%, 95.0% 98.3%, 90.1% 97.4%, 87.3% 97.5%, 84.5% 95.6%, 80.0% 96.8%,
+    76.2% 99.5%, 73.2% 97.7%, 70.3% 98.6%, 67.6% 99.2%, 64.5% 97.7%, 59.6% 97.0%,
+    56.3% 96.2%, 53.3% 98.9%, 48.7% 98.6%, 45.9% 95.1%, 42.9% 97.6%, 38.5% 98.3%,
+    35.2% 95.7%, 32.5% 99.2%, 29.4% 99.0%, 26.0% 99.5%, 21.1% 99.8%, 17.1% 96.3%,
+    14.2% 96.5%, 9.4% 96.8%, 6.3% 96.9%, 1.5% 98.0%, 2.1% 90.0%, 2.2% 84.2%,
+    0.5% 75.7%, 1.9% 69.0%, 2.2% 63.8%, 1.0% 57.9%, 1.6% 51.9%, 1.0% 44.5%,
+    1.1% 38.8%, 1.3% 33.5%, 1.7% 26.3%
+  );
+}
+
+.salon-bubble-paper strong {
+  display: block;
+  font-weight: normal;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 248, 225, 0.7);
+}
+
+.salon-bubble-paper em {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  color: #6b4520;
+}
+
+.salon-bubble-paper em::before,
+.salon-bubble-paper em::after {
+  content: " ❦ " / "";
+  font-style: normal;
+  font-size: 0.9em;
+  color: #9a6a2c;
+}
+
+/* Hareket azaltma: kayma ve eğilme yok, avatar yerinde yumuşakça belirip kaybolur. */
+@media (prefers-reduced-motion: reduce) {
+  .salon-avatar,
+  .salon-avatar.is-visible {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+  }
+  .salon-avatar.is-visible {
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0s;
+  }
+  .salon-bubble,
+  .salon-avatar.is-visible .salon-bubble {
+    transform: none;
+    transition: opacity 0.3s ease;
+    transition-delay: 0s;
   }
 }

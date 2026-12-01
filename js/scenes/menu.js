@@ -33,15 +33,24 @@ function buildMenu(element, content) {
           <h2 class="menu-title" id="menu-title"></h2>
           <p class="menu-tagline"></p>
         </header>
-        <!-- CV: klasik görünüm (parşömende tek sayfa) ve doğrudan PDF indirme. -->
+        <!-- CV: menünün en görünür yeri. Kırmızı mürekkepli, damga gibi çift çizgili bir kutu.
+             Üst satırda klasik görünüm (parşömende tek sayfa), alt satırda PDF: yeni sekmede
+             görüntüle ya da indir. -->
         <div class="menu-cv">
           <a class="menu-link" href="#/cv"></a>
-          <a class="menu-pdf" download></a>
+          <div class="menu-cv-pdf">
+            <span class="menu-cv-pdf-label" aria-hidden="true"></span>
+            <a class="menu-pdf menu-pdf--view" target="_blank" rel="noopener noreferrer"></a>
+            <span class="menu-cv-dot" aria-hidden="true">·</span>
+            <a class="menu-pdf menu-pdf--download" download></a>
+          </div>
         </div>
         <nav>
           <ul class="menu-list"></ul>
         </nav>
+        <!-- Siteyi gezmenin diğer yolları: raf turu ve avatarla sohbet. -->
         <a class="menu-link menu-tour"></a>
+        <a class="menu-link menu-chat" href="#/sohbet"></a>
       </div>
     </div>
   `;
@@ -52,11 +61,19 @@ function buildMenu(element, content) {
   find('.menu-title').textContent = content.site.name;
   find('.menu-tagline').textContent = content.site.tagline;
   find('.menu-cv .menu-link').textContent = t('menu.cv');
-  find('.menu-pdf').href = content.cv.pdf;
-  find('.menu-pdf').textContent = t('menu.pdf');
+  // PDF bağlantılarının görünen yazısı kısa ("görüntüle ↗"); ekran okuyucu ne yapacağını
+  // tam cümleyle duysun diye aria-label verilir.
+  find('.menu-cv-pdf-label').textContent = t('menu.pdfLabel');
+  for (const [selector, key] of [['.menu-pdf--view', 'menu.pdfView'], ['.menu-pdf--download', 'menu.pdfDownload']]) {
+    const link = find(selector);
+    link.href = content.cv.pdf;
+    link.textContent = t(key);
+    link.setAttribute('aria-label', t(`${key}Label`));
+  }
   find('nav').setAttribute('aria-label', t('menu.sections'));
   find('.menu-tour').href = `#/raf/${firstSection.id}`;
   find('.menu-tour').textContent = t('menu.tour');
+  find('.menu-chat').textContent = t('menu.chat');
 
   // Bölüm satırları: her biri o bölümün ilk parşömen sayfasına giden bir link.
   // Numara, katalog kartlarındaki "yer numarası" gibi soluk renkte durur.

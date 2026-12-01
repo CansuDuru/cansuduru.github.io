@@ -48,6 +48,10 @@ export function parseHash(hash) {
   if (name === 'raf' && params.length === 1) {
     return { scene: 'shelf', sectionId: params[0] };
   }
+  // Sohbet: avatar ve "bana soru sor" paneli.
+  if (name === 'sohbet' && params.length === 0) {
+    return { scene: 'chat' };
+  }
   // CV (klasik görünüm): tüm bölümlerin özeti, parşömen görünümünde tek sayfa.
   if (name === 'cv' && params.length === 0) {
     return { scene: 'parchment', cv: true };

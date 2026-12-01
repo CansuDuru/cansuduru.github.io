@@ -1,10 +1,11 @@
 // Salon sahnesi: tam ekran salon görseli ve üzerine yüzde koordinatla yerleşen tıklanabilir alanlar.
 import { t } from '../i18n.js';
+import { createAvatar, layoutAvatar, startAvatarCycle, stopAvatarCycle } from './salon-avatar.js';
 
 // Info levhası oturum başına bir kez gösterilir; bu anahtar "gösterildi" bilgisini tutar.
 const HINT_SEEN_KEY = 'salonInfoSeen';
 
-export function renderSalon(element, { content, hotspots, wasActive }) {
+export function renderSalon(element, { route, content, hotspots, wasActive }) {
   // Salona her dönüşte (ör. raftan geri tuşuyla) yakınlaşmış hâlden çıkıp normale dön.
   element.classList.remove('is-zooming');
 
@@ -15,6 +16,13 @@ export function renderSalon(element, { content, hotspots, wasActive }) {
     const desk = [...element.querySelectorAll('.hotspot[data-action="menu"]')]
       .find((link) => link.getClientRects().length);
     desk?.focus({ preventScroll: true });
+  }
+
+  // Avatar yalnızca salon tek başına açıkken gelir; masa menüsü açılınca hemen çekilir.
+  if (route.scene === 'salon') {
+    startAvatarCycle(element);
+  } else {
+    stopAvatarCycle(element);
   }
 
   // Salon yalnızca bir kez kurulur. Masa menüsü açılıp kapanırken salon da görünür kaldığı için
@@ -47,7 +55,11 @@ export function renderSalon(element, { content, hotspots, wasActive }) {
   );
   element.append(frame);
   element.append(createIntro(content.site));
+  element.append(createAvatar());
   if (shouldShowHint()) element.append(createInfo(element));
+
+  // Ekran boyutu ya da yönü değişince avatar yeniden ismin üstüne hizalansın.
+  window.addEventListener('resize', () => layoutAvatar(element, element.querySelector('.salon-avatar')));
 }
 
 // Sol alttaki karşılama bloğu: ad ve unvan.
@@ -56,9 +68,16 @@ function createIntro(site) {
   const intro = document.createElement('header');
   intro.className = 'salon-intro';
 
+  // İsim sohbet sahnesine götüren bir bağlantı. Avatar ara sıra gelip gittiği için sohbete
+  // her zaman ulaşılabilen (klavye ve ekran okuyucu dahil) yol budur.
   const name = document.createElement('h1');
   name.className = 'salon-name';
-  name.textContent = site.name;
+  const link = document.createElement('a');
+  link.className = 'salon-name-link';
+  link.href = '#/sohbet';
+  link.textContent = site.name;
+  link.setAttribute('aria-label', t('salon.nameLink', { name: site.name }));
+  name.append(link);
 
   const tagline = document.createElement('p');
   tagline.className = 'salon-tagline';

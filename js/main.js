@@ -5,6 +5,7 @@ import { renderSalon } from './scenes/salon.js';
 import { renderMenu } from './scenes/menu.js';
 import { renderShelf } from './scenes/shelf.js';
 import { renderParchment } from './scenes/parchment.js';
+import { renderChat } from './scenes/chat.js';
 
 // Sahne adı → o sahneyi çizen fonksiyon. Adlar index.html'deki data-scene ile aynı.
 const SCENE_RENDERERS = {
@@ -12,6 +13,7 @@ const SCENE_RENDERERS = {
   menu: renderMenu,
   shelf: renderShelf,
   parchment: renderParchment,
+  chat: renderChat,
 };
 
 async function loadJson(path) {
@@ -29,6 +31,7 @@ function pageTitle(route, content) {
   const section = content.sections.find((item) => item.id === route.sectionId);
   if (route.cv) return t('title.cv', { name });
   if (route.scene === 'menu') return t('title.menu', { name });
+  if (route.scene === 'chat') return t('title.chat', { name });
   if (route.scene === 'shelf') return t('title.shelf', { section: section.title, floor: section.floor, name });
   if (route.scene === 'parchment') {
     const page = section.pages[route.pageIndex];

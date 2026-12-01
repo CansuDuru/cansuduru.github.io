@@ -311,11 +311,21 @@
   color: #8a1f12;
 }
 
-/* Alt satır: geri oku, sayfa göstergesi, ileri oku. */
+/* Alt satır: geri oku, sayfa göstergesi, ileri oku. Üç sütun: oklar yanlarında bölüm adı
+   olsa da gösterge hep ortada kalır. */
 .scroll-nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 0.5rem;
   align-items: center;
-  justify-content: space-between;
+}
+
+.scroll-arrow--prev {
+  justify-self: start;
+}
+
+.scroll-arrow--next {
+  justify-self: end;
 }
 
 .scroll-arrow {
@@ -328,6 +338,43 @@
   font-size: 1.5rem;
   text-decoration: none;
   cursor: pointer;
+}
+
+/* Bölüm değiştiren ok: yanında gidilecek bölümün adı (ör. "Deneyim →"). Okla aynı mürekkep,
+   küçük ve italik; dar ekranda uzun ad ("Yetenekler ve Eğitim") iki dengeli satıra bölünür. */
+.scroll-arrow.has-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: auto;
+  max-width: 100%;
+  min-width: 44px;
+  padding: 0 0.3rem;
+  border-radius: 22px;
+}
+
+.scroll-arrow-label {
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.scroll-arrow--prev .scroll-arrow-label {
+  text-align: left;
+}
+
+.scroll-arrow--next .scroll-arrow-label {
+  text-align: right;
+}
+
+.scroll-arrow-label:empty {
+  display: none;
+}
+
+.scroll-arrow.has-label:hover,
+.keyboard-nav .scroll-arrow.has-label:focus-visible {
+  border-radius: 22px;
 }
 
 /* İlk ya da son sayfada ilgili ok görünmez ve Tab ile seçilemez, ama yerini korur. */
@@ -357,6 +404,14 @@
   outline-offset: 4px;
 }
 
+/* Dikey ekranda üstte sol üstteki geri düğmesi ve sağ üstteki dil/CV düğmeleri var: kısa
+   ekranlarda (ör. 320×640) parşömen onların altına girmesin diye üstte biraz daha yer bırakılır. */
+@media (orientation: portrait) {
+  .scroll {
+    --paper-h: min(calc(914 * var(--s)), calc(100dvh - 228 * var(--s) - 8.5rem));
+  }
+}
+
 /* ---------- Animasyonlar ---------- */
 
 /* Açılma: parşömen belirir, sonra kâğıt açılır, en son mürekkep (yazı) görünür. */
@@ -376,6 +431,15 @@
 }
 .scroll.is-turning .scroll-inner {
   animation: ink-swap 0.8s ease both;
+}
+
+/* Bölüm değişimi: kâğıt tamamen sarılır ve yeni bölümle yeniden açılır (sayfa değişiminden
+   daha belirgin; ziyaretçi başka bölüme geçtiğini hisseder). Yazı ortada değişir. */
+.scroll.is-switching .scroll-paper {
+  animation: paper-switch 1.2s ease-in-out both;
+}
+.scroll.is-switching .scroll-inner {
+  animation: ink-swap 1.2s ease both;
 }
 
 /* Kapanma: yazı kaybolur, kâğıt sarılır, parşömen kaybolur.
@@ -412,6 +476,11 @@
 @keyframes paper-turn {
   0%, 100% { height: var(--paper-h); }
   50% { height: calc(var(--paper-h) * 0.5); }
+}
+
+@keyframes paper-switch {
+  0%, 100% { height: var(--paper-h); }
+  50% { height: 0; }
 }
 
 @keyframes ink-in {

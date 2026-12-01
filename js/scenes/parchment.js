@@ -5,13 +5,21 @@
 // farklı yerlerinden gösterir (ayrıntılar css/scroll.css'te). Açılma, sayfa değiştirme
 // ve kapanma animasyonları; .scroll elemanına eklenen bir sınıfla tetiklenir:
 //   is-opening → kâğıt 0'dan tam boya açılır
-//   is-turning → kâğıt yarıya kadar sarılıp yeniden açılır (sayfa değişimi)
+//   is-turning → kâğıt yarıya kadar sarılıp yeniden açılır (aynı bölümde sayfa değişimi)
+//   is-switching → kâğıt tamamen sarılıp yeni bölümle açılır (bölüm değişimi)
 //   is-closing → kâğıt sarılır, parşömen kaybolur, kullanıcı geldiği yere döner
+//
+// Oklar bölüm sınırında durmaz: bir bölümün son sayfasından sonraki bölüme (kat sırasıyla:
+// Hakkımda → Deneyim → …), ilk sayfasından önceki bölümün son sayfasına geçilir. Bölüm
+// değiştiren okun yanında gidilecek bölümün adı yazar.
 import { getReturnHash } from '../router.js';
 import { t } from '../i18n.js';
+import { createLink, safeLinks } from '../links.js';
+import { setBackLabel } from '../back-link.js';
 
-// Sayfa değişiminde yeni içerik, kâğıt en çok sarıldığı anda yazılır (animasyonun ortası).
+// Sayfa/bölüm değişiminde yeni içerik, kâğıt en çok sarıldığı anda yazılır (animasyonun ortası).
 const TURN_SWAP_MS = 400;
+const SWITCH_SWAP_MS = 600;
 
 const CV_ID = '__cv'; // "shown" içinde CV sayfasını bölümlerden ayırmak için
 
@@ -47,17 +55,26 @@ export function renderParchment(element, { route, content, wasActive }) {
   clearTimeout(turnTimer);
   isClosing = false;
 
+  const sections = readingOrder(content);
   const sameSection = shown && shown.sectionId === section.id;
+  const fromSection = shown && shown.sectionId !== CV_ID;
   if (wasActive && sameSection && shown.pageIndex !== route.pageIndex) {
     // Parşömen zaten açık, sadece sayfa değişiyor: yarıya kadar sar, içeriği değiştir, aç.
     playAnimation(scroll, 'is-turning');
     turnTimer = setTimeout(
-      () => fillPage(element, section, route.pageIndex),
+      () => fillPage(element, sections, section, route.pageIndex),
       prefersReducedMotion() ? 0 : TURN_SWAP_MS,
+    );
+  } else if (wasActive && !sameSection && fromSection) {
+    // Oklarla başka bölüme geçildi: tamamen sar, yeni bölümü yaz, yeniden aç.
+    playAnimation(scroll, 'is-switching');
+    turnTimer = setTimeout(
+      () => fillPage(element, sections, section, route.pageIndex),
+      prefersReducedMotion() ? 0 : SWITCH_SWAP_MS,
     );
   } else if (!wasActive || !sameSection) {
     // Parşömen yeni geliyor: içeriği yaz, baştan aç.
-    fillPage(element, section, route.pageIndex);
+    fillPage(element, sections, section, route.pageIndex);
     playAnimation(scroll, 'is-opening');
     // Odak metne gelir (ekran okuyucu okumaya buradan başlar, ok tuşları metni kaydırır).
     // focusVisible: false → açılışta kesikli odak çerçevesi çizilmesin; Tab ile gelince çizilir.
@@ -77,6 +94,10 @@ function buildParchment(element) {
         <img class="scene-image" src="assets/img/desktop/masa-yakin.webp" alt="">
       </picture>
     </div>
+
+    <!-- Sol üstte "← Rafa dön" gibi açık bir geri düğmesi: kapat (×) ile aynı işi yapar.
+         Etiketi dönülecek yere göre değişir (setBackLink). -->
+    <a class="scroll-back"></a>
 
     <div class="scroll">
       <div class="scroll-roll scroll-roll--top" aria-hidden="true"></div>
@@ -105,10 +126,11 @@ function buildParchment(element) {
             <ul class="scroll-meta"></ul>
           </article>
 
+          <!-- Bölüm değiştiren okta, okun yanında gidilecek bölümün adı görünür (scroll-arrow-label). -->
           <nav class="scroll-nav">
-            <a class="scroll-arrow scroll-arrow--prev">←</a>
+            <a class="scroll-arrow scroll-arrow--prev"><span class="scroll-arrow-icon" aria-hidden="true">←</span><span class="scroll-arrow-label"></span></a>
             <span class="scroll-indicator"></span>
-            <a class="scroll-arrow scroll-arrow--next">→</a>
+            <a class="scroll-arrow scroll-arrow--next"><span class="scroll-arrow-label"></span><span class="scroll-arrow-icon" aria-hidden="true">→</span></a>
           </nav>
         </div>
       </div>
@@ -117,29 +139,30 @@ function buildParchment(element) {
   `;
 
   // Ekran okuyucu etiketleri dil dosyasından; şablona eklenmez, burada yazılır.
+  // (Okların etiketi sayfaya göre değiştiği için setArrow'da yazılır.)
   for (const [selector, key] of [
     ['.scroll-close', 'parchment.close'],
     ['.scroll-links', 'parchment.links'],
     ['.scroll-meta', 'parchment.tags'],
     ['.scroll-nav', 'parchment.pages'],
-    ['.scroll-arrow--prev', 'parchment.prev'],
-    ['.scroll-arrow--next', 'parchment.next'],
   ]) {
     element.querySelector(selector).setAttribute('aria-label', t(key));
   }
 
   const scroll = element.querySelector('.scroll');
 
-  // Kapat düğmesi: önce kapanma animasyonu, sonra geldiğimiz yere dönüş.
-  element.querySelector('.scroll-close').addEventListener('click', (event) => {
-    event.preventDefault();
-    closeParchment(scroll);
-  });
+  // Kapat (×) ve geri düğmesi: önce kapanma animasyonu, sonra geldiğimiz yere dönüş.
+  for (const selector of ['.scroll-close', '.scroll-back']) {
+    element.querySelector(selector).addEventListener('click', (event) => {
+      event.preventDefault();
+      closeParchment(scroll);
+    });
+  }
 
   // Kapanma animasyonunun son parçası bitince adresi değiştir.
   scroll.addEventListener('animationend', (event) => {
     if (event.animationName === 'scroll-fade-out') {
-      window.location.hash = getReturnHash();
+      window.location.hash = closeHash();
     }
   });
 
@@ -154,7 +177,7 @@ function buildParchment(element) {
 
 // Sayfanın içeriğini parşömene yazar. Metinler textContent ile yazılır (HTML olarak değil),
 // böylece içerikteki özel karakterler sayfayı bozamaz.
-function fillPage(element, section, index) {
+function fillPage(element, sections, section, index) {
   const page = section.pages[index];
   const total = section.pages.length;
   const find = (selector) => element.querySelector(selector);
@@ -219,10 +242,26 @@ function fillPage(element, section, index) {
 
   renderLinks(find('.scroll-links'), page.links || []);
 
+  // Sayfa göstergesi bölüm içidir ("2 / 4"); bölüm değişince yeniden 1'den başlar.
   find('.scroll-indicator').textContent = total > 1 ? `${index + 1} / ${total}` : '';
-  setArrow(find('.scroll-arrow--prev'), index > 0 ? pageHash(section, index - 1) : null);
-  setArrow(find('.scroll-arrow--next'), index < total - 1 ? pageHash(section, index + 1) : null);
-  find('.scroll-close').href = getReturnHash();
+  const position = sections.indexOf(section);
+  const previous = sections[position - 1];
+  const next = sections[position + 1];
+  setArrow(find('.scroll-arrow--prev'), index > 0
+    ? { hash: pageHash(section, index - 1), label: t('parchment.prev') }
+    : previous && {
+      hash: pageHash(previous, previous.pages.length - 1),
+      label: t('parchment.prevSection', { section: previous.title }),
+      section: previous.title,
+    });
+  setArrow(find('.scroll-arrow--next'), index < total - 1
+    ? { hash: pageHash(section, index + 1), label: t('parchment.next') }
+    : next && {
+      hash: pageHash(next, 0),
+      label: t('parchment.nextSection', { section: next.title }),
+      section: next.title,
+    });
+  setBackLinks(element, closeHash(section.id));
 
   // Yeni sayfa en baştan okunsun.
   find('.scroll-content').scrollTop = 0;
@@ -233,46 +272,15 @@ function fillPage(element, section, index) {
   }
 }
 
-// Bağlantı listesini çizer. Bağlantı türüne göre davranış ve yanındaki işaret (CSS'te) değişir.
-// Güvenlik: içerikten gelen bağlantı adresleri yalnızca bilinen, zararsız türlerden olabilir.
-// Böylece içeriğe yanlışlıkla "javascript:" gibi çalıştırılabilir bir adres girse de yok sayılır.
-//   https://…  dış site · mailto:…  e-posta · #/…  site içi sahne · assets/…  sitenin kendi dosyası
-function isSafeUrl(url) {
-  return /^(https:\/\/|mailto:|#\/|assets\/)/i.test(url);
-}
-
+// Bağlantı listesini çizer. Güvenlik kontrolü ve bağlantı türleri: js/links.js.
 function renderLinks(container, links) {
-  const safeLinks = links.filter((link) => {
-    if (isSafeUrl(link.url)) return true;
-    console.warn(`Güvenli olmayan bağlantı atlandı: ${link.url}`);
-    return false;
-  });
-  container.replaceChildren(...safeLinks.map((link) => {
+  const allowed = safeLinks(links);
+  container.replaceChildren(...allowed.map((link) => {
     const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = link.url;
-    a.textContent = link.label;
-    if (link.url.startsWith('#')) {
-      // Site içi adres (ör. #/cv): aynı sekmede, sahne değişimiyle açılır.
-      a.className = 'link-internal';
-    } else if (link.url.startsWith('mailto:')) {
-      // E-posta: e-posta uygulamasını açar; yeni sekme açmaya gerek yok (boş sekme kalırdı).
-      a.className = 'link-mail';
-    } else if (link.url.toLowerCase().endsWith('.pdf') && !link.open) {
-      // PDF: tarayıcıda açmak yerine indirilir. ("open": true olan PDF bağlantısı ise
-      // aşağıdaki gibi yeni sekmede, tarayıcının PDF görüntüleyicisinde açılır.)
-      a.className = 'link-download';
-      a.download = '';
-    } else {
-      // Dış web adresi: yeni sekmede açılsın, site kapanmasın.
-      a.className = 'link-external';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-    }
-    li.append(a);
+    li.append(createLink(link));
     return li;
   }));
-  container.hidden = safeLinks.length === 0;
+  container.hidden = allowed.length === 0;
 }
 
 // ---------- CV (klasik görünüm) ----------
@@ -339,7 +347,7 @@ function fillCv(element, content) {
   find('.scroll-indicator').textContent = '';
   setArrow(find('.scroll-arrow--prev'), null);
   setArrow(find('.scroll-arrow--next'), null);
-  find('.scroll-close').href = getReturnHash();
+  setBackLinks(element, closeHash(CV_ID));
   find('.scroll-content').scrollTop = 0;
 }
 
@@ -393,15 +401,53 @@ function firstParagraph(body) {
   return allParagraphs(body)[0] || '';
 }
 
-// Ok bağlantısını açar ya da (ilk/son sayfada) gizler.
-function setArrow(arrow, hash) {
-  if (hash) {
-    arrow.href = hash;
+// Ok bağlantısını ayarlar: { hash, label, section? } ya da null (ilk bölümün ilk sayfası /
+// son bölümün son sayfası: ok gizlenir). "section" varsa ok başka bölüme geçer; okun yanında
+// o bölümün adı görünür.
+function setArrow(arrow, target) {
+  const label = arrow.querySelector('.scroll-arrow-label');
+  label.textContent = target?.section ?? '';
+  arrow.classList.toggle('has-label', Boolean(target?.section));
+  if (target) {
+    arrow.href = target.hash;
+    arrow.setAttribute('aria-label', target.label);
     arrow.classList.remove('is-disabled');
   } else {
     arrow.removeAttribute('href');
+    arrow.removeAttribute('aria-label');
     arrow.classList.add('is-disabled');
   }
+}
+
+// Kapat (×) ve geri düğmesi aynı yere götürür. Geri düğmesinin yazısı o yeri söyler.
+function setBackLinks(element, hash) {
+  element.querySelector('.scroll-close').href = hash;
+  const back = element.querySelector('.scroll-back');
+  back.href = hash;
+  let key = 'parchment.back';
+  if (hash.startsWith('#/raf/')) key = 'parchment.back.shelf';
+  else if (hash === '#/menu') key = 'parchment.back.menu';
+  else if (hash === '#/sohbet') key = 'parchment.back.chat';
+  else if (hash === '#/salon') key = 'parchment.back.salon';
+  setBackLabel(back, t(key));
+}
+
+// Okuma sırası: raftaki gibi kat sırası. Sayfası olmayan bölüm atlanır.
+function readingOrder(content) {
+  return [...content.sections]
+    .filter((section) => section.pages.length > 0)
+    .sort((a, b) => a.floor - b.floor);
+}
+
+// Parşömen kapanınca gidilecek adres. Genelde gelinen yer (menü, sohbet, salon). Raftan
+// gelindiyse ve oklarla başka bölüme geçildiyse, o an okunan bölümün katına dönülür:
+// okunan kitap kendi rafına konur gibi. CV'de (bölüm yok) gelinen yere.
+function closeHash(sectionId = shown?.sectionId) {
+  const origin = getReturnHash();
+  if (origin.startsWith('#/raf/') && sectionId && sectionId !== CV_ID) {
+    return `#/raf/${sectionId}`;
+  }
+  return origin;
 }
 
 function followArrow(element, selector) {
@@ -421,7 +467,7 @@ function closeParchment(scroll) {
 // Animasyon sınıfını değiştirir. Aynı sınıf tekrar eklense bile animasyonun baştan
 // oynaması için araya bir "reflow" (offsetWidth okuması) koyarız.
 function playAnimation(scroll, className) {
-  scroll.classList.remove('is-opening', 'is-turning', 'is-closing');
+  scroll.classList.remove('is-opening', 'is-turning', 'is-switching', 'is-closing');
   void scroll.offsetWidth;
   scroll.classList.add(className);
 }

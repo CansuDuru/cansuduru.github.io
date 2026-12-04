@@ -136,23 +136,60 @@ function ask(element, rawQuestion, topic = null) {
   scrollToEnd(log);
 
   // Veri henüz yüklenmediyse onu da bekle (çoğunlukla çoktan yüklenmiş olur).
-  const wait = new Promise((resolve) => { setTimeout(resolve, TYPING_DELAY); });
-  Promise.all([chatDataReady, wait]).then(() => {
-    const reply = topic ?? findTopic(question) ?? chatData.fallback;
-    typing.remove();
-    log.removeAttribute('aria-busy');
-    addMessage(element, 'avatar', reply.answer, reply.links);
-    // Cevaplanan konunun hazır sorusu listeden kalkar (yazarak sorulduysa da).
-    if (reply.id) element.querySelector(`.chat-suggestion[data-topic="${CSS.escape(reply.id)}"]`)?.remove();
+  // Birden çok soru sorulduysa cevaplar sırayla, aralarında yine kısa bir "yazıyor…" ile gelir.
+  chatDataReady.then(async () => {
+    const replies = topic ? [topic] : findTopics(question);
+    if (!replies.length) replies.push(chatData.fallback);
+    for (const [index, reply] of replies.entries()) {
+      if (index > 0) {
+        log.setAttribute('aria-busy', 'true');
+        log.append(typing);
+        scrollToEnd(log);
+      }
+      await wait(TYPING_DELAY);
+      typing.remove();
+      log.removeAttribute('aria-busy'); // her cevap geldiği anda okunsun
+      addMessage(element, 'avatar', reply.answer, reply.links);
+      // Cevaplanan konunun hazır sorusu listeden kalkar (yazarak sorulduysa da).
+      if (reply.id) element.querySelector(`.chat-suggestion[data-topic="${CSS.escape(reply.id)}"]`)?.remove();
+    }
     busy = false;
   });
   return true;
+}
+
+function wait(ms) {
+  return new Promise((resolve) => { setTimeout(resolve, ms); });
+}
+
+// Bir mesajda birden çok soru olabilir ("Projelerin neler, bir de hangi dilleri biliyorsun?").
+// Mesaj noktalama işaretlerinden ve bağlaçlardan parçalara bölünür; her parçaya en uygun konu
+// bulunur, aynı konu bir kez cevaplanır, sıra sorudaki sırayla aynıdır (en fazla MAX_REPLIES).
+// Selamlama / teşekkür gibi "social" konular, yanında asıl bir soru varsa atlanır
+// ("Selam, projelerin neler?" → yalnızca projeler).
+const MAX_REPLIES = 4;
+const SPLIT_PATTERN = /[?!.;,\n]+|\s+(?:ve|ayrıca|ayrica|bir de|peki|and|also|plus)\s+/i;
+
+function findTopics(question) {
+  const found = [];
+  for (const part of question.split(SPLIT_PATTERN)) {
+    const topic = findTopic(part);
+    if (topic && !found.includes(topic)) found.push(topic);
+  }
+  // Bölünmüş parçalar hiçbir konuya uymadıysa soru bütün olarak denenir.
+  if (!found.length) {
+    const topic = findTopic(question);
+    if (topic) found.push(topic);
+  }
+  const main = found.filter((topic) => !topic.social);
+  return (main.length ? main : found.slice(0, 1)).slice(0, MAX_REPLIES);
 }
 
 // Soruyu konulara göre puanlar: her eşleşen anahtar kelime, içindeki kelime sayısı kadar puan
 // (çok kelimeli ifadeler daha belirleyici). En yüksek puanlı konu döner; eşitlikte dosyadaki sıra.
 function findTopic(question) {
   const text = normalize(question);
+  if (!text) return null;
   const words = text.split(' ');
   let best = null;
   let bestScore = 0;

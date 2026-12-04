@@ -8,6 +8,13 @@
       "links": [{ "label": "Open the About Me scroll", "url": "#/parsomen/hakkimda/0" }]
     },
     {
+      "id": "experience",
+      "question": "Where have you worked?",
+      "keywords": ["experience", "intern", "internship", "yapi kredi", "bank", "job", "worked", "work experience", "career", "work and travel", "work & travel"],
+      "answer": "I spent a year as a software engineering intern at Yapı Kredi Technology, working in a production banking environment. I built backend services with Java Spring Boot and Oracle, delivered an operations screen end to end from the database to the React UI, and worked on an event-driven integration using the Outbox Pattern. During university I also spent a summer working in the US on Work & Travel.",
+      "links": [{ "label": "Open the Experience scroll", "url": "#/parsomen/deneyim/0" }]
+    },
+    {
       "id": "projects",
       "question": "What projects have you worked on?",
       "keywords": ["project", "built", "build", "portfolio", "github", "repo", "work on", "worked on"],
@@ -41,12 +48,6 @@
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
         { "label": "GitHub", "url": "https://github.com/CansuDuru" }
       ]
-    },
-    {
-      "id": "experience",
-      "keywords": ["experience", "intern", "internship", "yapi kredi", "bank", "job", "worked", "work experience", "career", "work and travel", "work & travel"],
-      "answer": "I spent a year as a software engineering intern at Yapı Kredi Technology, working in a production banking environment. I built backend services with Java Spring Boot and Oracle, delivered an operations screen end to end from the database to the React UI, and worked on an event-driven integration using the Outbox Pattern. During university I also spent a summer working in the US on Work & Travel.",
-      "links": [{ "label": "Open the Experience scroll", "url": "#/parsomen/deneyim/0" }]
     },
     {
       "id": "movierecai",
@@ -92,11 +93,13 @@
     },
     {
       "id": "greeting",
+      "social": true,
       "keywords": ["hello", "hi", "hey", "hiya", "good morning", "good afternoon", "good evening", "how are you"],
       "answer": "Hi, welcome! Ask me about my projects, my experience or the technologies I use — or start with one of the questions below."
     },
     {
       "id": "thanks",
+      "social": true,
       "keywords": ["thank", "thanks", "thx", "cheers", "great", "awesome", "nice"],
       "answer": "Thank you! Feel free to keep exploring the library; I'm here if you have more questions."
     }

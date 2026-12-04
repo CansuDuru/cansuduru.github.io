@@ -8,6 +8,13 @@
       "links": [{ "label": "Hakkımda parşömenini aç", "url": "#/parsomen/hakkimda/0" }]
     },
     {
+      "id": "experience",
+      "question": "Nerelerde çalıştın?",
+      "keywords": ["deneyim", "tecrube", "staj", "yapi kredi", "banka", "is deneyimi", "calistin", "nerede calis", "work", "travel", "garson", "amerika"],
+      "answer": "Yapı Kredi Teknoloji'de bir yıl boyunca bankacılık üretim ortamında yazılım mühendisliği stajı yaptım. Java Spring Boot ve Oracle ile backend servisleri geliştirdim, bir operasyon ekranını veritabanından React arayüzüne kadar uçtan uca teslim ettim ve Outbox Pattern ile olay tabanlı bir entegrasyon üzerinde çalıştım. Üniversitede bir yaz da Work & Travel ile ABD'de çalıştım.",
+      "links": [{ "label": "Deneyim parşömenini aç", "url": "#/parsomen/deneyim/0" }]
+    },
+    {
       "id": "projects",
       "question": "Hangi projeler üzerinde çalıştın?",
       "keywords": ["proje", "projeler", "neler yaptin", "calisma", "portfolyo", "github", "repo"],
@@ -41,12 +48,6 @@
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/cansu-duru-4702a925a/" },
         { "label": "GitHub", "url": "https://github.com/CansuDuru" }
       ]
-    },
-    {
-      "id": "experience",
-      "keywords": ["deneyim", "tecrube", "staj", "yapi kredi", "banka", "is deneyimi", "calistin", "nerede calis", "work", "travel", "garson", "amerika"],
-      "answer": "Yapı Kredi Teknoloji'de bir yıl boyunca bankacılık üretim ortamında yazılım mühendisliği stajı yaptım. Java Spring Boot ve Oracle ile backend servisleri geliştirdim, bir operasyon ekranını veritabanından React arayüzüne kadar uçtan uca teslim ettim ve Outbox Pattern ile olay tabanlı bir entegrasyon üzerinde çalıştım. Üniversitede bir yaz da Work & Travel ile ABD'de çalıştım.",
-      "links": [{ "label": "Deneyim parşömenini aç", "url": "#/parsomen/deneyim/0" }]
     },
     {
       "id": "movierecai",
@@ -92,11 +93,13 @@
     },
     {
       "id": "greeting",
+      "social": true,
       "keywords": ["merhaba", "selam", "selamlar", "slm", "mrb", "hey", "gunaydin", "iyi gunler", "iyi aksamlar", "nasilsin"],
       "answer": "Merhaba, hoş geldin! Projelerimi, deneyimimi ya da kullandığım teknolojileri sorabilirsin; aşağıdaki sorulardan biriyle de başlayabilirsin."
     },
     {
       "id": "thanks",
+      "social": true,
       "keywords": ["tesekkur", "sagol", "sag ol", "eyvallah", "harika", "super", "guzel"],
       "answer": "Ben teşekkür ederim! Kütüphanede dolaşmaya devam edebilirsin; bir sorun olursa buradayım."
     }

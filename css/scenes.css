@@ -14,9 +14,11 @@
 
 /* ---------- Masa menüsü (katalog kartı) ---------- */
 
-/* Salonun üstünde bir katman: yarı saydam arka plan, salon arkadan görünür. */
+/* Salonun (İçindekiler'den açılınca o anki sahnenin) üstünde bir katman: yarı saydam arka plan,
+   alttaki sahne arkadan görünür. z-index: raf, parşömen ve sohbetin kendi katmanlarının da üstünde,
+   köşe araçlarının (60) altında; böylece İçindekiler düğmesi kart açıkken de basılabilir. */
 .scene[data-scene="menu"] {
-  z-index: 1;
+  z-index: 50;
   padding: 1rem;
   background: rgba(10, 6, 4, 0.6);
   animation: fade-in 0.7s ease both;
@@ -374,13 +376,23 @@
   transform: translateY(-50%);
 }
 
-/* Geri düğmesinin kısa yazısı ("← Geri") yalnızca çok dar ekranlarda: tam ad ("← Back to the
-   hall") orada sağ üstteki dil ve CV düğmelerine çarpar. */
+/* Mobilde masa alanı ekranın sağ kenarına yaslı: etiket ("Masaya otur / CV ve tüm bölümler")
+   sağdan taşmasın diye kenardan 0.75rem içeride biter. Alt kısımdaki ad ve unvanla çakışmasın
+   diye ışığın üstünde, lambanın önünde durur. */
+.hotspots--mobile .hotspot[data-action="menu"] .hotspot-label {
+  left: auto;
+  right: max(0.75rem, calc((100cqw - 100vw) / 2 + 0.75rem));
+  top: 20%;
+  transform: translateY(-50%);
+}
+
+/* Geri düğmesinin kısa yazısı ("← Geri") yalnızca telefon genişliğinde: tam ad ("← Back to the
+   hall") orada sağ üstteki dil, İçindekiler ve CV düğmelerine çarpar. */
 .back-short {
   display: none;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 480px) {
   .back-full {
     display: none;
   }
@@ -433,6 +445,44 @@
   opacity: 0;
 }
 
+/* Masaüstü görselinde ışıklar ekrana göre küçük kalıyordu (~16 px): büyütülür. Masa, CV ve tüm
+   bölümlere giden ana yol olduğu için onunki daha büyük (sağ kenarda gözden kaçmasın). */
+.hotspots--desktop .hotspot-cue {
+  width: clamp(18px, 1.8cqw, 34px); /* ultra geniş ekranda (görsel çok büyür) aşırı büyümesin */
+  height: clamp(18px, 1.8cqw, 34px);
+}
+
+.hotspots--desktop .hotspot[data-action="menu"] .hotspot-cue {
+  width: clamp(22px, 2.3cqw, 42px);
+  height: clamp(22px, 2.3cqw, 42px);
+}
+
+/* Masaüstünde masanın etiketi ("Masaya otur / CV ve tüm bölümler") üstüne gelmeden de görünür;
+   masa ekranın sağ kenarında olduğu için yalnızca fareyle bulunan bir etiket gözden kaçıyordu.
+   Etiket ışığın altında, masanın önünde durur. Masa alanı çerçevenin sağ ve alt kenarına kadar
+   uzanır; görsel kırpılan ekranlarda çerçeve ekrandan taşar:
+   - sağa taşan kısım: (100cqw - 100vw) / 2 (4:3 gibi dar ekranlar)
+   - alta taşan kısım: (100cqw / oran - 100dvh) / 2 (ultra geniş ekranlar)
+   Etiket bu taşmaların içinde kalır: sağdan en az 1rem, alttan en az 1.5rem. */
+.hotspots--desktop .hotspot[data-action="menu"] .hotspot-label {
+  left: auto;
+  top: auto;
+  right: max(15%, calc((100cqw - 100vw) / 2 + 1rem));
+  bottom: max(18%, calc((100cqw / var(--ratio) - 100dvh) / 2 + 1.5rem));
+  transform: none;
+  opacity: 0.85;
+}
+
+.hotspots--desktop .hotspot[data-action="menu"]:hover .hotspot-label,
+.keyboard-nav .hotspots--desktop .hotspot[data-action="menu"]:focus-visible .hotspot-label {
+  opacity: 1;
+}
+
+/* Etiket sürekli göründüğü için ışık, üstüne gelince sönmez; ikisi birlikte yolu gösterir. */
+.hotspots--desktop .hotspot[data-action="menu"]:hover .hotspot-cue {
+  opacity: 1;
+}
+
 /* ---------- Karşılama bloğu (sol alt: ad, unvan, ipucu) ---------- */
 
 /* Görsel çerçevesine değil ekrana göre konumlanır: görsel kırpılsa bile hep köşede kalır. */
@@ -442,7 +492,8 @@
   bottom: 2rem;
   max-width: calc(100% - 2rem);
   pointer-events: none; /* altındaki tıklanabilir alanları engellemesin */
-  animation: hint-in 0.8s ease both;
+  /* Beklemesiz ve kısa: salon çizildikten en geç 0,6 sn sonra ad, unvan ve durum tamamen okunur. */
+  animation: hint-in 0.6s ease-out both;
 }
 
 /* Yazının arkasında yumuşak bir karartma: zemin açık olsa da okunabilsin. */
@@ -492,6 +543,19 @@
   text-transform: uppercase; /* lang="tr" sayesinde "i" doğru şekilde "İ" olur */
   color: #e9dcc3;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Konum ve uygunluk: unvanın altında, daha küçük ve soluk (büyük harf değil, okunması kolay). */
+.salon-status {
+  margin-top: 0.45em;
+  font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+  letter-spacing: 0.04em;
+  color: rgba(233, 220, 195, 0.78);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.salon-status-item {
+  white-space: nowrap;
 }
 
 /* Alttaki info levhası: raf katındaki ipucuyla aynı görünüm. Belirir ve kullanıcı bir alana
@@ -1103,10 +1167,11 @@
   }
 }
 
-/* ---------- Sağ üst köşe: dil seçimi ve CV bağlantısı ---------- */
+/* ---------- Sağ üst köşe: dil seçimi, İçindekiler ve CV ---------- */
 
 /* Her sahnede sağ üst köşede sabit: pirinç kenarlı küçük levhalar ("← Salona dön" ile aynı dil).
-   CV görünümündeyken CV bağlantısı gizlenir (main.js gövdeye "route-cv" ekler); dil seçimi kalır. */
+   CV köşenin en belirgin düğmesi (dolu pirinç zemin); İçindekiler ve dil seçimi sade, koyu zeminli.
+   CV görünümündeyken CV bağlantısı gizlenir (main.js gövdeye "route-cv" ekler); diğerleri kalır. */
 .corner-tools {
   position: fixed;
   top: 1rem;
@@ -1117,6 +1182,7 @@
 }
 
 .cv-corner,
+.contents-corner,
 .lang-switch {
   display: inline-flex;
   min-height: 44px;
@@ -1130,27 +1196,73 @@
 .cv-corner {
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  padding: 0 0.9rem;
-  color: #e8c77a;
-  font-size: 0.95rem;
-  letter-spacing: 0.12em;
+  min-width: 56px;
+  padding: 0 1rem;
+  border-color: #fbe3a0;
+  background: linear-gradient(180deg, #f6dc8e 0%, #d9ad55 55%, #b88a35 100%);
+  box-shadow: 0 0 0 1px rgba(60, 38, 14, 0.55), 0 3px 12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 250, 225, 0.7);
+  color: #2a1a0c;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-decoration: none;
-  transition: border-color 0.6s ease, color 0.6s ease;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
+  transition: filter 0.6s ease, box-shadow 0.6s ease;
 }
 
 .cv-corner:hover,
 .keyboard-nav .cv-corner:focus-visible {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px rgba(60, 38, 14, 0.55), 0 0 16px rgba(240, 200, 110, 0.55),
+    inset 0 1px 0 rgba(255, 250, 225, 0.7);
+  outline: none;
+}
+
+/* Açık zeminde klavye odağı: koyu iç çerçeve. */
+.keyboard-nav .cv-corner:focus-visible {
+  outline: 2px solid #2a1a0c;
+  outline-offset: -5px;
+}
+
+/* İçindekiler: koyu zemin, ince pirinç çerçeve (dil seçimiyle aynı sade levha). */
+.contents-corner {
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 0.85rem;
+  color: #e8c77a;
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.6s ease, color 0.6s ease;
+}
+
+.contents-corner:hover,
+.keyboard-nav .contents-corner:focus-visible,
+.contents-corner[aria-expanded="true"] {
   border-color: #e8c77a;
   color: #fbeab0;
   outline: none;
+}
+
+.contents-corner[aria-expanded="true"] {
+  background: rgba(60, 40, 20, 0.9);
+}
+
+.contents-short {
+  display: none;
+  font-size: 1.15rem;
+  line-height: 1;
 }
 
 .route-cv .cv-corner {
   display: none;
 }
 
-/* Dil seçimi: iki yarılı levha, arada ince pirinç çizgi. Seçili dil açık altın zeminli. */
+/* Dil seçimi: iki yarılı levha, arada ince pirinç çizgi. Seçili dil hafif pirinç zeminli ve alt
+   çizgili (dolu altın zemin yalnızca CV'de; köşenin en belirgin düğmesi o kalsın). */
 .lang-switch button {
   min-width: 44px;
   padding: 0 0.7rem;
@@ -1176,15 +1288,43 @@
 }
 
 .lang-switch button[aria-pressed="true"] {
-  color: #2a1c12;
-  background: linear-gradient(180deg, #f0cf7a, #c99a45);
+  color: #fbeab0;
+  background: rgba(232, 199, 122, 0.24);
+  box-shadow: inset 0 -2px 0 #e8c77a; /* alt çizgi: seçili dil */
   cursor: default;
 }
 
-/* Klavyeyle seçili dile gelindiğinde de odak görünsün (açık zeminde koyu çerçeve). */
+/* Klavyeyle seçili dile gelindiğinde de odak görünsün. */
 .keyboard-nav .lang-switch button[aria-pressed="true"]:focus-visible {
   outline: 2px solid #fbeab0;
   outline-offset: -4px;
+}
+
+/* Dar ekran: önce dil seçimi küçülür; çok dar ekranda (sol üstteki "← Geri" ile çakışmasın diye)
+   İçindekiler yalnızca simge olur. CV hiçbir genişlikte küçülmez. */
+@media (max-width: 480px) {
+  .corner-tools {
+    gap: 0.4rem;
+  }
+  .lang-switch button {
+    min-width: 36px;
+    padding: 0 0.45rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+  .contents-corner {
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .contents-full {
+    display: none;
+  }
+  .contents-short {
+    display: inline;
+  }
 }
 
 /* Dar ekranda salondaki info levhası üstte; köşedeki CV ile çakışmasın diye biraz aşağıda. */
@@ -1528,6 +1668,16 @@
   transition-delay: 0.7s;
 }
 
+/* Kâğıt dokusu (parsomen.webp, 263 KB) avatar görseli indikten sonra eklenir (is-loaded):
+   salonun ilk açılışında salon görseliyle bant genişliği için yarışmasın. */
+.salon-avatar.is-loaded .salon-bubble-paper {
+  background:
+    radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(95, 50, 12, 0.6) 100%),
+    radial-gradient(circle at 82% 78%, rgba(120, 75, 25, 0.22), transparent 30%),
+    url("../assets/img/parsomen.webp") 46% 42% / 1100px auto,
+    #e9d6a8;
+}
+
 /* Yırtılmış parşömen parçası: kâğıt dokusu sitedeki parşömenin kendisinden gelir; kenarlar
    clip-path ile tırtıklı kesilir, sol üstteki sivri uç avatarın yüzünü gösterir. */
 .salon-bubble-paper {
@@ -1540,7 +1690,6 @@
   background:
     radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(95, 50, 12, 0.6) 100%),
     radial-gradient(circle at 82% 78%, rgba(120, 75, 25, 0.22), transparent 30%),
-    url("../assets/img/parsomen.webp") 46% 42% / 1100px auto,
     #e9d6a8;
   clip-path: polygon(
     1.5% 25.0%, 5.0% 21.7%, 9.0% 23.0%, 7.0% 1.0%, 19.0% 23.0%, 23.0% 22.5%,

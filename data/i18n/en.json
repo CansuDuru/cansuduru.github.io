@@ -2,6 +2,8 @@
   "app.loading": "Opening the library…",
   "app.error": "The content could not be loaded.",
   "app.cvCorner": "CV (classic view)",
+  "app.contents": "Contents",
+  "app.contentsShort": "☰",
   "app.backShort": "← Back",
 
   "title.salon": "{name} — Library",
@@ -13,11 +15,11 @@
 
   "salon.alt": "A grand library hall lined with wooden shelves; on the right, a study desk with a green lamp",
   "salon.menu": "Sit at the desk",
-  "salon.menu.detail": "quick overview",
+  "salon.menu.detail": "CV and all sections",
   "salon.shelves": "Approach the shelves",
   "salon.shelves.detail": "library tour",
   "salon.info.desk": "Sit at the desk:",
-  "salon.info.deskText": "a quick look at every section",
+  "salon.info.deskText": "CV and all sections",
   "salon.info.shelves": "Approach the shelves:",
   "salon.info.shelvesText": "explore the library floor by floor",
   "salon.nameLink": "{name}: ask me anything",

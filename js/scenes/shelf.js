@@ -404,7 +404,8 @@ function moveFloor(step) {
 // Fare tekerleği, ok tuşları ve dokunmatik kaydırma. Bir kez kurulur; yalnızca raf sahnesi
 // açıkken çalışır.
 function setupInputs(element) {
-  const isActive = () => element.classList.contains('is-active');
+  // İçindekiler kartı rafın üstünde açıkken (inert) raf tuş ve tekerleği dinlemez.
+  const isActive = () => element.classList.contains('is-active') && !element.inert;
 
   // Tekerlek / touchpad: bir "hareket" birçok küçük olaydan oluşur (özellikle touchpad'de,
   // parmak kalktıktan sonra da devam eder). Olaylar 200 ms kesilene kadar hepsi tek hareket

@@ -80,6 +80,11 @@ export function renderParchment(element, { route, content, wasActive }) {
     // focusVisible: false → açılışta kesikli odak çerçevesi çizilmesin; Tab ile gelince çizilir.
     element.querySelector('.scroll-content').focus({ preventScroll: true, focusVisible: false });
   }
+  if (!element.contains(document.activeElement)) {
+    // Parşömen açıkken üstündeki İçindekiler kartından başka bir yer seçildi: kart kapandı ve
+    // odak kayboldu. Odak metne gelir (oklarla gezinirken odak okta kaldığı için buraya girilmez).
+    element.querySelector('.scroll-content').focus({ preventScroll: true, focusVisible: false });
+  }
 
   shown = { sectionId: section.id, pageIndex: route.pageIndex };
 }
@@ -166,9 +171,10 @@ function buildParchment(element) {
     }
   });
 
-  // Klavye: ← → sayfa değiştirir, Esc kapatır (yalnızca parşömen açıkken).
+  // Klavye: ← → sayfa değiştirir, Esc kapatır (yalnızca parşömen açıkken; üstünde İçindekiler
+  // kartı açıksa parşömen inert'tir ve tuşlar karta aittir).
   document.addEventListener('keydown', (event) => {
-    if (!element.classList.contains('is-active') || isClosing) return;
+    if (!element.classList.contains('is-active') || element.inert || isClosing) return;
     if (event.key === 'ArrowRight') followArrow(element, '.scroll-arrow--next');
     if (event.key === 'ArrowLeft') followArrow(element, '.scroll-arrow--prev');
     if (event.key === 'Escape') closeParchment(scroll);

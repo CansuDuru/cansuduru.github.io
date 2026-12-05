@@ -1,16 +1,63 @@
-// Masa menüsü: salonun üstünde açılan, eski bir kütüphane katalog kartı görünümündeki katman.
+// Masa menüsü: eski bir kütüphane katalog kartı görünümündeki katman. İki yoldan açılır:
+//   1. Salondaki masa → #/menu adresi: kart salonun üstünde açılır, kapanınca salona dönülür.
+//   2. Köşedeki "İçindekiler" düğmesi → adres değişmez: aynı kart, o an hangi sahnedeyse (raf,
+//      parşömen, sohbet, salon) onun üstünde açılır; kapanınca o sahne olduğu gibi kalır ve
+//      odak düğmeye döner. Bu "katman modu"nda alttaki sahne inert yapılır (tıklanamaz, Tab ve
+//      ok tuşları ona ulaşmaz).
 import { t } from '../i18n.js';
 
 const CLOSE_HASH = '#/salon';
 
+// Katman modunda açıksa: { element, opener, covered } (covered: inert yapılan sahneler).
+let overlay = null;
+
 export function renderMenu(element, { content }) {
-  // Kart bir kez kurulur. Her açılışta yalnızca odağı karta taşırız.
+  ensureBuilt(element, content);
+  // Klavye ve ekran okuyucu kullanıcıları menünün açıldığını fark etsin diye odak karta gelir.
+  element.querySelector('.menu-card').focus();
+}
+
+// Kart bir kez kurulur; iki açılış yolu da aynı kartı kullanır.
+function ensureBuilt(element, content) {
   if (!element.dataset.ready) {
     element.dataset.ready = 'true';
     buildMenu(element, content);
   }
-  // Klavye ve ekran okuyucu kullanıcıları menünün açıldığını fark etsin diye odak karta gelir.
+}
+
+// "İçindekiler": kartı adresi değiştirmeden, görünen sahnenin üstünde açar.
+export function openMenuOverlay(element, content, opener) {
+  if (overlay || element.classList.contains('is-active')) return;
+  ensureBuilt(element, content);
+  const covered = [...document.querySelectorAll('.scene.is-active')]
+    .filter((scene) => scene !== element && !scene.inert);
+  covered.forEach((scene) => { scene.inert = true; });
+  overlay = { element, opener, covered };
+  element.classList.add('is-active', 'is-overlay');
+  opener.setAttribute('aria-expanded', 'true');
   element.querySelector('.menu-card').focus();
+}
+
+// Katmanı kapatır. restoreFocus: Esc, ×, dışarı tıklama → odak açan düğmeye döner;
+// karttan bir bağlantı seçildiyse odağı gidilen sahne belirler.
+export function closeMenuOverlay({ restoreFocus = true } = {}) {
+  if (!overlay) return;
+  const { element, opener, covered } = overlay;
+  overlay = null;
+  element.classList.remove('is-active', 'is-overlay');
+  covered.forEach((scene) => { scene.inert = false; });
+  opener.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) opener.focus();
+}
+
+export function isMenuOverlayOpen() {
+  return overlay !== null;
+}
+
+// ×, Esc ve dışarı tıklama: katman modundaysa katmanı kapatır, #/menu adresindeyse salona döner.
+function closeMenu() {
+  if (overlay) closeMenuOverlay();
+  else window.location.hash = CLOSE_HASH;
 }
 
 function buildMenu(element, content) {
@@ -95,14 +142,29 @@ function buildMenu(element, content) {
   // buraya da ulaşır ama event.target o zaman katmanın kendisi olmaz.
   element.addEventListener('click', (event) => {
     if (event.target === element) {
-      window.location.hash = CLOSE_HASH;
+      closeMenu();
+      return;
     }
+    if (!overlay) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    // Katman modunda ×: adrese gitmeden yalnızca katman kapanır.
+    if (link === close) {
+      event.preventDefault();
+      closeMenuOverlay();
+      return;
+    }
+    // Karttan bir yer seçildi: katman kapanır, gezinme normal sürer. Zaten o adresteysek
+    // (ör. sohbetteyken "Benimle sohbet et") adres değişmez; odak düğmeye döner.
+    closeMenuOverlay({ restoreFocus: link.getAttribute('href') === window.location.hash });
   });
 
-  // Esc tuşu menüyü kapatır (yalnızca menü açıkken).
+  // Esc tuşu menüyü kapatır (yalnızca menü açıkken). Alttaki sahnenin Esc'i (ör. parşömeni
+  // kapatma) aynı tuşla tetiklenmesin diye olay burada durdurulur.
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && element.classList.contains('is-active')) {
-      window.location.hash = CLOSE_HASH;
+      event.stopImmediatePropagation();
+      closeMenu();
     }
   });
 }

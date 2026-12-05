@@ -36,24 +36,23 @@ export function getLanguage() {
 }
 
 // Seçilen dilin arayüz metinlerini yükler. Dosya yoksa ya da bir anahtar eksikse Türkçesine düşer.
+// Türkçe (yedek) ve seçilen dil aynı anda istenir; sırayla istemek yavaş bağlantıda ilk ekranı
+// bir gidiş-dönüş daha geciktirirdi.
 export async function loadLanguage(lang) {
+  const chosen = lang !== FALLBACK
+    ? fetchJson(`data/i18n/${lang}.json`).catch(() => null) // yoksa site Türkçe kalır
+    : null;
   fallbackStrings = await fetchJson(`data/i18n/${FALLBACK}.json`);
-  strings = fallbackStrings;
-  current = FALLBACK;
-  if (lang !== FALLBACK) {
-    try {
-      strings = await fetchJson(`data/i18n/${lang}.json`);
-      current = lang;
-    } catch {
-      // o dilin dosyası yok: site Türkçe kalır (sayfa dili de tr, büyük harfler doğru çıksın)
-    }
-  }
+  const chosenStrings = await chosen;
+  strings = chosenStrings ?? fallbackStrings;
+  current = chosenStrings ? lang : FALLBACK; // sayfa dili de tr kalsın, büyük harfler doğru çıksın
   document.documentElement.lang = current; // ekran okuyucu ve büyük harf dönüşümü (i → İ / I) için
 }
 
-// İçerik dosyası: seçilen dilde yoksa Türkçesi.
-export function loadContent() {
-  return fetchJson(`data/content.${current}.json`)
+// İçerik dosyası: seçilen dilde yoksa Türkçesi. Dil metinlerini beklemeden, onlarla aynı anda
+// istenebilsin diye dil parametre olarak verilir.
+export function loadContent(lang) {
+  return fetchJson(`data/content.${lang}.json`)
     .catch(() => fetchJson(`data/content.${FALLBACK}.json`));
 }
 

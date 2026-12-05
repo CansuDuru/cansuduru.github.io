@@ -12,6 +12,8 @@
 import { t } from '../i18n.js';
 
 const CHAT_HASH = '#/sohbet';
+const AVATAR_SRC = 'assets/img/avatar.webp';
+const NOT_READY_RETRY = 1000; // avatar görseli henüz inmediyse bu kadar sonra yeniden dene
 const CHAT_VISITED_KEY = 'chatVisited'; // sohbet bu oturumda açıldı mı
 
 // Zamanlama (ms): salon açıldıktan sonra ilk geliş, ekranda kalma, iki geliş arası.
@@ -40,9 +42,10 @@ export function createAvatar() {
   avatar.tabIndex = -1;
   avatar.setAttribute('aria-hidden', 'true');
 
+  // Görselin adresi henüz verilmez (bkz. loadAvatarImage): avatar 3 sn sonra geldiği için
+  // görseli, salonun kendi görseliyle aynı anda inip ilk ekranı yavaşlatmasın.
   const figure = document.createElement('img');
   figure.className = 'salon-avatar-figure';
-  figure.src = 'assets/img/avatar.webp';
   figure.alt = '';
   figure.decoding = 'async';
 
@@ -62,6 +65,15 @@ export function createAvatar() {
   avatar.addEventListener('pointerenter', () => { hovering = true; });
   avatar.addEventListener('pointerleave', () => { hovering = false; });
   return avatar;
+}
+
+// Salon görseli indikten sonra çağrılır: avatar görseli istenir. İnince "is-loaded" eklenir;
+// balonun parşömen dokusu (CSS) da ancak o zaman yüklenir ve avatar ancak o zaman gelebilir.
+export function loadAvatarImage(avatar) {
+  const figure = avatar.querySelector('.salon-avatar-figure');
+  if (figure.getAttribute('src')) return;
+  figure.addEventListener('load', () => avatar.classList.add('is-loaded'), { once: true });
+  figure.src = AVATAR_SRC;
 }
 
 // Salon her gösterildiğinde (ilk açılış, menüden ya da başka sahneden dönüş) çağrılır.
@@ -123,6 +135,11 @@ function appear(scene) {
   }
 
   const avatar = scene.querySelector('.salon-avatar');
+  // Yavaş bağlantı: görsel henüz inmedi. Yarım avatar göstermek yerine biraz sonra yeniden dene.
+  if (!avatar.classList.contains('is-loaded')) {
+    schedule(scene, NOT_READY_RETRY);
+    return;
+  }
   avatar.querySelector('.salon-bubble-paper strong').textContent =
     t(returning ? 'salon.avatar.returnBubble' : 'salon.avatar.bubble');
   avatar.querySelector('.salon-bubble-paper em').textContent =

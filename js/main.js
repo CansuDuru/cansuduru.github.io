@@ -1,11 +1,12 @@
 // Giriş noktası: içeriği yükler, router'ı başlatır ve doğru sahneyi gösterir.
-import { startRouter } from './router.js';
+import { parseHash, startRouter } from './router.js';
 import { detectLanguage, getLanguage, loadLanguage, loadContent, setLanguage, t } from './i18n.js';
 import { renderSalon } from './scenes/salon.js';
-import { renderMenu } from './scenes/menu.js';
+import { closeMenuOverlay, isMenuOverlayOpen, openMenuOverlay, renderMenu } from './scenes/menu.js';
 import { renderShelf } from './scenes/shelf.js';
 import { renderParchment } from './scenes/parchment.js';
 import { renderChat } from './scenes/chat.js';
+import { whenImageReady } from './image-ready.js';
 
 // Sahne adı → o sahneyi çizen fonksiyon. Adlar index.html'deki data-scene ile aynı.
 const SCENE_RENDERERS = {
@@ -41,7 +42,11 @@ function pageTitle(route, content) {
 }
 
 function showRoute(route, content, hotspots) {
+  // Adres değişti (karttan bir yer seçildi ya da geri tuşu): İçindekiler katmanı açıksa kapanır.
+  closeMenuOverlay({ restoreFocus: false });
   document.title = pageTitle(route, content);
+  // #/menu adresinde kart açık: köşedeki İçindekiler düğmesi de "açık" durumunu bildirir.
+  document.querySelector('.contents-corner').setAttribute('aria-expanded', String(route.scene === 'menu'));
   // Masa menüsü salonun ÜSTÜNDE açılan bir katman; bu yüzden menüdeyken salon da görünür kalır.
   const visibleScenes = route.scene === 'menu' ? ['salon', 'menu'] : [route.scene];
   // CV görünümündeyken köşedeki "CV" bağlantısı gizlenir (zaten oradayız).
@@ -95,6 +100,19 @@ function setupLanguageSwitch() {
   }
 }
 
+// Köşedeki "İçindekiler": katalog kartını (masa menüsüyle aynı kart) bulunulan sahnenin üstünde,
+// adresi değiştirmeden açar. Kart açıkken basılırsa kapatır. #/menu adresindeyken (masadan
+// açılmışsa) kapatmak salona dönmek demektir.
+function setupContentsButton(content) {
+  const button = document.querySelector('.contents-corner');
+  const menu = document.querySelector('.scene[data-scene="menu"]');
+  button.addEventListener('click', () => {
+    if (isMenuOverlayOpen()) closeMenuOverlay();
+    else if (parseHash(window.location.hash)?.scene === 'menu') window.location.hash = '#/salon';
+    else openMenuOverlay(menu, content, button);
+  });
+}
+
 // Odak çerçeveleri yalnızca gerçekten klavyeyle gezinilirken görünsün.
 // Chrome, fareyle tıklanıp odakta kalan bir öğede herhangi bir tuşa (ör. uygulama değiştirmek
 // için ⌘+Tab) basılınca da çerçeveyi açar. Bu yüzden <html>'e "keyboard-nav" sınıfını yalnızca
@@ -112,23 +130,40 @@ function setupInputModality() {
 
 setupInputModality();
 
-// Önce dil ve arayüz metinleri; ardından içerik ve koordinatlar aynı anda (paralel) yüklenir.
-loadLanguage(detectLanguage())
+// Dil metinleri, içerik ve koordinatlar aynı anda istenir (dil adresten / tarayıcıdan hemen
+// bilinir). Sırayla istemek yavaş bağlantıda ilk ekranı her dosya için bir gidiş-dönüş geciktirirdi.
+// index.html bu dosyaların bir kısmını zaten önceden istemeye başlar (preload).
+const language = detectLanguage();
+const dataReady = Promise.all([loadContent(language), loadJson('data/hotspots.json')]);
+dataReady.catch(() => {}); // hata aşağıdaki zincirde ele alınır; burada "yakalanmadı" uyarısı çıkmasın
+
+loadLanguage(language)
   .then(() => {
     document.querySelector('.loading').textContent = t('app.loading');
     document.querySelector('.cv-corner').setAttribute('aria-label', t('app.cvCorner'));
+    const contents = document.querySelector('.contents-corner');
+    contents.setAttribute('aria-label', t('app.contents'));
+    contents.querySelector('.contents-full').textContent = t('app.contents');
+    contents.querySelector('.contents-short').textContent = t('app.contentsShort');
     setupLanguageSwitch();
-    return Promise.all([loadContent(), loadJson('data/hotspots.json')]);
+    return dataReady;
   })
   .then(([content, hotspots]) => {
     document.querySelector('.loading').remove();
+    setupContentsButton(content);
     startRouter({
       isValidSection: (id) => content.sections.some((section) => section.id === id),
       onRoute: (route) => showRoute(route, content, hotspots),
     });
-    // Salon görseli indikten sonra başlasın; ilk ekranla yarışmasın.
-    window.addEventListener('load', () => warmUpImages(hotspots), { once: true });
-    if (document.readyState === 'complete') warmUpImages(hotspots);
+    // Sonraki sahnelerin görselleri, ilk sahnenin görseli (ilk ekranın asıl görseli) indikten
+    // ve sayfa yüklendikten sonra istenir. "load" olayı tek başına yetmez: görsel, sahne JS ile
+    // kurulduğu için load'dan sonra da inmeye devam edebilir; yavaş bağlantıda ~770 KB'lık
+    // ön yükleme onunla yarışır ve ilk ekran saniyelerce gecikirdi.
+    const pageLoaded = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+    const firstImage = document.querySelector('.scene.is-active .scene-image');
+    Promise.all([pageLoaded, whenImageReady(firstImage)]).then(() => warmUpImages(hotspots));
   })
   .catch((error) => {
     console.error(error);

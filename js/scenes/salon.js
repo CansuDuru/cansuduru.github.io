@@ -1,6 +1,7 @@
 // Salon sahnesi: tam ekran salon görseli ve üzerine yüzde koordinatla yerleşen tıklanabilir alanlar.
 import { t } from '../i18n.js';
-import { createAvatar, layoutAvatar, startAvatarCycle, stopAvatarCycle } from './salon-avatar.js';
+import { createAvatar, layoutAvatar, loadAvatarImage, startAvatarCycle, stopAvatarCycle } from './salon-avatar.js';
+import { whenImageReady } from '../image-ready.js';
 
 // Info levhası oturum başına bir kez gösterilir; bu anahtar "gösterildi" bilgisini tutar.
 const HINT_SEEN_KEY = 'salonInfoSeen';
@@ -55,14 +56,17 @@ export function renderSalon(element, { route, content, hotspots, wasActive }) {
   );
   element.append(frame);
   element.append(createIntro(content.site));
-  element.append(createAvatar());
+  const avatar = createAvatar();
+  element.append(avatar);
+  // Avatar görseli, salon görseli (ilk ekranın asıl görseli) indikten sonra istenir.
+  whenImageReady(frame.querySelector('.scene-image')).then(() => loadAvatarImage(avatar));
   if (shouldShowHint()) element.append(createInfo(element));
 
   // Ekran boyutu ya da yönü değişince avatar yeniden ismin üstüne hizalansın.
   window.addEventListener('resize', () => layoutAvatar(element, element.querySelector('.salon-avatar')));
 }
 
-// Sol alttaki karşılama bloğu: ad ve unvan.
+// Sol alttaki karşılama bloğu: ad, unvan ve konum / uygunluk satırı.
 // Metinler içerik dosyasından (data/content.<dil>.json) gelir; değiştirmek için koda dokunmak gerekmez.
 function createIntro(site) {
   const intro = document.createElement('header');
@@ -84,6 +88,23 @@ function createIntro(site) {
   tagline.textContent = site.tagline;
 
   intro.append(name, tagline);
+
+  // Konum ve uygunluk ("İzmir · İstanbul · … · Hemen başlayabilir"): işe alımcının ilk
+  // baktığı bilgi; küçük ve soluk, unvanın altında. İçerikte yoksa satır hiç eklenmez.
+  if (site.status) {
+    const status = document.createElement('p');
+    status.className = 'salon-status';
+    // Dar ekranda satır yalnızca "·" ayraçlarında kırılsın ("Hemen / başlayabilir" bölünmesin):
+    // her parça ayrı, kendi içinde kırılmayan bir span.
+    site.status.split('·').map((part) => part.trim()).filter(Boolean).forEach((part, index) => {
+      if (index > 0) status.append(' · ');
+      const item = document.createElement('span');
+      item.className = 'salon-status-item';
+      item.textContent = part;
+      status.append(item);
+    });
+    intro.append(status);
+  }
   return intro;
 }
 

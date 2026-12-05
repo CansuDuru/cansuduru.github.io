@@ -2,6 +2,8 @@
   "app.loading": "Kütüphane açılıyor…",
   "app.error": "İçerik yüklenemedi.",
   "app.cvCorner": "Özgeçmiş (klasik görünüm)",
+  "app.contents": "İçindekiler",
+  "app.contentsShort": "☰",
   "app.backShort": "← Geri",
 
   "title.salon": "{name} — Kütüphane",
@@ -13,11 +15,11 @@
 
   "salon.alt": "Ahşap raflarla dolu büyük kütüphane salonu; sağda yeşil lambalı bir çalışma masası",
   "salon.menu": "Masaya otur",
-  "salon.menu.detail": "hızlı bakış",
+  "salon.menu.detail": "CV ve tüm bölümler",
   "salon.shelves": "Raflara yaklaş",
   "salon.shelves.detail": "kütüphane turu",
   "salon.info.desk": "Masaya oturun:",
-  "salon.info.deskText": "tüm bölümlere hızlı bakış",
+  "salon.info.deskText": "CV ve tüm bölümler",
   "salon.info.shelves": "Raflara yaklaşın:",
   "salon.info.shelvesText": "kütüphaneyi kat kat keşfedin",
   "salon.nameLink": "{name}: bana soru sor",

@@ -20,6 +20,23 @@
        biri indirilir (salon.js'teki <picture> ile aynı koşul). -->
   <link rel="preload" as="image" href="assets/img/mobile/salon.webp" media="(orientation: portrait)">
   <link rel="preload" as="image" href="assets/img/desktop/salon.webp" media="(orientation: landscape)">
+  <!-- Yükleme zincirini kısaltır: main.js'in içe aktardığı modüller ve ilk ekranın veri dosyaları,
+       main.js çalışmayı beklemeden aynı anda istenir (yoksa modül → modül → veri diye sırayla
+       iner, yavaş bağlantıda her biri bir gidiş-dönüş). Dile bağlı içerik dosyası burada yok;
+       dili main.js belirler ve hemen ister. crossorigin: fetch() isteğiyle eşleşsin diye gerekli. -->
+  <link rel="modulepreload" href="js/router.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/image-ready.js">
+  <link rel="modulepreload" href="js/links.js">
+  <link rel="modulepreload" href="js/back-link.js">
+  <link rel="modulepreload" href="js/scenes/salon.js">
+  <link rel="modulepreload" href="js/scenes/salon-avatar.js">
+  <link rel="modulepreload" href="js/scenes/menu.js">
+  <link rel="modulepreload" href="js/scenes/shelf.js">
+  <link rel="modulepreload" href="js/scenes/parchment.js">
+  <link rel="modulepreload" href="js/scenes/chat.js">
+  <link rel="preload" as="fetch" href="data/i18n/tr.json" crossorigin>
+  <link rel="preload" as="fetch" href="data/hotspots.json" crossorigin>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/scenes.css">
   <link rel="stylesheet" href="css/scroll.css">
@@ -34,19 +51,23 @@
     <!-- Her sahne bir div. Hangisinin görüneceğine router karar verir (.is-active sınıfı).
          data-scene değeri, main.js'teki sahne adlarıyla birebir aynı olmalı. -->
     <div class="scene" data-scene="salon"></div>
-    <div class="scene" data-scene="menu"></div>
+    <div class="scene" data-scene="menu" id="catalog"></div>
     <div class="scene" data-scene="shelf"></div>
     <div class="scene" data-scene="parchment"></div>
     <div class="scene" data-scene="chat"></div>
   </main>
 
-  <!-- Her sahnenin sağ üst köşesinde: dil seçimi ve acelesi olan ziyaretçi için CV'ye en kısa yol.
+  <!-- Her sahnenin sağ üst köşesinde: dil seçimi, İçindekiler (katalog kartını bulunulan sahnenin
+       üstünde açar) ve acelesi olan ziyaretçi için CV'ye en kısa yol (köşenin en belirgin düğmesi).
        Etiketler main.js'te dil dosyasından gelir. Dil adları kendi dillerinde okunur (lang). -->
   <div class="corner-tools">
     <div class="lang-switch" role="group" aria-label="Dil / Language">
       <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
       <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
     </div>
+    <button class="contents-corner" type="button" aria-expanded="false" aria-controls="catalog">
+      <span class="contents-full" aria-hidden="true"></span><span class="contents-short" aria-hidden="true"></span>
+    </button>
     <a class="cv-corner" href="#/cv">CV</a>
   </div>
 </body>
